@@ -829,7 +829,7 @@
   .ov-mid-grid {
     display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; margin-top: 10px;
   }
-  .ov-mid-grid > div { display: flex; flex-direction: column; }
+  .ov-mid-grid > div { display: flex; flex-direction: column; min-width: 0; }
   @media (max-width: 960px) { .ov-mid-grid { grid-template-columns: 1fr; } }
   .active-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
@@ -1019,6 +1019,49 @@
   .toast-close { background: none; border: none; color: var(--text-faint); cursor: pointer; font-size: 13px; padding: 2px 4px; }
   .toast-close:hover { color: var(--text); }
   .toast-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+
+  @media (max-width: 760px) {
+    .modal-hero-content { flex-direction: column; align-items: flex-start; }
+    .modal-title-wrap { flex: none; width: 100%; min-width: 0; }
+    .modal-timeline { min-width: 0; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 16px 12px 48px; }
+    .hero { padding: 20px 16px; }
+    .level-box { min-width: 0; width: 100%; }
+    .level-info { min-width: 0; }
+    .sec-head { flex-wrap: wrap; }
+    .plat-shelf { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
+    .games-grid { grid-template-columns: minmax(0, 1fr); }
+    .game-card { min-width: 0; }
+    .game-head { min-width: 0; }
+    .controls-right, .controls-right input, .controls-right select { max-width: 100%; }
+    input[type="text"], input[type="number"], select { font-size: 16px; }
+    .ms-row, .feed-row {
+      display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 10px;
+    }
+    .ms-tag { grid-column: 1 / -1; justify-self: start; min-width: 0; }
+    .ms-row > .near-cover { justify-self: center; }
+    .ms-row .feed-right, .feed-row .feed-right {
+      grid-column: 2; display: flex; flex-wrap: wrap; align-items: center;
+      gap: 4px 10px; text-align: left;
+    }
+    .log-row {
+      display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 10px;
+    }
+    .log-row > .t-icon { grid-column: 1; grid-row: 1; }
+    .log-main { grid-column: 2; grid-row: 1; }
+    .log-num { grid-column: 1; grid-row: 2; min-width: 0; text-align: center; }
+    .log-right {
+      grid-column: 2; width: auto; padding: 0; text-align: left;
+      flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4px 10px;
+    }
+    .modal-backdrop { padding: 12px 8px; }
+    .modal-hero { padding: 58px 16px 20px; }
+    .modal-body { padding: 16px 16px 24px; }
+    .trophy-row { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 10px; }
+    .t-right { grid-column: 2; min-width: 0; text-align: left; }
+  }
 </style>
 </head>
 <body>
