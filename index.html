@@ -3820,7 +3820,7 @@
     if (!raw) return raw;
     const m = raw.match(/^https:\/\/(?:www\.)?steamhunters\.com\/(?:(?:profiles\/\d+|id\/[^/?#]+)\/)?apps\/(\d+)\/achievements\/(\d+)\/users(?:[/?#].*)?$/i);
     if (m) {
-      return `https://steamhunters.com/apps/${m[1]}/achievements/${m[2]}/users?sort=unlocked_this`;
+      return `https://steamhunters.com/apps/${m[1]}/achievements/${m[2]}/users?unlocked=true&sort=unlocked_this`;
     }
     return raw;
   }
@@ -3841,7 +3841,8 @@
     let rarityPct = null;
     const ratioMatch = clean.match(/([\d.,]+)\s*\/\s*([\d.,]+)\s+[\d.,]+\s+([\d.,]+)\s*%/);
     if (ratioMatch) {
-      if (!achievers) achievers = parseIntSep(ratioMatch[1]);
+      const bannerAchievers = parseIntSep(ratioMatch[1]);
+      if (bannerAchievers !== null) achievers = bannerAchievers;
       rarityPct = parseFloatSep(ratioMatch[3]);
     }
     let rarityLabel = null;
