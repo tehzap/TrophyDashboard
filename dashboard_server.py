@@ -140,7 +140,7 @@ mimetypes.add_type("application/javascript; charset=utf-8", ".js")
 
 
 def default_community() -> dict:
-    return {"psnp": {"trophies": {}, "gameUrls": {}}, "ranks": {"latest": {}, "history": []}}
+    return {"psnp": {"trophies": {}, "gameUrls": {}, "gameInfo": {}}, "ranks": {"latest": {}, "history": []}}
 
 
 def normalize_community(raw) -> dict:
@@ -151,8 +151,9 @@ def normalize_community(raw) -> dict:
         raise ValueError("psnp must be an object")
     trophies = psnp_raw.get("trophies", {})
     game_urls = psnp_raw.get("gameUrls", {})
-    if not isinstance(trophies, dict) or not isinstance(game_urls, dict):
-        raise ValueError("psnp.trophies and psnp.gameUrls must be objects")
+    game_info = psnp_raw.get("gameInfo", {})
+    if not isinstance(trophies, dict) or not isinstance(game_urls, dict) or not isinstance(game_info, dict):
+        raise ValueError("psnp.trophies, psnp.gameUrls and psnp.gameInfo must be objects")
     ranks_raw = raw.get("ranks", {})
     if not isinstance(ranks_raw, dict):
         ranks_raw = {}
@@ -166,6 +167,7 @@ def normalize_community(raw) -> dict:
         "psnp": {
             "trophies": trophies,
             "gameUrls": game_urls,
+            "gameInfo": game_info,
         },
         "ranks": {
             "latest": ranks_latest,

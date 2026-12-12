@@ -328,7 +328,14 @@
   }
   .game-info { flex: 1; min-width: 0; }
   .game-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .game-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .game-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .game-rarity-badge {
+    display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+    color: var(--text-dim); opacity: 0.58; font-size: 11px; font-weight: 700;
+    line-height: 1; white-space: nowrap;
+  }
+  .game-rarity-badge.is-achieved { color: var(--good); opacity: 1; }
+  .game-rarity-badge svg { flex-shrink: 0; }
   .game-prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
   .game-prog-row .bar { flex: 1; }
   .game-prog-pct { font-size: 13px; font-weight: 700; min-width: 44px; text-align: right; }
@@ -392,6 +399,23 @@
   .modal-title-wrap { flex: 1; min-width: 220px; }
   .modal-title-wrap h2 { margin: 6px 0 6px; font-size: 24px; }
   .modal-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .psnp-game-stats {
+    display: flex; gap: 7px; max-width: 620px; margin-top: 12px;
+  }
+  .psnp-game-stat {
+    flex: 1 1 0; min-width: 0; padding: 7px 8px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: rgba(255,255,255,0.035);
+  }
+  .psnp-game-stat-value { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+  .psnp-game-stat-label { display: block; margin-top: 4px; color: var(--text-dim); font-size: 11px; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+  .psnp-game-info-hint { margin-top: 10px; color: var(--text-dim); font-size: 11px; line-height: 1.4; }
+  @media (max-width: 760px) {
+    .psnp-game-stats { flex-wrap: wrap; }
+    .psnp-game-stat { flex-basis: calc(50% - 7px); }
+    .psnp-game-stat-value, .psnp-game-stat-label { white-space: normal; }
+  }
+  .psnp-game-info-updated { margin-top: 9px; }
   .ext-link {
     font-size: 12px; font-weight: 600;
     background: rgba(255,255,255,0.08); border: 1px solid var(--border);
@@ -805,7 +829,7 @@
   .ov-mid-grid {
     display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; margin-top: 10px;
   }
-  .ov-mid-grid > div { display: flex; flex-direction: column; }
+  .ov-mid-grid > div { display: flex; flex-direction: column; min-width: 0; }
   @media (max-width: 960px) { .ov-mid-grid { grid-template-columns: 1fr; } }
   .active-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
@@ -995,6 +1019,74 @@
   .toast-close { background: none; border: none; color: var(--text-faint); cursor: pointer; font-size: 13px; padding: 2px 4px; }
   .toast-close:hover { color: var(--text); }
   .toast-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+
+  @media (max-width: 760px) {
+    .modal-hero-content { flex-direction: column; align-items: flex-start; }
+    .modal-title-wrap { flex: none; width: 100%; min-width: 0; }
+    .modal-timeline { min-width: 0; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 16px 12px 48px; }
+    .hero { padding: 20px 16px; }
+    .level-box { min-width: 0; width: 100%; }
+    .level-info { min-width: 0; }
+    .sec-head { flex-wrap: wrap; }
+    .plat-shelf { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
+    .games-grid { grid-template-columns: minmax(0, 1fr); }
+    .game-card { min-width: 0; }
+    .game-head { min-width: 0; }
+    .controls-right, .controls-right input, .controls-right select { max-width: 100%; }
+    input[type="text"], input[type="number"], select { font-size: 16px; }
+    .ms-row, .feed-row {
+      display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 10px;
+    }
+    .ms-tag { grid-column: 1 / -1; justify-self: start; min-width: 0; }
+    .ms-row > .near-cover { justify-self: center; }
+    .ms-row .feed-right, .feed-row .feed-right {
+      grid-column: 2; display: flex; flex-wrap: wrap; align-items: center;
+      gap: 4px 10px; text-align: left;
+    }
+    .log-row {
+      display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 10px;
+    }
+    .log-row > .t-icon { grid-column: 1; grid-row: 1; }
+    .log-main { grid-column: 2; grid-row: 1; }
+    .log-num { grid-column: 1; grid-row: 2; min-width: 0; text-align: center; }
+    .log-right {
+      grid-column: 2; width: auto; padding: 0; text-align: left;
+      flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4px 10px;
+    }
+    .modal-backdrop { padding: 12px 8px; }
+    .modal-hero { padding: 58px 16px 20px; }
+    .modal-body { padding: 16px 16px 24px; }
+    .trophy-row { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 10px; }
+    .t-right { grid-column: 2; min-width: 0; text-align: left; }
+    .rank-sync-panel { padding: 14px 12px; }
+    .rank-sync-panel .psnp-paste-area { font-size: 16px; }
+    .rank-summary-pills .psnp-stat-pill { max-width: 100%; flex-wrap: wrap; border-radius: 12px; }
+    .rank-nbr-grid { grid-template-columns: minmax(0, 1fr); }
+    .rank-nbr-box { min-width: 0; padding: 10px; }
+    .rank-nbr-head { flex-wrap: wrap; gap: 4px 10px; }
+    .rank-nbr-table, .rank-nbr-table tbody { display: block; width: 100%; }
+    .rank-nbr-table thead {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .rank-nbr-table tbody tr {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px;
+      padding: 9px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); border-radius: 8px;
+    }
+    .rank-nbr-table td { min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+    .rank-nbr-table td:nth-child(1) { grid-column: 1; grid-row: 1; color: var(--text-dim); }
+    .rank-nbr-table td:nth-child(2) { grid-column: 1; grid-row: 2; }
+    .rank-nbr-table td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
+    .rank-nbr-table td:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+    .rank-nbr-table td:nth-child(5) { grid-column: 2; grid-row: 2; }
+    .rank-nbr-table td:nth-child(5)::after { content: ' Pkt.'; }
+    .rank-nbr-me { background: rgba(56,189,248,0.16); }
+    .rank-nbr-me td { background: none; }
+    .rank-grades-cell { flex-wrap: wrap; white-space: normal; }
+  }
 </style>
 </head>
 <body>
@@ -1090,7 +1182,8 @@
   function trimPsnpStore(psnp) {
     const clean = {
       trophies: (psnp && psnp.trophies) ? psnp.trophies : {},
-      gameUrls: (psnp && psnp.gameUrls) ? psnp.gameUrls : {}
+      gameUrls: (psnp && psnp.gameUrls) ? psnp.gameUrls : {},
+      gameInfo: (psnp && psnp.gameInfo) ? psnp.gameInfo : {}
     };
     Object.values(clean.trophies).forEach(s => {
       if (Array.isArray(s.firstAchievers) && s.firstAchievers.length > 10) {
@@ -1117,6 +1210,7 @@
         const lp = JSON.parse(localStorage.getItem(PSNP_STORAGE_KEY) || '{}');
         if (lp && lp.trophies) state.psnp.trophies = Object.assign({}, state.psnp.trophies, lp.trophies);
         if (lp && lp.gameUrls) state.psnp.gameUrls = Object.assign({}, state.psnp.gameUrls, lp.gameUrls);
+        if (lp && lp.gameInfo) state.psnp.gameInfo = Object.assign({}, state.psnp.gameInfo, lp.gameInfo);
         trimPsnpStore(state.psnp);
       } catch {}
     }
@@ -1201,6 +1295,62 @@
 
   function fmtNum(n) {
     return Number(n || 0).toLocaleString('de-DE');
+  }
+
+  function fmtPsnpPercent(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? `${n.toLocaleString('de-DE', { maximumFractionDigits: 2 })}%` : '';
+  }
+
+  function normalizePsnpGuideUrl(rawUrl) {
+    try {
+      const url = new URL(String(rawUrl || ''));
+      if (url.protocol !== 'https:' ||
+          !/^(?:www\.)?psnprofiles\.com$/i.test(url.hostname) ||
+          !/^\/guide\/\d+-[^/]+-trophy-guide\/?$/i.test(url.pathname)) return null;
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
+  function normalizePsnpGamePageUrl(rawUrl) {
+    try {
+      const url = new URL(String(rawUrl || ''));
+      if (url.protocol !== 'https:' ||
+          !/^(?:www\.)?psnprofiles\.com$/i.test(url.hostname) ||
+          !/^\/trophies\/\d+-[^/]+\/?$/i.test(url.pathname)) return null;
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
+  function renderPsnpGameStats(info) {
+    if (!info || typeof info !== 'object') return '';
+    const countValue = value => {
+      const n = value === null || value === undefined ? NaN : Number(value);
+      return Number.isFinite(n) ? fmtNum(n) : '';
+    };
+    const countWithPercent = (count, percent) => {
+      const countText = countValue(count);
+      if (!countText) return '';
+      const percentText = fmtPsnpPercent(percent);
+      return countText + (percentText ? ` (${percentText})` : '');
+    };
+    const items = [
+      ['Game Owners', countValue(info.gameOwners)],
+      ['Platinum Achievers', countWithPercent(info.platinumAchievers, info.platinumPercent)],
+      ['Average Completion', fmtPsnpPercent(info.averageCompletion)],
+      ['100% Completed', countWithPercent(info.hundredPercentCompleted, info.hundredPercentPercent)]
+    ].filter(([, value]) => value);
+    if (!items.length) return '';
+    return `<div class="psnp-game-stats">${items.map(([label, value]) => `
+      <div class="psnp-game-stat">
+        <span class="psnp-game-stat-value num">${esc(value)}</span>
+        <span class="psnp-game-stat-label">${esc(label)}</span>
+      </div>`).join('')}
+    </div>`;
   }
 
   function fmtDate(iso) {
@@ -1685,7 +1835,17 @@
         grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">Keine Spiele für diesen Filter gefunden.</div>';
         return;
       }
-      grid.innerHTML = list.map(g => `
+      grid.innerHTML = list.map(g => {
+        const gameInfo = COMMUNITY_STATE.psnp.gameInfo[g.id] || {};
+        const rawRarity = gameInfo.hundredPercentPercent;
+        const rarity = Number(rawRarity);
+        const hasRarity = rawRarity !== null && rawRarity !== undefined && rawRarity !== '' &&
+          Number.isFinite(rarity) && rarity >= 0 && rarity <= 100;
+        const isComplete = g.total > 0 && g.unlocked >= g.total;
+        const rarityBadge = hasRarity
+          ? `<span class="game-rarity-badge${isComplete ? ' is-achieved' : ''}" title="100%-Rarity laut PSNProfiles${isComplete ? ' · 100 % erreicht' : ''}" aria-label="100%-Rarity laut PSNProfiles: ${esc(fmtPsnpPercent(rarity))}${isComplete ? ', erreicht' : ', noch nicht erreicht'}">${trophySvg('platinum', 14)}<span class="num">${esc(fmtPsnpPercent(rarity))}</span></span>`
+          : '';
+        return `
         <div class="game-card" data-gid="${esc(g.id)}">
           ${g.cover
             ? `<img class="game-cover" src="${esc(imgSrc(g.cover))}" alt="" loading="lazy">`
@@ -1694,6 +1854,7 @@
             <div class="game-head">
               <span class="p-pill ${platClass(g.platform)}">${esc(g.platform)}</span>
               <span class="game-title" title="${esc(g.name)}">${esc(g.name)}</span>
+              ${rarityBadge}
             </div>
             <div class="game-prog-row">
               <div class="bar"><span style="width:${g.percent}%;${g.hasPlatinum ? 'background:linear-gradient(90deg,#38bdf8,#34d399)' : ''}"></span></div>
@@ -1710,7 +1871,8 @@
             </div>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     el.querySelectorAll('.pill-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -3553,7 +3715,8 @@
             if (obj.psnp && typeof obj.psnp === 'object') {
               savePsnpStore({
                 trophies: obj.psnp.trophies || {},
-                gameUrls: obj.psnp.gameUrls || {}
+                gameUrls: obj.psnp.gameUrls || {},
+                gameInfo: obj.psnp.gameInfo || {}
               });
             }
             if (obj.ranks && typeof obj.ranks === 'object') {
@@ -3670,6 +3833,88 @@
     const v = parseFloat(String(s || '').replace(',', '.'));
     return Number.isFinite(v) ? v : null;
   }
+  function escapeRegExp(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function parsePsnpGameStats(text) {
+    const metrics = [
+      { key: 'gameOwners', label: 'GAME OWNERS', type: 'count' },
+      { key: 'platinumAchievers', label: 'PLATINUM ACHIEVERS', type: 'count' },
+      { key: 'averageCompletion', label: 'AVERAGE COMPLETION', type: 'percent' },
+      { key: 'hundredPercentCompleted', label: '100% COMPLETED', type: 'count' }
+    ];
+    const found = metrics.map(metric => ({
+      ...metric,
+      match: new RegExp(escapeRegExp(metric.label), 'i').exec(text)
+    })).filter(metric => metric.match).sort((a, b) => a.match.index - b.match.index);
+    const parsed = {};
+    let beforeScore = 0;
+    let afterScore = 0;
+
+    found.forEach((metric, index) => {
+      const start = metric.match.index;
+      const end = start + metric.match[0].length;
+      const previousEnd = index > 0
+        ? found[index - 1].match.index + found[index - 1].match[0].length
+        : 0;
+      const nextStart = index + 1 < found.length ? found[index + 1].match.index : text.length;
+      const beforeText = text.slice(previousEnd, start);
+      const afterText = text.slice(end, nextStart);
+      const countBefore = /([\d,]+)(?:\s*\(([\d.,]+)\s*%\))?\s*$/.exec(beforeText);
+      const countAfter = /^\s*[:：]?\s*([\d,]+)(?:\s*\(([\d.,]+)\s*%\))?(?![\d%])/.exec(afterText);
+      const percentBefore = /([\d.,]+)\s*%\s*\)?\s*$/.exec(beforeText);
+      const percentAfter = /^\s*[:：]?\s*([\d.,]+)\s*%/.exec(afterText);
+      if (metric.type === 'count') {
+        if (countBefore) beforeScore++;
+        if (countAfter) afterScore++;
+      } else {
+        if (percentBefore) beforeScore++;
+        if (percentAfter) afterScore++;
+      }
+      metric.values = metric.type === 'count'
+        ? { before: countBefore, after: countAfter }
+        : { before: percentBefore, after: percentAfter };
+    });
+
+    const direction = afterScore > beforeScore ? 'after' : 'before';
+    found.forEach(metric => {
+      const match = metric.values[direction] || metric.values[direction === 'after' ? 'before' : 'after'];
+      if (metric.type === 'count') {
+        parsed[metric.key] = {
+          count: match ? parseIntSep(match[1]) : null,
+          percent: match ? parseFloatSep(match[2]) : null
+        };
+      } else {
+        parsed[metric.key] = { value: match ? parseFloatSep(match[1]) : null };
+      }
+    });
+    metrics.forEach(metric => {
+      if (!parsed[metric.key]) {
+        parsed[metric.key] = metric.type === 'count'
+          ? { count: null, percent: null }
+          : { value: null };
+      }
+    });
+    return parsed;
+  }
+  function parsePsnpGamePage(rawText, rawHtml, fallbackUrl) {
+    const text = String(rawText || '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ');
+    const links = extractLinksFromHtml(rawHtml, fallbackUrl);
+    const stats = parsePsnpGameStats(text);
+    const pageUrl = normalizePsnpGamePageUrl(String(fallbackUrl || '').split(/[?#]/)[0]);
+    const gameTrophiesUrl = normalizePsnpGamePageUrl(links.psnpGameTrophiesUrl) || pageUrl;
+    return {
+      sourceUrl: gameTrophiesUrl,
+      gameTrophiesUrl,
+      guideUrl: links.psnpGuideUrl,
+      gameOwners: stats.gameOwners.count,
+      platinumAchievers: stats.platinumAchievers.count,
+      platinumPercent: stats.platinumAchievers.percent,
+      averageCompletion: stats.averageCompletion.value,
+      hundredPercentCompleted: stats.hundredPercentCompleted.count,
+      hundredPercentPercent: stats.hundredPercentCompleted.percent
+    };
+  }
   function sourceMeta(snap) {
     if (snap && snap.source === 'steamhunters') {
       return { id: 'steamhunters', label: 'SteamHunters', short: 'SH', includesSelf: true };
@@ -3726,20 +3971,21 @@
     if (!/^https:\/\/(?:www\.)?(?:steamhunters|psnprofiles)\.com\//i.test(clean)) return null;
     return clean;
   }
-  function extractLinksFromHtml(html) {
+  function extractLinksFromHtml(html, pageUrl) {
     const empty = {
       shSourceUrl: null,
       shProfilesByName: new Map(),
       shProfilesByDate: new Map(),
       psnpSourceUrl: null,
-      psnpGameTrophiesUrl: null
+      psnpGameTrophiesUrl: null,
+      psnpGuideUrl: null
     };
     if (!html || typeof DOMParser === 'undefined') return empty;
     const rawHtml = String(html);
     let defaultOrigin = null;
     if (/steamhunters\.com|\/apps\/\d+\/achievements|\/profiles\/\d+\/apps\//i.test(rawHtml)) {
       defaultOrigin = 'https://steamhunters.com';
-    } else if (/psnprofiles\.com|\/troph(?:y|ies)\/\d+-/i.test(rawHtml)) {
+    } else if (/psnprofiles\.com|\/troph(?:y|ies)\/\d+-/i.test(rawHtml) || /^https:\/\/(?:www\.)?psnprofiles\.com\//i.test(String(pageUrl || ''))) {
       defaultOrigin = 'https://psnprofiles.com';
     }
     const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
@@ -3808,6 +4054,9 @@
         if (!empty.psnpGameTrophiesUrl && /^https:\/\/(?:www\.)?psnprofiles\.com\/trophies\/\d+-[^/?#]+$/i.test(url)) {
           empty.psnpGameTrophiesUrl = url;
         }
+        if (!empty.psnpGuideUrl && /^https:\/\/(?:www\.)?psnprofiles\.com\/guide\/\d+-[^/?#]+-trophy-guide\/?(?:\?.*)?$/i.test(url)) {
+          empty.psnpGuideUrl = url;
+        }
       }
     }
 
@@ -3852,10 +4101,6 @@
       else if (rarityPct <= 40) rarityLabel = 'Rare';
       else rarityLabel = 'Common';
     }
-
-    const ownersMatch = clean.match(/([\d.,]+)\s*Players\s*&\s*Owners/i)
-      || clean.match(/Players\s*([\d.,]+)/i);
-    const gameOwners = ownersMatch ? parseIntSep(ownersMatch[1]) : null;
 
     // Isolate the player list body between the first Showing/Heading line and the footer
     let bodyRaw = raw;
@@ -3952,7 +4197,6 @@
     return {
       source: 'steamhunters',
       achievers,
-      gameOwners,
       rarityPct,
       rarityLabel,
       sourceUrl,
@@ -3966,12 +4210,12 @@
     };
   }
 
-  function parsePsnpTrophyPaste(rawText, trophy, pastedHtml) {
+  function parsePsnpTrophyPaste(rawText, trophy, pastedHtml, fallbackUrl) {
     const raw = String(rawText || '').replace(/\r\n?/g, '\n');
     if (/steamhunters\.com|Steam Hunters|Showing\s+[\d.,]+\s*[–-]\s*[\d.,]+\s+of\s+[\d.,]+\s+players|\d{1,2}\s+[A-Za-z]{3}\s+['’]\d{2}\s+@\s+\d{1,2}:\d{2}\s*[ap]m/i.test(raw)) {
       return parseSteamHuntersPaste(raw, trophy, pastedHtml);
     }
-    const htmlLinks = extractLinksFromHtml(pastedHtml);
+    const htmlLinks = extractLinksFromHtml(pastedHtml, fallbackUrl);
     let sourceUrl = null;
     const cabMatch = raw.match(/\[Add to Cabinet\]\((https:\/\/psnprofiles\.com\/trophy\/[^\s)]+)\)/i)
       || raw.match(/\[Go Premium\]\((https:\/\/psnprofiles\.com\/trophy\/[^\s)]+)\)/i);
@@ -3988,9 +4232,6 @@
     let clean = raw.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
     const footerMatch = clean.search(/PSNProfiles is not affiliated|©\s*20\d\d/i);
     if (footerMatch !== -1) clean = clean.slice(0, footerMatch);
-
-    const ownersMatch = clean.match(/([\d,]+)\s*Game Owners/i);
-    const gameOwners = ownersMatch ? parseInt(ownersMatch[1].replace(/,/g, ''), 10) : null;
 
     let achievers = null;
     const achRe = /([\d,]+)\s*Achievers\b/gi;
@@ -4057,7 +4298,6 @@
     return {
       source: 'psnprofiles',
       achievers,
-      gameOwners,
       rarityPct,
       rarityLabel,
       sourceUrl,
@@ -4349,7 +4589,6 @@
           <div class="psnp-stat-pills num">
             <span class="psnp-stat-pill">${sourceIconSvg(snap, 13)}<strong>${src.label}</strong></span>
             ${dispAchievers ? `<span class="psnp-stat-pill">Achievers: <strong>${fmtNum(dispAchievers)}</strong></span>` : ''}
-            ${snap.gameOwners ? `<span class="psnp-stat-pill">Game Owners: <strong>${fmtNum(snap.gameOwners)}</strong></span>` : ''}
             ${rarText ? `<span class="psnp-stat-pill">${src.short}-Seltenheit: <strong>${esc(rarText)}</strong></span>` : ''}
             ${placement.latestEntry ? `<span class="psnp-stat-pill">Zuletzt erhalten: <strong>${esc(placement.latestEntry.name)}</strong> (${fmtDateSec(placement.latestEntry.iso)})</span>` : ''}
             ${placement.preserved ? `<span class="psnp-stat-pill">🔒 <strong>Rang beibehalten</strong></span>` : ''}
@@ -4591,11 +4830,37 @@
       .replace(/[^a-z0-9]+/g, '');
   }
 
+  function mergePsnpGameInfo(store, game, parsed) {
+    const statKeys = [
+      'gameOwners', 'platinumAchievers', 'platinumPercent',
+      'averageCompletion', 'hundredPercentCompleted', 'hundredPercentPercent'
+    ];
+    const hasStats = statKeys.some(key => parsed[key] !== null && parsed[key] !== undefined);
+    if (!hasStats && !parsed.guideUrl) return false;
+
+    const previous = store.gameInfo[game.id] || {};
+    const gameTrophiesUrl = normalizePsnpGamePageUrl(parsed.gameTrophiesUrl) ||
+      normalizePsnpGamePageUrl(parsed.sourceUrl);
+    const next = {
+      ...previous,
+      sourceUrl: gameTrophiesUrl || previous.sourceUrl || null,
+      guideUrl: normalizePsnpGuideUrl(parsed.guideUrl) || previous.guideUrl || null,
+      importedUtc: new Date().toISOString()
+    };
+    statKeys.forEach(key => {
+      if (parsed[key] !== null && parsed[key] !== undefined) next[key] = parsed[key];
+    });
+    store.gameInfo[game.id] = next;
+    if (gameTrophiesUrl) store.gameUrls[game.id] = gameTrophiesUrl;
+    return true;
+  }
+
   function saveTrophySnapshotFromPaste(game, trophy, rawText, rawHtml, fallbackUrl) {
-    const parsed = parsePsnpTrophyPaste(rawText, trophy, rawHtml);
+    const parsed = parsePsnpTrophyPaste(rawText, trophy, rawHtml, fallbackUrl);
     if (!parsed.sourceUrl && fallbackUrl) {
       parsed.sourceUrl = fallbackUrl;
     }
+    delete parsed.gameOwners;
     const store = loadPsnpStore();
     const key = trophyStoreKey(game.id, trophy.apiName);
     const prevSnap = store.trophies[key] || null;
@@ -4634,6 +4899,11 @@
         parsed.savedRank = { ...carry, preserved: true };
       }
     }
+    const gameInfoUpdated = parsed.source === 'psnprofiles' &&
+      mergePsnpGameInfo(store, game, {
+        ...parsePsnpGamePage(rawText, rawHtml, fallbackUrl),
+        guideUrl: null
+      });
     store.trophies[key] = parsed;
     if (parsed.gameTrophiesUrl) {
       store.gameUrls[game.id] = parsed.gameTrophiesUrl;
@@ -4641,9 +4911,11 @@
     savePsnpStore(store);
     editingPsnpKey = null;
     lastPastedHtml = '';
-    if (currentModalGame && currentModalGame.id === game.id && currentDrawModalBody) {
-      currentDrawModalBody();
+    if (currentModalGame && currentModalGame.id === game.id) {
+      if (gameInfoUpdated) openGame(game.id, { openApi: trophy.apiName });
+      else if (currentDrawModalBody) currentDrawModalBody();
     }
+    if (gameInfoUpdated) renderGamesTab();
     renderOverview();
     refreshTrophyLog();
     renderUpdatesTab();
@@ -4733,6 +5005,51 @@
     return null;
   }
 
+  function isPsnpGamePage(url) {
+    return /^https:\/\/(?:www\.)?psnprofiles\.com\/trophies\/\d+-[^/?#]+\/?(?:[?#].*)?$/i.test(String(url || ''));
+  }
+
+  function matchInboxPsnpGame(item) {
+    const url = String(item.url || '');
+    const match = url.match(/^https:\/\/(?:www\.)?psnprofiles\.com\/trophies\/\d+-([^/?#]+)\/?(?:[?#].*)?$/i);
+    if (!match) return null;
+    const store = loadPsnpStore();
+    const normUrl = normInboxUrl(url);
+    const exact = DATA.games.filter(game => {
+      const info = store.gameInfo[game.id] || {};
+      return [store.gameUrls[game.id], info.sourceUrl]
+        .some(savedUrl => savedUrl && normInboxUrl(savedUrl) === normUrl);
+    });
+    if (exact.length === 1) return exact[0];
+
+    const slugName = normMatchName(match[1].replace(/^\d+-/, ''));
+    const titleBase = String(item.title || '')
+      .split(/[|•]/)[0]
+      .replace(/\s*[-–]\s*Trophies?.*$/i, '')
+      .trim();
+    const titleName = normMatchName(titleBase);
+    const candidates = DATA.games.filter(game => {
+      const name = normMatchName(game.name);
+      return name && (name === slugName || (titleName && name === titleName));
+    });
+    if (currentModalGame && candidates.some(game => game.id === currentModalGame.id)) return currentModalGame;
+    return candidates.length === 1 ? candidates[0] : null;
+  }
+
+  function savePsnpGameInfoFromPaste(game, rawText, rawHtml, fallbackUrl) {
+    const parsed = parsePsnpGamePage(rawText, rawHtml, fallbackUrl);
+    const store = loadPsnpStore();
+    if (!mergePsnpGameInfo(store, game, parsed)) {
+      throw new Error('Auf der PSNProfiles-Seite wurden weder die Spielstatistiken noch ein Guide-Link erkannt.');
+    }
+
+    savePsnpStore(store);
+    if (currentModalGame && currentModalGame.id === game.id) openGame(game.id);
+    renderGamesTab();
+    renderUpdatesTab();
+    return store.gameInfo[game.id];
+  }
+
   function processInboxItem(item) {
     if (!item || typeof item !== 'object') return false;
     const urlStr = String(item.url || '');
@@ -4782,6 +5099,42 @@
         showToast({
           type: 'err',
           title: 'Leaderboard nicht erkannt',
+          message: err && err.message ? err.message : String(err)
+        });
+        return false;
+      }
+    }
+
+    if (isPsnpGamePage(urlStr)) {
+      const game = matchInboxPsnpGame(item);
+      if (!game) {
+        showToast({
+          type: 'warn',
+          title: 'PSNProfiles-Spielseite nicht zugeordnet',
+          message: 'Öffne zuerst das passende Spiel im Dashboard und sende die PSNProfiles-Seite danach erneut. Doppelte Spielversionen müssen so eindeutig ausgewählt werden.',
+          duration: 9000
+        });
+        return false;
+      }
+      try {
+        const saved = savePsnpGameInfoFromPaste(game, rawText, item.html || '', urlStr);
+        const details = [
+          saved.gameOwners !== undefined ? `${fmtNum(saved.gameOwners)} Game Owners` : '',
+          saved.platinumAchievers !== undefined ? `${fmtNum(saved.platinumAchievers)} Platinum Achievers` : '',
+          saved.averageCompletion !== undefined ? `${fmtPsnpPercent(saved.averageCompletion)} Ø` : ''
+        ].filter(Boolean).join(' · ');
+        showToast({
+          type: 'ok',
+          title: 'PSNProfiles-Spielinfos gespeichert',
+          message: `${game.name}${details ? ` · ${details}` : ''}`,
+          actionLabel: 'Anzeigen',
+          onAction: () => openGame(game.id)
+        });
+        return true;
+      } catch (err) {
+        showToast({
+          type: 'err',
+          title: 'PSNProfiles-Spielseite nicht erkannt',
           message: err && err.message ? err.message : String(err)
         });
         return false;
@@ -5022,7 +5375,6 @@
                 <strong style="color:var(--text);font-weight:500">${esc(item.g.name)}</strong>
                 <span>· Stand: ${esc(item.dateText)}</span>
                 ${item.dispAch ? `<span>· ${fmtNum(item.dispAch)} Achievers</span>` : ''}
-                ${item.snap.gameOwners ? `<span>· ${fmtNum(item.snap.gameOwners)} Owners</span>` : ''}
               </div>
             </div>
             <span class="upd-age ${item.ageCls} num">${esc(item.ageLabel)}</span>
@@ -5182,7 +5534,14 @@
     editingPsnpKey = (opts.openApi && opts.edit) ? opts.openApi : null;
     lastPastedHtml = '';
 
-    const guideUrl = 'https://psnprofiles.com/search/guides?q=' + encodeURIComponent(g.name);
+    const psnpStore = loadPsnpStore();
+    const gameInfo = psnpStore.gameInfo[g.id] || {};
+    const gameInfoAge = gameInfo.importedUtc ? ageBadgeInfo(gameInfo.importedUtc) : null;
+    const savedGuideUrl = normalizePsnpGuideUrl(gameInfo.guideUrl);
+    const guideUrl = savedGuideUrl || ('https://psnprofiles.com/search/guides?q=' + encodeURIComponent(g.name));
+    const psnpGameUrl = normalizePsnpGamePageUrl(psnpStore.gameUrls[g.id]) ||
+      normalizePsnpGamePageUrl(gameInfo.sourceUrl) ||
+      ('https://psnprofiles.com/search/games?q=' + encodeURIComponent(g.name));
     const shUrl = steamHuntersUrl(g);
     const GRADE_ORDER = { platinum: 0, gold: 1, silver: 2, bronze: 3 };
     const tsOf = t => (t.unlocked && t.unlockTime) ? (new Date(t.unlockTime).getTime() || 0) : 0;
@@ -5296,8 +5655,12 @@
               <span class="mini-g">${trophySvg('silver', 16)}${g.grades.silver}/${g.allGrades.silver}</span>
               <span class="mini-g">${trophySvg('bronze', 16)}${g.grades.bronze}/${g.allGrades.bronze}</span>
             </div>
+            ${renderPsnpGameStats(gameInfo)}
+            ${gameInfoAge ? `<span class="upd-age ${gameInfoAge.cls} num psnp-game-info-updated" title="Zuletzt aktualisiert: ${esc(gameInfoAge.dateText)}">${esc(gameInfoAge.label)}</span>` : ''}
+            ${(!IS_READONLY_WEB && !gameInfo.importedUtc) ? '<div class="psnp-game-info-hint">PSNProfiles-Spielseite öffnen und „Ans Dashboard senden“ klicken, um Guide und Statistiken zu übernehmen.</div>' : ''}
             <div class="modal-links">
-              <a class="ext-link" href="${guideUrl}" target="_blank" rel="noopener">PSNProfiles Guide ↗</a>
+              <a class="ext-link" href="${esc(guideUrl)}" target="_blank" rel="noopener">${savedGuideUrl ? 'PSNProfiles Guide ↗' : 'PSNProfiles Guide suchen ↗'}</a>
+              <a class="ext-link" href="${esc(psnpGameUrl)}" target="_blank" rel="noopener">PSNProfiles Spielseite ↗</a>
               ${shUrl ? `<a class="ext-link" href="${shUrl}" target="_blank" rel="noopener">SteamHunters ↗</a>` : ''}
             </div>
           </div>
