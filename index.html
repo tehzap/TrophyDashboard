@@ -3815,13 +3815,22 @@
     if (!empty.psnpSourceUrl && psnpFallbackUrl) empty.psnpSourceUrl = psnpFallbackUrl;
     return empty;
   }
+  function canonicalizeSteamHuntersAchievementUrl(rawUrl) {
+    const raw = String(rawUrl || '').trim();
+    if (!raw) return raw;
+    const m = raw.match(/^https:\/\/(?:www\.)?steamhunters\.com\/(?:(?:profiles\/\d+|id\/[^/?#]+)\/)?apps\/(\d+)\/achievements\/(\d+)\/users(?:[/?#].*)?$/i);
+    if (m) {
+      return `https://steamhunters.com/apps/${m[1]}/achievements/${m[2]}/users?sort=unlocked_this`;
+    }
+    return raw;
+  }
   function parseSteamHuntersPaste(rawText, trophy, pastedHtml) {
     const raw = String(rawText || '').replace(/\r\n?/g, '\n');
     const htmlLinks = extractLinksFromHtml(pastedHtml);
     const urlMatch = raw.match(/\[permalink\]\((https:\/\/steamhunters\.com\/[^\s)]+)\)/i)
       || raw.match(/\[View global game page\]\((https:\/\/steamhunters\.com\/[^\s)]+)\)/i)
       || raw.match(/https:\/\/steamhunters\.com\/[^\s)\]]+\/achievements\/\d+\/users[^\s)\]]*/i);
-    const sourceUrl = (urlMatch ? (urlMatch[1] || urlMatch[0]) : null) || htmlLinks.shSourceUrl || null;
+    const sourceUrl = canonicalizeSteamHuntersAchievementUrl((urlMatch ? (urlMatch[1] || urlMatch[0]) : null) || htmlLinks.shSourceUrl || null) || null;
 
     let clean = raw.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
     const showRe = /Showing\s+([\d.,]+)\s*[–-]\s*([\d.,]+)\s+of\s+([\d.,]+)\s+players/gi;
@@ -4267,7 +4276,9 @@
       : savedGameUrl
         ? 'PSNProfiles Spiel-Trophäen ↗'
         : 'Spiel auf PSNProfiles suchen ↗';
-    const shUrl = (snap && snap.source === 'steamhunters' && snap.sourceUrl) ? snap.sourceUrl : steamHuntersUrl(g);
+    const shUrl = (snap && snap.source === 'steamhunters' && snap.sourceUrl)
+      ? canonicalizeSteamHuntersAchievementUrl(snap.sourceUrl)
+      : steamHuntersUrl(g);
     const shLabel = (snap && snap.source === 'steamhunters' && snap.sourceUrl) ? 'SteamHunters Erfolg ↗' : 'SteamHunters ↗';
 
     const isEditing = !IS_READONLY_WEB && (!snap || editingPsnpKey === t.apiName);
@@ -4591,6 +4602,9 @@
     if (sameSource && !parsed.sourceUrl && prevSnap.sourceUrl) {
       parsed.sourceUrl = prevSnap.sourceUrl;
     }
+    if (parsed.source === 'steamhunters' && parsed.sourceUrl) {
+      parsed.sourceUrl = canonicalizeSteamHuntersAchievementUrl(parsed.sourceUrl);
+    }
     if (sameSource && parsed.source === 'steamhunters') {
       if (!parsed.firstAchievers.length && Array.isArray(prevSnap.firstAchievers) && prevSnap.firstAchievers.length) {
         parsed.firstAchievers = prevSnap.firstAchievers;
@@ -4872,6 +4886,9 @@
       const sMeta = sourceMeta(snap);
 
       let extUrl = snap.sourceUrl || '';
+      if (extUrl && src === 'steamhunters') {
+        extUrl = canonicalizeSteamHuntersAchievementUrl(extUrl);
+      }
       if (!extUrl) {
         if (src === 'steamhunters') {
           extUrl = steamHuntersUrl(g) || ('https://steamhunters.com/games?q=' + encodeURIComponent(g.name));
