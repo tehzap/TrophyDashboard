@@ -3,20 +3,19 @@
     "trophies": {
       "da1aff1c-ae51-410b-9bd7-b48a010f8805::KNT_Achievement_06": {
         "source": "psnprofiles",
-        "achievers": 46563,
-        "gameOwners": 55790,
+        "achievers": 46652,
         "rarityPct": 83.46,
         "rarityLabel": "COMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/41814-007-first-light/7-win-lose-or-die",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
-        "importedUtc": "2026-12-11T19:29:40.724Z",
+        "importedUtc": "2026-12-12T19:44:22.008Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 46560,
-          "before": 46559,
-          "after": 4,
+          "rank": 46631,
+          "before": 46630,
+          "after": 22,
           "unlockTime": "2026-12-10T20:17:40.0000000Z"
         },
         "firstAchievers": [
@@ -84,225 +83,223 @@
         "latestAchievers": [
           {
             "rank": 1,
-            "name": "Aleks-Croft",
-            "ts": 1796988301000,
-            "iso": "2026-12-11T11:25:01.000Z"
+            "name": "oahusurfmonk",
+            "ts": 1797102897000,
+            "iso": "2026-12-12T19:14:57.000Z"
           },
           {
             "rank": 2,
-            "name": "DanshiHR",
-            "ts": 1796939288000,
-            "iso": "2026-12-10T21:48:08.000Z"
+            "name": "Provisorus",
+            "ts": 1797092687000,
+            "iso": "2026-12-12T16:24:47.000Z"
           },
           {
             "rank": 3,
-            "name": "DenUrs_Be",
-            "ts": 1796938377000,
-            "iso": "2026-12-10T21:32:57.000Z"
+            "name": "Blizzzrdd",
+            "ts": 1797091935000,
+            "iso": "2026-12-12T16:12:15.000Z"
           },
           {
             "rank": 4,
-            "name": "DioPeluca",
-            "ts": 1796937308000,
-            "iso": "2026-12-10T21:15:08.000Z"
+            "name": "IAmTheRealMortal",
+            "ts": 1797080059000,
+            "iso": "2026-12-12T12:54:19.000Z"
           },
           {
             "rank": 5,
-            "name": "liverpool12zzz",
-            "ts": 1796930506000,
-            "iso": "2026-12-10T19:21:46.000Z"
+            "name": "aydenarvind",
+            "ts": 1797074868000,
+            "iso": "2026-12-12T11:27:48.000Z"
           },
           {
             "rank": 6,
-            "name": "Evilspacecow",
-            "ts": 1796918950000,
-            "iso": "2026-12-10T16:09:10.000Z"
+            "name": "StanV100",
+            "ts": 1797069521000,
+            "iso": "2026-12-12T09:58:41.000Z"
           },
           {
             "rank": 7,
-            "name": "KingTricksterJr",
-            "ts": 1796888219000,
-            "iso": "2026-12-10T07:36:59.000Z"
+            "name": "VaticanShadovv",
+            "ts": 1797068467000,
+            "iso": "2026-12-12T09:41:07.000Z"
           },
           {
             "rank": 8,
-            "name": "radaomacka",
-            "ts": 1796880216000,
-            "iso": "2026-12-10T05:23:36.000Z"
+            "name": "Guns4Hire28",
+            "ts": 1797067741000,
+            "iso": "2026-12-12T09:29:01.000Z"
           },
           {
             "rank": 9,
-            "name": "KREX-700",
-            "ts": 1796872363000,
-            "iso": "2026-12-10T03:12:43.000Z"
+            "name": "kirachem",
+            "ts": 1797058375000,
+            "iso": "2026-12-12T06:52:55.000Z"
           },
           {
             "rank": 10,
-            "name": "RabbsA13",
-            "ts": 1796864383000,
-            "iso": "2026-12-10T00:59:43.000Z"
+            "name": "delayedkarma",
+            "ts": 1797057830000,
+            "iso": "2026-12-12T06:43:50.000Z"
           }
         ]
       },
       "da1aff1c-ae51-410b-9bd7-b48a010f8805::KNT_Achievement_05": {
         "source": "psnprofiles",
-        "achievers": 48346,
-        "gameOwners": 55680,
-        "rarityPct": 86.83,
-        "rarityLabel": "Common",
+        "achievers": 48523,
+        "rarityPct": 86.81,
+        "rarityLabel": "COMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/41814-007-first-light/6-skyfall",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
-        "importedUtc": "2026-12-11T19:07:44.160Z",
+        "importedUtc": "2026-12-12T19:39:44.716Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 48330,
-          "before": 48329,
-          "after": 17,
+          "rank": 48492,
+          "before": 48491,
+          "after": 32,
           "unlockTime": "2026-12-09T20:04:53.0000000Z"
         },
         "firstAchievers": [
           {
             "rank": 1,
             "name": "Ronse179",
-            "ts": 1779455912000,
-            "iso": "2026-05-22T13:18:32.000Z"
+            "ts": 1779448712000,
+            "iso": "2026-05-22T11:18:32.000Z"
           },
           {
             "rank": 2,
             "name": "Nonprofitgenie",
-            "ts": 1779471875000,
-            "iso": "2026-05-22T17:44:35.000Z"
+            "ts": 1779464675000,
+            "iso": "2026-05-22T15:44:35.000Z"
           },
           {
             "rank": 3,
             "name": "ObsiEez",
-            "ts": 1779498490000,
-            "iso": "2026-05-23T01:08:10.000Z"
+            "ts": 1779491290000,
+            "iso": "2026-05-22T23:08:10.000Z"
           },
           {
             "rank": 4,
             "name": "PowerPyx",
-            "ts": 1779498709000,
-            "iso": "2026-05-23T01:11:49.000Z"
+            "ts": 1779491509000,
+            "iso": "2026-05-22T23:11:49.000Z"
           },
           {
             "rank": 5,
             "name": "BurnOutBright",
-            "ts": 1779501370000,
-            "iso": "2026-05-23T01:56:10.000Z"
+            "ts": 1779494170000,
+            "iso": "2026-05-22T23:56:10.000Z"
           },
           {
             "rank": 6,
             "name": "SHADOWFORKS",
-            "ts": 1779519602000,
-            "iso": "2026-05-23T07:00:02.000Z"
+            "ts": 1779512402000,
+            "iso": "2026-05-23T05:00:02.000Z"
           },
           {
             "rank": 7,
             "name": "double_oh_calvin",
-            "ts": 1779533288000,
-            "iso": "2026-05-23T10:48:08.000Z"
+            "ts": 1779526088000,
+            "iso": "2026-05-23T08:48:08.000Z"
           },
           {
             "rank": 8,
             "name": "SonMichael",
-            "ts": 1779538962000,
-            "iso": "2026-05-23T12:22:42.000Z"
+            "ts": 1779531762000,
+            "iso": "2026-05-23T10:22:42.000Z"
           },
           {
             "rank": 9,
             "name": "ooIIaaff",
-            "ts": 1779542081000,
-            "iso": "2026-05-23T13:14:41.000Z"
+            "ts": 1779534881000,
+            "iso": "2026-05-23T11:14:41.000Z"
           },
           {
             "rank": 10,
             "name": "RuancarloSilva",
-            "ts": 1779546178000,
-            "iso": "2026-05-23T14:22:58.000Z"
+            "ts": 1779538978000,
+            "iso": "2026-05-23T12:22:58.000Z"
           }
         ],
         "latestAchievers": [
           {
             "rank": 1,
-            "name": "StanV100",
-            "ts": 1797013654000,
-            "iso": "2026-12-11T18:27:34.000Z"
+            "name": "TheaFrost98",
+            "ts": 1797094097000,
+            "iso": "2026-12-12T16:48:17.000Z"
           },
           {
             "rank": 2,
-            "name": "oahusurfmonk",
-            "ts": 1797012668000,
-            "iso": "2026-12-11T18:11:08.000Z"
+            "name": "fajitas-r-fab",
+            "ts": 1797083884000,
+            "iso": "2026-12-12T13:58:04.000Z"
           },
           {
             "rank": 3,
-            "name": "Nav_Nav69",
-            "ts": 1797000461000,
-            "iso": "2026-12-11T14:47:41.000Z"
+            "name": "aydenarvind",
+            "ts": 1797067023000,
+            "iso": "2026-12-12T09:17:03.000Z"
           },
           {
             "rank": 4,
-            "name": "delayedkarma",
-            "ts": 1796980459000,
-            "iso": "2026-12-11T09:14:19.000Z"
+            "name": "freddie_pope",
+            "ts": 1797057028000,
+            "iso": "2026-12-12T06:30:28.000Z"
           },
           {
             "rank": 5,
-            "name": "Aleks-Croft",
-            "ts": 1796944754000,
-            "iso": "2026-12-10T23:19:14.000Z"
+            "name": "FatalDecree",
+            "ts": 1797047974000,
+            "iso": "2026-12-12T03:59:34.000Z"
           },
           {
             "rank": 6,
-            "name": "tjmd80",
-            "ts": 1796943437000,
-            "iso": "2026-12-10T22:57:17.000Z"
+            "name": "E-Lo2032",
+            "ts": 1797044649000,
+            "iso": "2026-12-12T03:04:09.000Z"
           },
           {
             "rank": 7,
-            "name": "MeyersSP",
-            "ts": 1796942312000,
-            "iso": "2026-12-10T22:38:32.000Z"
+            "name": "atownmania",
+            "ts": 1797041643000,
+            "iso": "2026-12-12T02:14:03.000Z"
           },
           {
             "rank": 8,
-            "name": "ZephyrZaku",
-            "ts": 1796931726000,
-            "iso": "2026-12-10T19:42:06.000Z"
+            "name": "kumail786",
+            "ts": 1797038915000,
+            "iso": "2026-12-12T01:28:35.000Z"
           },
           {
             "rank": 9,
-            "name": "Tony_Koks",
-            "ts": 1796928059000,
-            "iso": "2026-12-10T18:40:59.000Z"
+            "name": "IAmTheRealMortal",
+            "ts": 1797034217000,
+            "iso": "2026-12-12T00:10:17.000Z"
           },
           {
             "rank": 10,
-            "name": "liverpool12zzz",
-            "ts": 1796921237000,
-            "iso": "2026-12-10T16:47:17.000Z"
+            "name": "Guns4Hire28",
+            "ts": 1797028995000,
+            "iso": "2026-12-11T22:43:15.000Z"
           }
         ]
       },
       "da1aff1c-ae51-410b-9bd7-b48a010f8805::KNT_Achievement_04": {
         "source": "psnprofiles",
-        "achievers": 48701,
-        "gameOwners": 55790,
-        "rarityPct": 87.29,
+        "achievers": 48789,
+        "rarityPct": 87.28,
         "rarityLabel": "COMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/41814-007-first-light/5-i-expect-you-to-die",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
-        "importedUtc": "2026-12-12T11:14:57.274Z",
+        "importedUtc": "2026-12-13T07:25:42.126Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 48670,
-          "before": 48669,
-          "after": 32,
+          "rank": 48743,
+          "before": 48742,
+          "after": 47,
           "unlockTime": "2026-12-09T08:22:11.0000000Z"
         },
         "firstAchievers": [
@@ -370,82 +367,81 @@
         "latestAchievers": [
           {
             "rank": 1,
-            "name": "FatalDecree",
-            "ts": 1797050060000,
-            "iso": "2026-12-12T04:34:20.000Z"
+            "name": "JDubs1129",
+            "ts": 1797133877000,
+            "iso": "2026-12-13T03:51:17.000Z"
           },
           {
             "rank": 2,
-            "name": "atownmania",
-            "ts": 1797044171000,
-            "iso": "2026-12-12T02:56:11.000Z"
+            "name": "owlHead7",
+            "ts": 1797113874000,
+            "iso": "2026-12-12T22:17:54.000Z"
           },
           {
             "rank": 3,
-            "name": "kumail786",
-            "ts": 1797041029000,
-            "iso": "2026-12-12T02:03:49.000Z"
+            "name": "cjninja125",
+            "ts": 1797106980000,
+            "iso": "2026-12-12T20:23:00.000Z"
           },
           {
             "rank": 4,
-            "name": "IAmTheRealMortal",
-            "ts": 1797036576000,
-            "iso": "2026-12-12T00:49:36.000Z"
+            "name": "SirLinkalot777",
+            "ts": 1797104241000,
+            "iso": "2026-12-12T19:37:21.000Z"
           },
           {
             "rank": 5,
-            "name": "Guns4Hire28",
-            "ts": 1797031413000,
-            "iso": "2026-12-11T23:23:33.000Z"
+            "name": "Cester2",
+            "ts": 1797096738000,
+            "iso": "2026-12-12T17:32:18.000Z"
           },
           {
             "rank": 6,
-            "name": "VaticanShadovv",
-            "ts": 1797024076000,
-            "iso": "2026-12-11T21:21:16.000Z"
+            "name": "TheaFrost98",
+            "ts": 1797096081000,
+            "iso": "2026-12-12T17:21:21.000Z"
           },
           {
             "rank": 7,
-            "name": "E-Lo2032",
-            "ts": 1797017881000,
-            "iso": "2026-12-11T19:38:01.000Z"
+            "name": "seiya6380",
+            "ts": 1797095269000,
+            "iso": "2026-12-12T17:07:49.000Z"
           },
           {
             "rank": 8,
-            "name": "StanV100",
-            "ts": 1797012890000,
-            "iso": "2026-12-11T18:14:50.000Z"
+            "name": "EndGeneration",
+            "ts": 1797086316000,
+            "iso": "2026-12-12T14:38:36.000Z"
           },
           {
             "rank": 9,
-            "name": "Nav_Nav69",
-            "ts": 1796999406000,
-            "iso": "2026-12-11T14:30:06.000Z"
+            "name": "aydenarvind",
+            "ts": 1797069606000,
+            "iso": "2026-12-12T10:00:06.000Z"
           },
           {
             "rank": 10,
-            "name": "Dokumlu_Camgoz8",
-            "ts": 1796981646000,
-            "iso": "2026-12-11T09:34:06.000Z"
+            "name": "freddie_pope",
+            "ts": 1797059703000,
+            "iso": "2026-12-12T07:15:03.000Z"
           }
         ]
       },
       "a22c52e5-f6ee-46b7-8ca0-db5a51d3c8ae::007": {
         "source": "psnprofiles",
-        "achievers": 178413,
-        "gameOwners": 181025,
+        "achievers": 178512,
         "rarityPct": 98.56,
         "rarityLabel": "COMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/29085-astro-bot/8-one-bot-down",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/29085-astro-bot",
-        "importedUtc": "2026-12-11T19:37:34.488Z",
+        "importedUtc": "2026-12-12T19:58:38.478Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 178412,
-          "before": 178411,
-          "after": 2,
+          "rank": 178502,
+          "before": 178501,
+          "after": 11,
           "unlockTime": "2026-12-10T16:09:17.0000000Z"
         },
         "firstAchievers": [
@@ -513,82 +509,81 @@
         "latestAchievers": [
           {
             "rank": 1,
-            "name": "CoaTi_Zer0",
-            "ts": 1797012976000,
-            "iso": "2026-12-11T18:16:16.000Z"
+            "name": "MillyGluecksbaer",
+            "ts": 1797101377000,
+            "iso": "2026-12-12T18:49:37.000Z"
           },
           {
             "rank": 2,
-            "name": "AngelStomp",
-            "ts": 1796969470000,
-            "iso": "2026-12-11T06:11:10.000Z"
+            "name": "Altivelli",
+            "ts": 1797095034000,
+            "iso": "2026-12-12T17:03:54.000Z"
           },
           {
             "rank": 3,
-            "name": "absoludet",
-            "ts": 1796909435000,
-            "iso": "2026-12-10T13:30:35.000Z"
+            "name": "MrOttOtt",
+            "ts": 1797087558000,
+            "iso": "2026-12-12T14:59:18.000Z"
           },
           {
             "rank": 4,
-            "name": "IcarusLiberty1",
-            "ts": 1796894602000,
-            "iso": "2026-12-10T09:23:22.000Z"
+            "name": "adam613-96",
+            "ts": 1797057995000,
+            "iso": "2026-12-12T06:46:35.000Z"
           },
           {
             "rank": 5,
-            "name": "spyBUDDHA",
-            "ts": 1796892291000,
-            "iso": "2026-12-10T08:44:51.000Z"
+            "name": "maipham",
+            "ts": 1797047511000,
+            "iso": "2026-12-12T03:51:51.000Z"
           },
           {
             "rank": 6,
-            "name": "felps_axs",
-            "ts": 1796859417000,
-            "iso": "2026-12-09T23:36:57.000Z"
+            "name": "Ludny",
+            "ts": 1797039519000,
+            "iso": "2026-12-12T01:38:39.000Z"
           },
           {
             "rank": 7,
-            "name": "chazza9120",
-            "ts": 1796853350000,
-            "iso": "2026-12-09T21:55:50.000Z"
+            "name": "Trophy_Rooney",
+            "ts": 1797037613000,
+            "iso": "2026-12-12T01:06:53.000Z"
           },
           {
             "rank": 8,
-            "name": "TombLurkin",
-            "ts": 1796843447000,
-            "iso": "2026-12-09T19:10:47.000Z"
+            "name": "Maitre_Cocofou",
+            "ts": 1797029327000,
+            "iso": "2026-12-11T22:48:47.000Z"
           },
           {
             "rank": 9,
-            "name": "ThistledRuby",
-            "ts": 1796836981000,
-            "iso": "2026-12-09T17:23:01.000Z"
+            "name": "neumanmark",
+            "ts": 1797025677000,
+            "iso": "2026-12-11T21:47:57.000Z"
           },
           {
             "rank": 10,
-            "name": "SadistPXC",
-            "ts": 1796833777000,
-            "iso": "2026-12-09T16:29:37.000Z"
+            "name": "CoaTi_Zer0",
+            "ts": 1797012976000,
+            "iso": "2026-12-11T18:16:16.000Z"
           }
         ]
       },
       "1c4fc221-afff-4c38-ad5e-2667179f15d8::TLOTF_ACHIEVEMENT_043": {
         "source": "psnprofiles",
-        "achievers": 16652,
-        "gameOwners": 70558,
-        "rarityPct": 23.6,
+        "achievers": 16665,
+        "rarityPct": 23.59,
         "rarityLabel": "UNCOMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/24104-lords-of-the-fallen/43-travels-resumed",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/24104-lords-of-the-fallen",
-        "importedUtc": "2026-12-11T20:15:56.314Z",
+        "importedUtc": "2026-12-12T20:01:44.980Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 16640,
-          "before": 16639,
-          "after": 13,
+          "rank": 16651,
+          "before": 16650,
+          "after": 15,
           "unlockTime": "2026-12-01T10:31:55.0000000Z"
         },
         "firstAchievers": [
@@ -656,82 +651,81 @@
         "latestAchievers": [
           {
             "rank": 1,
+            "name": "schweppes1love",
+            "ts": 1797092026000,
+            "iso": "2026-12-12T16:13:46.000Z"
+          },
+          {
+            "rank": 2,
             "name": "Flame-platinum",
             "ts": 1796931217000,
             "iso": "2026-12-10T19:33:37.000Z"
           },
           {
-            "rank": 2,
+            "rank": 3,
             "name": "Mellowdems",
             "ts": 1796762962000,
             "iso": "2026-12-08T20:49:22.000Z"
           },
           {
-            "rank": 3,
+            "rank": 4,
             "name": "azdy2013",
             "ts": 1796675649000,
             "iso": "2026-12-07T20:34:09.000Z"
           },
           {
-            "rank": 4,
+            "rank": 5,
             "name": "Frankenfrank_93",
             "ts": 1796655350000,
             "iso": "2026-12-07T14:55:50.000Z"
           },
           {
-            "rank": 5,
+            "rank": 6,
             "name": "spyora_clarke",
             "ts": 1796534828000,
             "iso": "2026-12-06T05:27:08.000Z"
           },
           {
-            "rank": 6,
+            "rank": 7,
             "name": "KratosCriollo",
             "ts": 1796514289000,
             "iso": "2026-12-05T23:44:49.000Z"
           },
           {
-            "rank": 7,
+            "rank": 8,
             "name": "F_ShizZle89",
             "ts": 1796511112000,
             "iso": "2026-12-05T22:51:52.000Z"
           },
           {
-            "rank": 8,
-            "name": "Bewphil",
-            "ts": 1796504563000,
-            "iso": "2026-12-05T21:02:43.000Z"
-          },
-          {
             "rank": 9,
-            "name": "Destructeur3",
-            "ts": 1796406298000,
-            "iso": "2026-12-04T17:44:58.000Z"
+            "name": "ThE-RaToR-PgM-_",
+            "ts": 1796510787000,
+            "iso": "2026-12-05T22:46:27.000Z"
           },
           {
             "rank": 10,
-            "name": "Axellito_95",
-            "ts": 1796216220000,
-            "iso": "2026-12-02T12:57:00.000Z"
+            "name": "Bewphil",
+            "ts": 1796504563000,
+            "iso": "2026-12-05T21:02:43.000Z"
           }
         ]
       },
       "a22c52e5-f6ee-46b7-8ca0-db5a51d3c8ae::015": {
         "source": "psnprofiles",
-        "achievers": 178191,
-        "gameOwners": 181025,
+        "achievers": 178290,
         "rarityPct": 98.43,
         "rarityLabel": "COMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/29085-astro-bot/16-a-puzzling-start",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/29085-astro-bot",
-        "importedUtc": "2026-12-11T19:31:08.074Z",
+        "importedUtc": "2026-12-12T19:57:59.911Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 178190,
-          "before": 178189,
-          "after": 2,
+          "rank": 178280,
+          "before": 178279,
+          "after": 11,
           "unlockTime": "2026-12-10T19:29:41.0000000Z"
         },
         "firstAchievers": [
@@ -799,82 +793,81 @@
         "latestAchievers": [
           {
             "rank": 1,
-            "name": "CoaTi_Zer0",
-            "ts": 1797013097000,
-            "iso": "2026-12-11T18:18:17.000Z"
+            "name": "MillyGluecksbaer",
+            "ts": 1797101709000,
+            "iso": "2026-12-12T18:55:09.000Z"
           },
           {
             "rank": 2,
-            "name": "AngelStomp",
-            "ts": 1796969583000,
-            "iso": "2026-12-11T06:13:03.000Z"
+            "name": "Altivelli",
+            "ts": 1797095160000,
+            "iso": "2026-12-12T17:06:00.000Z"
           },
           {
             "rank": 3,
-            "name": "absoludet",
-            "ts": 1796909539000,
-            "iso": "2026-12-10T13:32:19.000Z"
+            "name": "MrOttOtt",
+            "ts": 1797087686000,
+            "iso": "2026-12-12T15:01:26.000Z"
           },
           {
             "rank": 4,
-            "name": "IcarusLiberty1",
-            "ts": 1796894764000,
-            "iso": "2026-12-10T09:26:04.000Z"
+            "name": "adam613-96",
+            "ts": 1797058109000,
+            "iso": "2026-12-12T06:48:29.000Z"
           },
           {
             "rank": 5,
-            "name": "spyBUDDHA",
-            "ts": 1796892450000,
-            "iso": "2026-12-10T08:47:30.000Z"
+            "name": "maipham",
+            "ts": 1797047638000,
+            "iso": "2026-12-12T03:53:58.000Z"
           },
           {
             "rank": 6,
-            "name": "felps_axs",
-            "ts": 1796859661000,
-            "iso": "2026-12-09T23:41:01.000Z"
+            "name": "Ludny",
+            "ts": 1797039697000,
+            "iso": "2026-12-12T01:41:37.000Z"
           },
           {
             "rank": 7,
-            "name": "chazza9120",
-            "ts": 1796853452000,
-            "iso": "2026-12-09T21:57:32.000Z"
+            "name": "Trophy_Rooney",
+            "ts": 1797037715000,
+            "iso": "2026-12-12T01:08:35.000Z"
           },
           {
             "rank": 8,
-            "name": "TombLurkin",
-            "ts": 1796843661000,
-            "iso": "2026-12-09T19:14:21.000Z"
+            "name": "Maitre_Cocofou",
+            "ts": 1797029463000,
+            "iso": "2026-12-11T22:51:03.000Z"
           },
           {
             "rank": 9,
-            "name": "ThistledRuby",
-            "ts": 1796837098000,
-            "iso": "2026-12-09T17:24:58.000Z"
+            "name": "neumanmark",
+            "ts": 1797025876000,
+            "iso": "2026-12-11T21:51:16.000Z"
           },
           {
             "rank": 10,
-            "name": "SadistPXC",
-            "ts": 1796833898000,
-            "iso": "2026-12-09T16:31:38.000Z"
+            "name": "CoaTi_Zer0",
+            "ts": 1797013097000,
+            "iso": "2026-12-11T18:18:17.000Z"
           }
         ]
       },
       "da1aff1c-ae51-410b-9bd7-b48a010f8805::KNT_Achievement_30": {
         "source": "psnprofiles",
-        "achievers": 32393,
-        "gameOwners": 55790,
-        "rarityPct": 58.06,
+        "achievers": 32437,
+        "rarityPct": 58.03,
         "rarityLabel": "COMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/41814-007-first-light/31-damp-squib",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
-        "importedUtc": "2026-12-12T10:57:23.131Z",
+        "importedUtc": "2026-12-13T07:16:59.732Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 32374,
-          "before": 32373,
-          "after": 20,
+          "rank": 32402,
+          "before": 32401,
+          "after": 36,
           "unlockTime": "2026-12-09T19:57:35.0000000Z"
         },
         "firstAchievers": [
@@ -942,82 +935,81 @@
         "latestAchievers": [
           {
             "rank": 1,
-            "name": "atownmania",
-            "ts": 1797044619000,
-            "iso": "2026-12-12T03:03:39.000Z"
+            "name": "oahusurfmonk",
+            "ts": 1797141260000,
+            "iso": "2026-12-13T05:54:20.000Z"
           },
           {
             "rank": 2,
-            "name": "VaticanShadovv",
-            "ts": 1797024515000,
-            "iso": "2026-12-11T21:28:35.000Z"
+            "name": "SlavaPower",
+            "ts": 1797136637000,
+            "iso": "2026-12-13T04:37:17.000Z"
           },
           {
             "rank": 3,
-            "name": "Foxhound__Delta",
-            "ts": 1797012440000,
-            "iso": "2026-12-11T18:07:20.000Z"
+            "name": "JDubs1129",
+            "ts": 1797134376000,
+            "iso": "2026-12-13T03:59:36.000Z"
           },
           {
             "rank": 4,
-            "name": "Aleks-Croft",
-            "ts": 1796984822000,
-            "iso": "2026-12-11T10:27:02.000Z"
+            "name": "OneSwordStroke",
+            "ts": 1797133694000,
+            "iso": "2026-12-13T03:48:14.000Z"
           },
           {
             "rank": 5,
-            "name": "grogecr",
-            "ts": 1796981503000,
-            "iso": "2026-12-11T09:31:43.000Z"
+            "name": "EndGeneration",
+            "ts": 1797120555000,
+            "iso": "2026-12-13T00:09:15.000Z"
           },
           {
             "rank": 6,
-            "name": "DioPeluca",
-            "ts": 1796964817000,
-            "iso": "2026-12-11T04:53:37.000Z"
+            "name": "SirLinkalot777",
+            "ts": 1797113422000,
+            "iso": "2026-12-12T22:10:22.000Z"
           },
           {
             "rank": 7,
-            "name": "GameOverJester",
-            "ts": 1796964026000,
-            "iso": "2026-12-11T04:40:26.000Z"
+            "name": "Nav_Nav69",
+            "ts": 1797098833000,
+            "iso": "2026-12-12T18:07:13.000Z"
           },
           {
             "rank": 8,
-            "name": "deadloss1982",
-            "ts": 1796938071000,
-            "iso": "2026-12-10T21:27:51.000Z"
+            "name": "ArchEnemy-XXI",
+            "ts": 1797091582000,
+            "iso": "2026-12-12T16:06:22.000Z"
           },
           {
             "rank": 9,
-            "name": "Tony_Koks",
-            "ts": 1796927061000,
-            "iso": "2026-12-10T18:24:21.000Z"
+            "name": "IAmTheRealMortal",
+            "ts": 1797084517000,
+            "iso": "2026-12-12T14:08:37.000Z"
           },
           {
             "rank": 10,
-            "name": "arjunmr97",
-            "ts": 1796911812000,
-            "iso": "2026-12-10T14:10:12.000Z"
+            "name": "malfoyox1",
+            "ts": 1797072417000,
+            "iso": "2026-12-12T10:46:57.000Z"
           }
         ]
       },
       "da1aff1c-ae51-410b-9bd7-b48a010f8805::KNT_Achievement_32": {
         "source": "psnprofiles",
-        "achievers": 29972,
-        "gameOwners": 55790,
-        "rarityPct": 53.72,
+        "achievers": 30018,
+        "rarityPct": 53.7,
         "rarityLabel": "COMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/41814-007-first-light/33-always-have-an-exit-plan",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
-        "importedUtc": "2026-12-12T11:14:38.905Z",
+        "importedUtc": "2026-12-13T07:17:59.987Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 29942,
-          "before": 29941,
-          "after": 31,
+          "rank": 29975,
+          "before": 29974,
+          "after": 44,
           "unlockTime": "2026-12-08T20:11:36.0000000Z"
         },
         "firstAchievers": [
@@ -1085,75 +1077,74 @@
         "latestAchievers": [
           {
             "rank": 1,
-            "name": "lollypop12",
-            "ts": 1797026156000,
-            "iso": "2026-12-11T21:55:56.000Z"
+            "name": "SlavaPower",
+            "ts": 1797136792000,
+            "iso": "2026-12-13T04:39:52.000Z"
           },
           {
             "rank": 2,
-            "name": "MeyersSP",
-            "ts": 1797025027000,
-            "iso": "2026-12-11T21:37:07.000Z"
+            "name": "lacastle_02",
+            "ts": 1797136154000,
+            "iso": "2026-12-13T04:29:14.000Z"
           },
           {
             "rank": 3,
-            "name": "Jammin5187",
-            "ts": 1797014729000,
-            "iso": "2026-12-11T18:45:29.000Z"
+            "name": "NotFlyingVe",
+            "ts": 1797136108000,
+            "iso": "2026-12-13T04:28:28.000Z"
           },
           {
             "rank": 4,
-            "name": "deadloss1982",
-            "ts": 1797000435000,
-            "iso": "2026-12-11T14:47:15.000Z"
+            "name": "DioPeluca",
+            "ts": 1797133980000,
+            "iso": "2026-12-13T03:53:00.000Z"
           },
           {
             "rank": 5,
-            "name": "grogecr",
-            "ts": 1796976461000,
-            "iso": "2026-12-11T08:07:41.000Z"
+            "name": "Xavplatine",
+            "ts": 1797114109000,
+            "iso": "2026-12-12T22:21:49.000Z"
           },
           {
             "rank": 6,
-            "name": "Deyran",
-            "ts": 1796937897000,
-            "iso": "2026-12-10T21:24:57.000Z"
+            "name": "SirLinkalot777",
+            "ts": 1797113074000,
+            "iso": "2026-12-12T22:04:34.000Z"
           },
           {
             "rank": 7,
-            "name": "Zeossso",
-            "ts": 1796936029000,
-            "iso": "2026-12-10T20:53:49.000Z"
+            "name": "HartLikeTheDeer",
+            "ts": 1797108862000,
+            "iso": "2026-12-12T20:54:22.000Z"
           },
           {
             "rank": 8,
-            "name": "temp-8171128",
-            "ts": 1796927460000,
-            "iso": "2026-12-10T18:31:00.000Z"
+            "name": "Dokumlu_Camgoz8",
+            "ts": 1797105882000,
+            "iso": "2026-12-12T20:04:42.000Z"
           },
           {
             "rank": 9,
-            "name": "xLoslNG_FoCuSx",
-            "ts": 1796926855000,
-            "iso": "2026-12-10T18:20:55.000Z"
+            "name": "ArchEnemy-XXI",
+            "ts": 1797090082000,
+            "iso": "2026-12-12T15:41:22.000Z"
           },
           {
             "rank": 10,
-            "name": "dimi_mel",
-            "ts": 1796924503000,
-            "iso": "2026-12-10T17:41:43.000Z"
+            "name": "StanV100",
+            "ts": 1797074838000,
+            "iso": "2026-12-12T11:27:18.000Z"
           }
         ]
       },
       "da1aff1c-ae51-410b-9bd7-b48a010f8805::KNT_Achievement_34": {
         "source": "psnprofiles",
-        "achievers": 36100,
-        "gameOwners": 55790,
-        "rarityPct": 64.71,
+        "achievers": 36154,
+        "rarityPct": 64.68,
         "rarityLabel": "COMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/41814-007-first-light/35-a-change-of-pace",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
-        "importedUtc": "2026-12-12T10:57:05.360Z",
+        "importedUtc": "2026-12-12T20:04:57.038Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
@@ -1161,142 +1152,142 @@
           "rank": 36055,
           "before": 36054,
           "after": 46,
-          "unlockTime": "2026-12-07T08:21:01.0000000Z"
+          "unlockTime": "2026-12-07T08:21:01.0000000Z",
+          "preserved": true
         },
         "firstAchievers": [
           {
             "rank": 1,
             "name": "PowerPyx",
-            "ts": 1779459392000,
-            "iso": "2026-05-22T14:16:32.000Z"
+            "ts": 1779452192000,
+            "iso": "2026-05-22T12:16:32.000Z"
           },
           {
             "rank": 2,
             "name": "RuancarloSilva",
-            "ts": 1779478538000,
-            "iso": "2026-05-22T19:35:38.000Z"
+            "ts": 1779471338000,
+            "iso": "2026-05-22T17:35:38.000Z"
           },
           {
             "rank": 3,
             "name": "SHADOWFORKS",
-            "ts": 1779505693000,
-            "iso": "2026-05-23T03:08:13.000Z"
+            "ts": 1779498493000,
+            "iso": "2026-05-23T01:08:13.000Z"
           },
           {
             "rank": 4,
             "name": "ArkoDark",
-            "ts": 1779537094000,
-            "iso": "2026-05-23T11:51:34.000Z"
+            "ts": 1779529894000,
+            "iso": "2026-05-23T09:51:34.000Z"
           },
           {
             "rank": 5,
             "name": "Ronse179",
-            "ts": 1779543466000,
-            "iso": "2026-05-23T13:37:46.000Z"
+            "ts": 1779536266000,
+            "iso": "2026-05-23T11:37:46.000Z"
           },
           {
             "rank": 6,
             "name": "ooIIaaff",
-            "ts": 1779550651000,
-            "iso": "2026-05-23T15:37:31.000Z"
+            "ts": 1779543451000,
+            "iso": "2026-05-23T13:37:31.000Z"
           },
           {
             "rank": 7,
             "name": "Chaos_Bladez",
-            "ts": 1779585799000,
-            "iso": "2026-05-24T01:23:19.000Z"
+            "ts": 1779578599000,
+            "iso": "2026-05-23T23:23:19.000Z"
           },
           {
             "rank": 8,
             "name": "EduardoSushi",
-            "ts": 1779602524000,
-            "iso": "2026-05-24T06:02:04.000Z"
+            "ts": 1779595324000,
+            "iso": "2026-05-24T04:02:04.000Z"
           },
           {
             "rank": 9,
             "name": "HelloIAmACat",
-            "ts": 1779627449000,
-            "iso": "2026-05-24T12:57:29.000Z"
+            "ts": 1779620249000,
+            "iso": "2026-05-24T10:57:29.000Z"
           },
           {
             "rank": 10,
             "name": "SonMichael",
-            "ts": 1779638362000,
-            "iso": "2026-05-24T15:59:22.000Z"
+            "ts": 1779631162000,
+            "iso": "2026-05-24T13:59:22.000Z"
           }
         ],
         "latestAchievers": [
           {
             "rank": 1,
-            "name": "Lytesabre",
-            "ts": 1797066911000,
-            "iso": "2026-12-12T09:15:11.000Z"
+            "name": "ArchEnemy-XXI",
+            "ts": 1797088363000,
+            "iso": "2026-12-12T15:12:43.000Z"
           },
           {
             "rank": 2,
-            "name": "casvinho",
-            "ts": 1797037023000,
-            "iso": "2026-12-12T00:57:03.000Z"
+            "name": "paulharding150",
+            "ts": 1797088351000,
+            "iso": "2026-12-12T15:12:31.000Z"
           },
           {
             "rank": 3,
-            "name": "Foxhound__Delta",
-            "ts": 1797006836000,
-            "iso": "2026-12-11T16:33:56.000Z"
+            "name": "Lytesabre",
+            "ts": 1797063311000,
+            "iso": "2026-12-12T08:15:11.000Z"
           },
           {
             "rank": 4,
-            "name": "deadloss1982",
-            "ts": 1797001503000,
-            "iso": "2026-12-11T15:05:03.000Z"
+            "name": "aydenarvind",
+            "ts": 1797059851000,
+            "iso": "2026-12-12T07:17:31.000Z"
           },
           {
             "rank": 5,
-            "name": "JonesLandepaukku",
-            "ts": 1796984261000,
-            "iso": "2026-12-11T10:17:41.000Z"
+            "name": "casvinho",
+            "ts": 1797033423000,
+            "iso": "2026-12-11T23:57:03.000Z"
           },
           {
             "rank": 6,
-            "name": "grogecr",
-            "ts": 1796983334000,
-            "iso": "2026-12-11T10:02:14.000Z"
+            "name": "Xavplatine",
+            "ts": 1797028535000,
+            "iso": "2026-12-11T22:35:35.000Z"
           },
           {
             "rank": 7,
-            "name": "Raycut",
-            "ts": 1796976092000,
-            "iso": "2026-12-11T08:01:32.000Z"
+            "name": "Foxhound__Delta",
+            "ts": 1797003236000,
+            "iso": "2026-12-11T15:33:56.000Z"
           },
           {
             "rank": 8,
-            "name": "sakauenachi",
-            "ts": 1796974095000,
-            "iso": "2026-12-11T07:28:15.000Z"
+            "name": "deadloss1982",
+            "ts": 1796997903000,
+            "iso": "2026-12-11T14:05:03.000Z"
           },
           {
             "rank": 9,
-            "name": "Guns4Hire28",
-            "ts": 1796973303000,
-            "iso": "2026-12-11T07:15:03.000Z"
+            "name": "JonesLandepaukku",
+            "ts": 1796980661000,
+            "iso": "2026-12-11T09:17:41.000Z"
           },
           {
             "rank": 10,
-            "name": "BlueFoxAdventure",
-            "ts": 1796942475000,
-            "iso": "2026-12-10T22:41:15.000Z"
+            "name": "grogecr",
+            "ts": 1796979734000,
+            "iso": "2026-12-11T09:02:14.000Z"
           }
         ]
       },
       "1c4fc221-afff-4c38-ad5e-2667179f15d8::TLOTF_ACHIEVEMENT_034": {
         "source": "psnprofiles",
         "achievers": 24040,
-        "gameOwners": 70631,
         "rarityPct": 34.04,
         "rarityLabel": "UNCOMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/24104-lords-of-the-fallen/34-twin-faces-of-sin",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/24104-lords-of-the-fallen",
-        "importedUtc": "2026-12-12T11:14:46.404Z",
+        "importedUtc": "2026-12-13T07:20:25.546Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
@@ -1433,19 +1424,18 @@
       },
       "36424e7f-f4cd-42df-ba44-daf64e19c444::CompleteStoryDM": {
         "source": "psnprofiles",
-        "achievers": 1831,
-        "gameOwners": 49692,
+        "achievers": 1832,
         "rarityPct": 7.33,
         "rarityLabel": "VERY RARE",
         "sourceUrl": "https://psnprofiles.com/trophy/13804-tails-of-iron/28-a-new-warchief-rises",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/13804-tails-of-iron",
-        "importedUtc": "2026-12-12T10:57:14.689Z",
+        "importedUtc": "2026-12-13T07:16:40.040Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 1798,
-          "before": 1797,
+          "rank": 1799,
+          "before": 1798,
           "after": 34,
           "unlockTime": "2026-09-15T18:26:32.0000000Z"
         },
@@ -1576,20 +1566,19 @@
       },
       "048f9642-edad-454a-a61d-3f10084cb460::ach8": {
         "source": "steamhunters",
-        "achievers": 16966,
-        "gameOwners": 32382,
+        "achievers": 16987,
         "rarityPct": 80.8,
         "rarityLabel": "Common",
-        "sourceUrl": "https://steamhunters.com/apps/2835570/achievements/8/users?sort=unlocked_this",
+        "sourceUrl": "https://steamhunters.com/apps/2835570/achievements/8/users?unlocked=true&sort=unlocked_this",
         "gameTrophiesUrl": null,
-        "importedUtc": "2026-12-12T08:08:22.030Z",
+        "importedUtc": "2026-12-12T20:04:26.606Z",
         "firstTotal": 100,
         "latestTotal": 100,
         "savedRank": {
           "status": "latest",
-          "rank": 16944,
-          "before": 16943,
-          "after": 22,
+          "rank": 16963,
+          "before": 16962,
+          "after": 24,
           "unlockTime": "2026-11-18T21:24:36.0000000Z"
         },
         "firstAchievers": [
@@ -1749,30 +1738,29 @@
           },
           {
             "rank": 10,
-            "name": "Statik_Project",
-            "ts": 1796227620000,
-            "iso": "2026-12-02T16:07:00.000Z",
-            "profileUrl": "https://steamhunters.com/id/YouFoundMySocials/apps/2835570/achievements",
+            "name": "pushkin",
+            "ts": 1796320800000,
+            "iso": "2026-12-03T18:00:00.000Z",
+            "profileUrl": "https://steamhunters.com/id/pushkin_93/apps/2835570/achievements",
             "isSelf": false
           }
         ]
       },
       "048f9642-edad-454a-a61d-3f10084cb460::ach2": {
         "source": "steamhunters",
-        "achievers": 10739,
-        "gameOwners": 32382,
+        "achievers": 10755,
         "rarityPct": 51.1,
         "rarityLabel": "Common",
-        "sourceUrl": "https://steamhunters.com/apps/2835570/achievements/2/users?sort=unlocked_this",
+        "sourceUrl": "https://steamhunters.com/apps/2835570/achievements/2/users?unlocked=true&sort=unlocked_this",
         "gameTrophiesUrl": null,
-        "importedUtc": "2026-12-12T08:07:01.348Z",
+        "importedUtc": "2026-12-12T20:04:20.995Z",
         "firstTotal": 99,
         "latestTotal": 100,
         "savedRank": {
           "status": "latest",
-          "rank": 10715,
-          "before": 10714,
-          "after": 24,
+          "rank": 10728,
+          "before": 10727,
+          "after": 27,
           "unlockTime": "2026-11-18T21:24:36.0000000Z"
         },
         "firstAchievers": [
@@ -1860,6 +1848,14 @@
         "latestAchievers": [
           {
             "rank": 1,
+            "name": "Leo",
+            "ts": 1797027240000,
+            "iso": "2026-12-11T22:14:00.000Z",
+            "profileUrl": "https://steamhunters.com/profiles/76561198839455707/apps/2835570/achievements",
+            "isSelf": false
+          },
+          {
+            "rank": 2,
             "name": "surgeryvictims",
             "ts": 1797026700000,
             "iso": "2026-12-11T22:05:00.000Z",
@@ -1867,7 +1863,7 @@
             "isSelf": false
           },
           {
-            "rank": 2,
+            "rank": 3,
             "name": "littlekafuu",
             "ts": 1796899920000,
             "iso": "2026-12-10T10:52:00.000Z",
@@ -1875,7 +1871,7 @@
             "isSelf": false
           },
           {
-            "rank": 3,
+            "rank": 4,
             "name": "会用户",
             "ts": 1796808060000,
             "iso": "2026-12-09T09:21:00.000Z",
@@ -1883,7 +1879,7 @@
             "isSelf": false
           },
           {
-            "rank": 4,
+            "rank": 5,
             "name": "💎Kemal Clutchdaroğlu💎",
             "ts": 1796757360000,
             "iso": "2026-12-08T19:16:00.000Z",
@@ -1891,7 +1887,7 @@
             "isSelf": false
           },
           {
-            "rank": 5,
+            "rank": 6,
             "name": "struggler",
             "ts": 1796757300000,
             "iso": "2026-12-08T19:15:00.000Z",
@@ -1899,7 +1895,7 @@
             "isSelf": false
           },
           {
-            "rank": 6,
+            "rank": 7,
             "name": "Dojo Kanojo Cho",
             "ts": 1796705820000,
             "iso": "2026-12-08T04:57:00.000Z",
@@ -1907,7 +1903,7 @@
             "isSelf": false
           },
           {
-            "rank": 7,
+            "rank": 8,
             "name": "『I LOvE』 FoX #twink",
             "ts": 1796657460000,
             "iso": "2026-12-07T15:31:00.000Z",
@@ -1915,7 +1911,7 @@
             "isSelf": false
           },
           {
-            "rank": 8,
+            "rank": 9,
             "name": "abtgn",
             "ts": 1796639160000,
             "iso": "2026-12-07T10:26:00.000Z",
@@ -1923,34 +1919,32 @@
             "isSelf": false
           },
           {
-            "rank": 9,
+            "rank": 10,
             "name": "HomelessGaming",
             "ts": 1796426460000,
             "iso": "2026-12-04T23:21:00.000Z",
             "profileUrl": "https://steamhunters.com/profiles/76561198764312162/apps/2835570/achievements",
-            "isSelf": false
-          },
-          {
-            "rank": 10,
-            "name": "BALAS",
-            "ts": 1796397060000,
-            "iso": "2026-12-04T15:11:00.000Z",
-            "profileUrl": "https://steamhunters.com/id/BALAS310/apps/2835570/achievements",
             "isSelf": false
           }
         ]
       },
       "da1aff1c-ae51-410b-9bd7-b48a010f8805::KNT_Achievement_07": {
         "source": "psnprofiles",
-        "achievers": 46140,
+        "achievers": 46225,
         "rarityPct": 82.7,
-        "rarityLabel": "Common",
+        "rarityLabel": "COMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/41814-007-first-light/8-nobody-lives-forever",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
-        "importedUtc": "2026-12-12T12:06:24.789Z",
+        "importedUtc": "2026-12-13T11:43:10.473Z",
         "firstTotal": 50,
         "latestTotal": 50,
-        "savedRank": null,
+        "savedRank": {
+          "status": "latest",
+          "rank": 46226,
+          "before": 46225,
+          "after": 0,
+          "unlockTime": "2026-12-13T11:23:53.0000000Z"
+        },
         "firstAchievers": [
           {
             "rank": 1,
@@ -2016,80 +2010,80 @@
         "latestAchievers": [
           {
             "rank": 1,
-            "name": "VaticanShadovv",
-            "ts": 1797070045000,
-            "iso": "2026-12-12T10:07:25.000Z"
+            "name": "EndGeneration",
+            "ts": 1797154131000,
+            "iso": "2026-12-13T09:28:51.000Z"
           },
           {
             "rank": 2,
-            "name": "kirachem",
-            "ts": 1797061521000,
-            "iso": "2026-12-12T07:45:21.000Z"
+            "name": "Arbys_McWhopper",
+            "ts": 1797138230000,
+            "iso": "2026-12-13T05:03:50.000Z"
           },
           {
             "rank": 3,
-            "name": "delayedkarma",
-            "ts": 1797060485000,
-            "iso": "2026-12-12T07:28:05.000Z"
+            "name": "Jammin5187",
+            "ts": 1797114583000,
+            "iso": "2026-12-12T22:29:43.000Z"
           },
           {
             "rank": 4,
-            "name": "Life-is-Torture",
-            "ts": 1797051133000,
-            "iso": "2026-12-12T04:52:13.000Z"
+            "name": "SirLinkalot777",
+            "ts": 1797114565000,
+            "iso": "2026-12-12T22:29:25.000Z"
           },
           {
             "rank": 5,
-            "name": "MeyersSP",
-            "ts": 1797028221000,
-            "iso": "2026-12-11T22:30:21.000Z"
+            "name": "Cester2",
+            "ts": 1797109830000,
+            "iso": "2026-12-12T21:10:30.000Z"
           },
           {
             "rank": 6,
-            "name": "paulharding150",
-            "ts": 1797014629000,
-            "iso": "2026-12-11T18:43:49.000Z"
+            "name": "oahusurfmonk",
+            "ts": 1797105974000,
+            "iso": "2026-12-12T20:06:14.000Z"
           },
           {
             "rank": 7,
-            "name": "PittsburghKid71",
-            "ts": 1797006489000,
-            "iso": "2026-12-11T16:28:09.000Z"
+            "name": "dylanstyle39",
+            "ts": 1797102856000,
+            "iso": "2026-12-12T19:14:16.000Z"
           },
           {
             "rank": 8,
-            "name": "RabbsA13",
-            "ts": 1796994316000,
-            "iso": "2026-12-11T13:05:16.000Z"
+            "name": "Nav_Nav69",
+            "ts": 1797097105000,
+            "iso": "2026-12-12T17:38:25.000Z"
           },
           {
             "rank": 9,
-            "name": "Dokumlu_Camgoz8",
-            "ts": 1796988955000,
-            "iso": "2026-12-11T11:35:55.000Z"
+            "name": "Provisorus",
+            "ts": 1797094838000,
+            "iso": "2026-12-12T17:00:38.000Z"
           },
           {
             "rank": 10,
-            "name": "DanshiHR",
-            "ts": 1796940623000,
-            "iso": "2026-12-10T22:10:23.000Z"
+            "name": "Blizzzrdd",
+            "ts": 1797093306000,
+            "iso": "2026-12-12T16:35:06.000Z"
           }
         ]
       },
       "1c4fc221-afff-4c38-ad5e-2667179f15d8::TLOTF_ACHIEVEMENT_015": {
         "source": "psnprofiles",
-        "achievers": 25184,
-        "rarityPct": 35.66,
+        "achievers": 25200,
+        "rarityPct": 35.64,
         "rarityLabel": "UNCOMMON",
         "sourceUrl": "https://psnprofiles.com/trophy/24104-lords-of-the-fallen/15-honed-to-perfection",
         "gameTrophiesUrl": "https://psnprofiles.com/trophies/24104-lords-of-the-fallen",
-        "importedUtc": "2026-12-12T12:14:27.587Z",
+        "importedUtc": "2026-12-13T15:55:08.483Z",
         "firstTotal": 50,
         "latestTotal": 50,
         "savedRank": {
           "status": "latest",
-          "rank": 25175,
-          "before": 25174,
+          "rank": 25191,
+          "before": 25190,
           "after": 10,
           "unlockTime": "2026-12-01T10:32:25.0000000Z"
         },
@@ -2217,6 +2211,284 @@
             "iso": "2026-12-01T22:27:12.000Z"
           }
         ]
+      },
+      "da1aff1c-ae51-410b-9bd7-b48a010f8805::KNT_Achievement_29": {
+        "source": "psnprofiles",
+        "achievers": 43147,
+        "rarityPct": 77.19,
+        "rarityLabel": "COMMON",
+        "sourceUrl": "https://psnprofiles.com/trophy/41814-007-first-light/30-firestarter",
+        "gameTrophiesUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
+        "importedUtc": "2026-12-13T11:44:24.762Z",
+        "firstTotal": 50,
+        "latestTotal": 50,
+        "savedRank": {
+          "status": "latest",
+          "rank": 43148,
+          "before": 43147,
+          "after": 0,
+          "unlockTime": "2026-12-13T11:13:40.0000000Z"
+        },
+        "firstAchievers": [
+          {
+            "rank": 1,
+            "name": "PowerPyx",
+            "ts": 1779491175000,
+            "iso": "2026-05-22T23:06:15.000Z"
+          },
+          {
+            "rank": 2,
+            "name": "ObsiEez",
+            "ts": 1779493271000,
+            "iso": "2026-05-22T23:41:11.000Z"
+          },
+          {
+            "rank": 3,
+            "name": "BurnOutBright",
+            "ts": 1779498139000,
+            "iso": "2026-05-23T01:02:19.000Z"
+          },
+          {
+            "rank": 4,
+            "name": "Nonprofitgenie",
+            "ts": 1779537296000,
+            "iso": "2026-05-23T11:54:56.000Z"
+          },
+          {
+            "rank": 5,
+            "name": "ooIIaaff",
+            "ts": 1779537827000,
+            "iso": "2026-05-23T12:03:47.000Z"
+          },
+          {
+            "rank": 6,
+            "name": "RuancarloSilva",
+            "ts": 1779541461000,
+            "iso": "2026-05-23T13:04:21.000Z"
+          },
+          {
+            "rank": 7,
+            "name": "Ronse179",
+            "ts": 1779544659000,
+            "iso": "2026-05-23T13:57:39.000Z"
+          },
+          {
+            "rank": 8,
+            "name": "ArkoDark",
+            "ts": 1779550010000,
+            "iso": "2026-05-23T15:26:50.000Z"
+          },
+          {
+            "rank": 9,
+            "name": "GameOverGreggy",
+            "ts": 1779572090000,
+            "iso": "2026-05-23T21:34:50.000Z"
+          },
+          {
+            "rank": 10,
+            "name": "AphariusRehn",
+            "ts": 1779577432000,
+            "iso": "2026-05-23T23:03:52.000Z"
+          }
+        ],
+        "latestAchievers": [
+          {
+            "rank": 1,
+            "name": "aydenarvind",
+            "ts": 1797147416000,
+            "iso": "2026-12-13T07:36:56.000Z"
+          },
+          {
+            "rank": 2,
+            "name": "SlavaPower",
+            "ts": 1797132152000,
+            "iso": "2026-12-13T03:22:32.000Z"
+          },
+          {
+            "rank": 3,
+            "name": "Isaias48-",
+            "ts": 1797130886000,
+            "iso": "2026-12-13T03:01:26.000Z"
+          },
+          {
+            "rank": 4,
+            "name": "oahusurfmonk",
+            "ts": 1797117181000,
+            "iso": "2026-12-12T23:13:01.000Z"
+          },
+          {
+            "rank": 5,
+            "name": "owlHead7",
+            "ts": 1797112112000,
+            "iso": "2026-12-12T21:48:32.000Z"
+          },
+          {
+            "rank": 6,
+            "name": "HartLikeTheDeer",
+            "ts": 1797105469000,
+            "iso": "2026-12-12T19:57:49.000Z"
+          },
+          {
+            "rank": 7,
+            "name": "SirLinkalot777",
+            "ts": 1797102769000,
+            "iso": "2026-12-12T19:12:49.000Z"
+          },
+          {
+            "rank": 8,
+            "name": "Dokumlu_Camgoz8",
+            "ts": 1797100903000,
+            "iso": "2026-12-12T18:41:43.000Z"
+          },
+          {
+            "rank": 9,
+            "name": "lollypop12",
+            "ts": 1797082610000,
+            "iso": "2026-12-12T13:36:50.000Z"
+          },
+          {
+            "rank": 10,
+            "name": "StanV100",
+            "ts": 1797077041000,
+            "iso": "2026-12-12T12:04:01.000Z"
+          }
+        ]
+      },
+      "da1aff1c-ae51-410b-9bd7-b48a010f8805::KNT_Achievement_27": {
+        "source": "psnprofiles",
+        "achievers": 46825,
+        "rarityPct": 83.77,
+        "rarityLabel": "COMMON",
+        "sourceUrl": "https://psnprofiles.com/trophy/41814-007-first-light/28-short-fuse",
+        "gameTrophiesUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
+        "importedUtc": "2026-12-13T11:48:30.594Z",
+        "firstTotal": 50,
+        "latestTotal": 50,
+        "savedRank": null,
+        "firstAchievers": [
+          {
+            "rank": 1,
+            "name": "Ronse179",
+            "ts": 1779455590000,
+            "iso": "2026-05-22T13:13:10.000Z"
+          },
+          {
+            "rank": 2,
+            "name": "RuancarloSilva",
+            "ts": 1779479296000,
+            "iso": "2026-05-22T19:48:16.000Z"
+          },
+          {
+            "rank": 3,
+            "name": "SHADOWFORKS",
+            "ts": 1779519171000,
+            "iso": "2026-05-23T06:52:51.000Z"
+          },
+          {
+            "rank": 4,
+            "name": "double_oh_calvin",
+            "ts": 1779532941000,
+            "iso": "2026-05-23T10:42:21.000Z"
+          },
+          {
+            "rank": 5,
+            "name": "ArkoDark",
+            "ts": 1779537776000,
+            "iso": "2026-05-23T12:02:56.000Z"
+          },
+          {
+            "rank": 6,
+            "name": "SonMichael",
+            "ts": 1779538018000,
+            "iso": "2026-05-23T12:06:58.000Z"
+          },
+          {
+            "rank": 7,
+            "name": "ooIIaaff",
+            "ts": 1779541660000,
+            "iso": "2026-05-23T13:07:40.000Z"
+          },
+          {
+            "rank": 8,
+            "name": "Nonprofitgenie",
+            "ts": 1779545307000,
+            "iso": "2026-05-23T14:08:27.000Z"
+          },
+          {
+            "rank": 9,
+            "name": "ObsiEez",
+            "ts": 1779552403000,
+            "iso": "2026-05-23T16:06:43.000Z"
+          },
+          {
+            "rank": 10,
+            "name": "AphariusRehn",
+            "ts": 1779556407000,
+            "iso": "2026-05-23T17:13:27.000Z"
+          }
+        ],
+        "latestAchievers": [
+          {
+            "rank": 1,
+            "name": "EndGeneration",
+            "ts": 1797120646000,
+            "iso": "2026-12-13T00:10:46.000Z"
+          },
+          {
+            "rank": 2,
+            "name": "owlHead7",
+            "ts": 1797114995000,
+            "iso": "2026-12-12T22:36:35.000Z"
+          },
+          {
+            "rank": 3,
+            "name": "lollypop12",
+            "ts": 1797107751000,
+            "iso": "2026-12-12T20:35:51.000Z"
+          },
+          {
+            "rank": 4,
+            "name": "dylanstyle39",
+            "ts": 1797106187000,
+            "iso": "2026-12-12T20:09:47.000Z"
+          },
+          {
+            "rank": 5,
+            "name": "SirLinkalot777",
+            "ts": 1797104772000,
+            "iso": "2026-12-12T19:46:12.000Z"
+          },
+          {
+            "rank": 6,
+            "name": "Cester2",
+            "ts": 1797097256000,
+            "iso": "2026-12-12T17:40:56.000Z"
+          },
+          {
+            "rank": 7,
+            "name": "TheaFrost98",
+            "ts": 1797096943000,
+            "iso": "2026-12-12T17:35:43.000Z"
+          },
+          {
+            "rank": 8,
+            "name": "aydenarvind",
+            "ts": 1797086746000,
+            "iso": "2026-12-12T14:45:46.000Z"
+          },
+          {
+            "rank": 9,
+            "name": "IAmTheRealMortal",
+            "ts": 1797085354000,
+            "iso": "2026-12-12T14:22:34.000Z"
+          },
+          {
+            "rank": 10,
+            "name": "fajitas-r-fab",
+            "ts": 1797084733000,
+            "iso": "2026-12-12T14:12:13.000Z"
+          }
+        ]
       }
     },
     "gameUrls": {
@@ -2231,12 +2503,12 @@
       "36424e7f-f4cd-42df-ba44-daf64e19c444": {
         "sourceUrl": "https://psnprofiles.com/trophies/13804-tails-of-iron",
         "guideUrl": "https://psnprofiles.com/guide/13637-tails-of-iron-trophy-guide",
-        "importedUtc": "2026-12-12T11:37:39.692Z",
-        "gameOwners": 49692,
-        "platinumAchievers": 16394,
+        "importedUtc": "2026-12-13T07:16:40.041Z",
+        "gameOwners": 49713,
+        "platinumAchievers": 16402,
         "platinumPercent": 32.99,
         "averageCompletion": 34,
-        "hundredPercentCompleted": 1233,
+        "hundredPercentCompleted": 1234,
         "hundredPercentPercent": 2.48
       },
       "4aaecd86-3310-4aeb-bde7-93da9299ae31": {
@@ -2253,34 +2525,34 @@
       "da1aff1c-ae51-410b-9bd7-b48a010f8805": {
         "sourceUrl": "https://psnprofiles.com/trophies/41814-007-first-light",
         "guideUrl": "https://psnprofiles.com/guide/25276-007-first-light-trophy-guide",
-        "importedUtc": "2026-12-12T12:06:24.790Z",
-        "gameOwners": 55790,
-        "platinumAchievers": 23192,
-        "platinumPercent": 41.57,
+        "importedUtc": "2026-12-13T11:48:30.595Z",
+        "gameOwners": 55897,
+        "platinumAchievers": 23222,
+        "platinumPercent": 41.54,
         "averageCompletion": 65,
-        "hundredPercentCompleted": 23193,
-        "hundredPercentPercent": 41.57
+        "hundredPercentCompleted": 23223,
+        "hundredPercentPercent": 41.55
       },
       "a22c52e5-f6ee-46b7-8ca0-db5a51d3c8ae": {
         "sourceUrl": "https://psnprofiles.com/trophies/29085-astro-bot",
         "guideUrl": "https://psnprofiles.com/guide/20437-astro-bot-trophy-guide",
-        "importedUtc": "2026-12-12T12:04:49.135Z",
-        "gameOwners": 181025,
-        "platinumAchievers": 120620,
+        "importedUtc": "2026-12-12T19:58:38.479Z",
+        "gameOwners": 181128,
+        "platinumAchievers": 120684,
         "platinumPercent": 66.63,
         "averageCompletion": 71,
-        "hundredPercentCompleted": 42505,
-        "hundredPercentPercent": 23.48
+        "hundredPercentCompleted": 42539,
+        "hundredPercentPercent": 23.49
       },
       "1c4fc221-afff-4c38-ad5e-2667179f15d8": {
         "sourceUrl": "https://psnprofiles.com/trophies/24104-lords-of-the-fallen",
         "guideUrl": null,
-        "importedUtc": "2026-12-12T12:14:27.589Z",
-        "gameOwners": 70631,
-        "platinumAchievers": 6584,
+        "importedUtc": "2026-12-13T15:55:08.484Z",
+        "gameOwners": 70707,
+        "platinumAchievers": 6590,
         "platinumPercent": 9.32,
         "averageCompletion": 24,
-        "hundredPercentCompleted": 1539,
+        "hundredPercentCompleted": 1541,
         "hundredPercentPercent": 2.18
       },
       "fab397ba-0690-4683-88e2-dbba7d1db617": {
@@ -2301,264 +2573,264 @@
       "world": {
         "country": null,
         "countryRank": null,
-        "worldRank": 2309195,
+        "worldRank": 2306212,
         "worldEstimated": false,
-        "page": 46184,
-        "totalPages": 120183,
-        "points": 11310,
-        "level": 159,
+        "page": 46125,
+        "totalPages": 120207,
+        "points": 11340,
+        "level": 160,
         "grades": {
           "platinum": 5,
           "gold": 29,
           "silver": 92,
-          "bronze": 296
+          "bronze": 298
         },
         "above": [
           {
-            "name": "japonskialfabet",
-            "level": 159,
+            "name": "HEY__GUN",
+            "level": 160,
             "countryRank": null,
-            "worldRank": 2309190,
-            "platinum": 5,
-            "gold": 32,
-            "silver": 70,
-            "bronze": 322,
-            "points": 11310
-          },
-          {
-            "name": "goksn",
-            "level": 159,
-            "countryRank": null,
-            "worldRank": 2309191,
+            "worldRank": 2306207,
             "platinum": 5,
             "gold": 31,
+            "silver": 95,
+            "bronze": 280,
+            "points": 11340
+          },
+          {
+            "name": "BabyDut6h",
+            "level": 160,
+            "countryRank": null,
+            "worldRank": 2306208,
+            "platinum": 5,
+            "gold": 30,
+            "silver": 96,
+            "bronze": 284,
+            "points": 11340
+          },
+          {
+            "name": "Agent-El1te",
+            "level": 160,
+            "countryRank": null,
+            "worldRank": 2306209,
+            "platinum": 5,
+            "gold": 30,
             "silver": 90,
-            "bronze": 288,
-            "points": 11310
+            "bronze": 296,
+            "points": 11340
           },
           {
-            "name": "SactownShane",
-            "level": 159,
+            "name": "Z-Ignite",
+            "level": 160,
             "countryRank": null,
-            "worldRank": 2309192,
-            "platinum": 5,
-            "gold": 31,
-            "silver": 68,
-            "bronze": 332,
-            "points": 11310
-          },
-          {
-            "name": "arzdchal",
-            "level": 159,
-            "countryRank": null,
-            "worldRank": 2309193,
+            "worldRank": 2306210,
             "platinum": 5,
             "gold": 30,
-            "silver": 85,
-            "bronze": 304,
-            "points": 11310
+            "silver": 79,
+            "bronze": 318,
+            "points": 11340
           },
           {
-            "name": "Kagome_13",
-            "level": 159,
+            "name": "Fish_907",
+            "level": 160,
             "countryRank": null,
-            "worldRank": 2309194,
+            "worldRank": 2306211,
             "platinum": 5,
-            "gold": 30,
-            "silver": 73,
-            "bronze": 328,
-            "points": 11310
+            "gold": 29,
+            "silver": 94,
+            "bronze": 294,
+            "points": 11340
           }
         ],
         "below": [
           {
-            "name": "ChobitsLily",
-            "level": 159,
+            "name": "Nekriss_1989",
+            "level": 160,
             "countryRank": null,
-            "worldRank": 2309195,
+            "worldRank": 2306212,
             "platinum": 5,
             "gold": 29,
-            "silver": 86,
-            "bronze": 308,
-            "points": 11310
+            "silver": 92,
+            "bronze": 298,
+            "points": 11340
           },
           {
-            "name": "Waze_xxl",
-            "level": 159,
+            "name": "lilnamida",
+            "level": 160,
             "countryRank": null,
-            "worldRank": 2309196,
+            "worldRank": 2306213,
             "platinum": 5,
             "gold": 29,
-            "silver": 78,
-            "bronze": 324,
-            "points": 11310
-          },
-          {
-            "name": "Deibzera",
-            "level": 159,
-            "countryRank": null,
-            "worldRank": 2309197,
-            "platinum": 5,
-            "gold": 28,
             "silver": 91,
+            "bronze": 300,
+            "points": 11340
+          },
+          {
+            "name": "lKenobi1-",
+            "level": 160,
+            "countryRank": null,
+            "worldRank": 2306214,
+            "platinum": 5,
+            "gold": 29,
+            "silver": 89,
             "bronze": 304,
-            "points": 11310
+            "points": 11340
           },
           {
-            "name": "abbas4789",
-            "level": 159,
+            "name": "ZakRabbin",
+            "level": 160,
             "countryRank": null,
-            "worldRank": 2309198,
+            "worldRank": 2306215,
             "platinum": 5,
-            "gold": 28,
-            "silver": 80,
-            "bronze": 326,
-            "points": 11310
+            "gold": 29,
+            "silver": 84,
+            "bronze": 314,
+            "points": 11340
           },
           {
-            "name": "vitrix-BR-",
-            "level": 159,
+            "name": "axis92_PL",
+            "level": 160,
             "countryRank": null,
-            "worldRank": 2309199,
+            "worldRank": 2306216,
             "platinum": 5,
-            "gold": 28,
-            "silver": 77,
-            "bronze": 332,
-            "points": 11310
+            "gold": 29,
+            "silver": 66,
+            "bronze": 350,
+            "points": 11340
           }
         ],
-        "savedUtc": "2026-12-12T07:13:55.516Z"
+        "savedUtc": "2026-12-13T11:51:34.786Z"
       },
       "de": {
         "country": "GERMANY",
-        "countryRank": 122272,
-        "worldRank": 2309216,
+        "countryRank": 122156,
+        "worldRank": 2306217,
         "worldEstimated": true,
-        "page": 2446,
-        "totalPages": 5806,
-        "points": 11310,
-        "level": 159,
+        "page": 2444,
+        "totalPages": 5807,
+        "points": 11340,
+        "level": 160,
         "grades": {
           "platinum": 5,
           "gold": 29,
           "silver": 92,
-          "bronze": 296
+          "bronze": 298
         },
         "above": [
           {
-            "name": "viertelrusse83",
-            "level": 159,
-            "countryRank": 122267,
-            "worldRank": 2309077,
+            "name": "BlueMatter",
+            "level": 160,
+            "countryRank": 122151,
+            "worldRank": 2306144,
             "platinum": 0,
-            "gold": 8,
-            "silver": 71,
-            "bronze": 565,
-            "points": 11325
+            "gold": 4,
+            "silver": 70,
+            "bronze": 593,
+            "points": 11355
           },
           {
-            "name": "EazyG1998",
-            "level": 159,
-            "countryRank": 122268,
-            "worldRank": 2309085,
-            "platinum": 0,
-            "gold": 8,
-            "silver": 64,
-            "bronze": 579,
-            "points": 11325
+            "name": "Phil_Graves97",
+            "level": 160,
+            "countryRank": 122152,
+            "worldRank": 2306157,
+            "platinum": 8,
+            "gold": 21,
+            "silver": 75,
+            "bronze": 320,
+            "points": 11340
           },
           {
-            "name": "Fleshdude",
-            "level": 159,
-            "countryRank": 122269,
-            "worldRank": 2309087,
-            "platinum": 0,
-            "gold": 8,
-            "silver": 61,
-            "bronze": 585,
-            "points": 11325
+            "name": "FC2862059",
+            "level": 160,
+            "countryRank": 122153,
+            "worldRank": 2306184,
+            "platinum": 6,
+            "gold": 24,
+            "silver": 75,
+            "bronze": 342,
+            "points": 11340
           },
           {
-            "name": "AlexWinter",
-            "level": 159,
-            "countryRank": 122270,
-            "worldRank": 2309113,
-            "platinum": 0,
-            "gold": 6,
-            "silver": 81,
-            "bronze": 557,
-            "points": 11325
+            "name": "KKilixn_",
+            "level": 160,
+            "countryRank": 122154,
+            "worldRank": 2306188,
+            "platinum": 6,
+            "gold": 21,
+            "silver": 89,
+            "bronze": 332,
+            "points": 11340
           },
           {
-            "name": "goksn",
-            "level": 159,
-            "countryRank": 122271,
-            "worldRank": 2309191,
+            "name": "IppsiFN",
+            "level": 160,
+            "countryRank": 122155,
+            "worldRank": 2306195,
             "platinum": 5,
-            "gold": 31,
-            "silver": 90,
-            "bronze": 288,
-            "points": 11310
+            "gold": 55,
+            "silver": 69,
+            "bronze": 188,
+            "points": 11340
           }
         ],
         "below": [
           {
-            "name": "CoolLeo_13",
-            "level": 159,
-            "countryRank": 122272,
-            "worldRank": 2309240,
+            "name": "niklas_lf_15_03",
+            "level": 160,
+            "countryRank": 122156,
+            "worldRank": 2306239,
             "platinum": 4,
-            "gold": 34,
-            "silver": 87,
-            "bronze": 296,
-            "points": 11310
+            "gold": 57,
+            "silver": 38,
+            "bronze": 258,
+            "points": 11340
           },
           {
-            "name": "maretheflow16",
-            "level": 159,
-            "countryRank": 122273,
-            "worldRank": 2309262,
+            "name": "sSteinie",
+            "level": 160,
+            "countryRank": 122157,
+            "worldRank": 2306245,
             "platinum": 4,
-            "gold": 25,
-            "silver": 81,
-            "bronze": 362,
-            "points": 11310
+            "gold": 37,
+            "silver": 98,
+            "bronze": 258,
+            "points": 11340
           },
           {
-            "name": "Max_Andr3ws95",
-            "level": 159,
-            "countryRank": 122274,
-            "worldRank": 2309270,
+            "name": "f99shala",
+            "level": 160,
+            "countryRank": 122158,
+            "worldRank": 2306250,
             "platinum": 4,
-            "gold": 23,
-            "silver": 71,
-            "bronze": 394,
-            "points": 11310
+            "gold": 31,
+            "silver": 92,
+            "bronze": 306,
+            "points": 11340
           },
           {
-            "name": "Qapu__",
-            "level": 159,
-            "countryRank": 122275,
-            "worldRank": 2309301,
+            "name": "tilo477",
+            "level": 160,
+            "countryRank": 122159,
+            "worldRank": 2306262,
             "platinum": 4,
-            "gold": 12,
-            "silver": 77,
-            "bronze": 448,
-            "points": 11310
+            "gold": 24,
+            "silver": 86,
+            "bronze": 360,
+            "points": 11340
           },
           {
-            "name": "Kueken_Ei",
-            "level": 159,
-            "countryRank": 122276,
-            "worldRank": 2309304,
-            "platinum": 3,
-            "gold": 41,
-            "silver": 67,
-            "bronze": 314,
-            "points": 11310
+            "name": "Xantos92",
+            "level": 160,
+            "countryRank": 122160,
+            "worldRank": 2306271,
+            "platinum": 4,
+            "gold": 22,
+            "silver": 66,
+            "bronze": 412,
+            "points": 11340
           }
         ],
-        "savedUtc": "2026-12-12T07:13:32.758Z"
+        "savedUtc": "2026-12-13T11:50:44.562Z"
       }
     },
     "history": [
@@ -2583,6 +2855,28 @@
         "worldEstimated": false,
         "dePage": 2446,
         "worldPage": 46184
+      },
+      {
+        "id": "mxkts1sk3r4n",
+        "ts": "2026-12-12T19:49:20.392Z",
+        "points": 11310,
+        "level": 159,
+        "countryRank": 122285,
+        "worldRank": 2309462,
+        "worldEstimated": false,
+        "dePage": 2446,
+        "worldPage": 46190
+      },
+      {
+        "id": "mxls8jf6h3mh",
+        "ts": "2026-12-13T11:51:34.786Z",
+        "points": 11340,
+        "level": 160,
+        "countryRank": 122156,
+        "worldRank": 2306212,
+        "worldEstimated": false,
+        "dePage": 2444,
+        "worldPage": 46125
       }
     ]
   }
