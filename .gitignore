@@ -5,3 +5,5 @@ backups/
 config.json
 assets/
 .gh-pages-cache/
+/refresh_rankings.py
+/start_refresh_rankings.bat

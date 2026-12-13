@@ -474,6 +474,7 @@
   .t-meta { flex: 1; min-width: 0; }
   .t-name { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .t-desc { font-size: 12px; color: var(--text-dim); margin-top: 3px; line-height: 1.35; }
+  .t-elapsed { font-size: 11px; color: var(--accent-2); margin-top: 3px; line-height: 1.35; overflow-wrap: anywhere; }
   .t-right { text-align: right; flex-shrink: 0; min-width: 125px; font-size: 12px; }
   .rarity-tag { font-size: 11px; font-weight: 600; }
   .r-ultra { color: #c084fc; }
@@ -5545,6 +5546,12 @@
     const shUrl = steamHuntersUrl(g);
     const GRADE_ORDER = { platinum: 0, gold: 1, silver: 2, bronze: 3 };
     const tsOf = t => (t.unlocked && t.unlockTime) ? (new Date(t.unlockTime).getTime() || 0) : 0;
+    const firstTrophy = g.trophies.reduce((first, t) => {
+      if (!t.unlocked || !t.unlockTime) return first;
+      const ts = new Date(t.unlockTime).getTime();
+      if (!Number.isFinite(ts)) return first;
+      return !first || ts < first.ts ? { trophy: t, ts } : first;
+    }, null);
 
     function drawModalBody() {
       const store = loadPsnpStore();
@@ -5607,6 +5614,11 @@
             btnLabel = `${sourceIconSvg(snap, 13)}<span>${text}</span>`;
           }
           const drawerHtml = (openPsnpKey === t.apiName) ? renderPsnpDrawer(g, t, snap, store) : '';
+          const elapsed = (modalSort === 'date_asc' || modalSort === 'date_desc')
+            && firstTrophy && t !== firstTrophy.trophy && t.unlocked && t.unlockTime
+            && Number.isFinite(new Date(t.unlockTime).getTime())
+            ? fmtDurationSpan(firstTrophy.trophy.unlockTime, t.unlockTime, true)
+            : '';
           return `
             <div class="trophy-item" data-trophy-api="${esc(t.apiName)}">
               <div class="trophy-row ${t.unlocked ? '' : 'locked'}">
@@ -5618,6 +5630,7 @@
                     ${t.hidden ? '<span class="hidden-tag">Versteckt</span>' : ''}
                   </div>
                   <div class="t-desc">${esc(t.description)}</div>
+                  ${elapsed ? `<div class="t-elapsed">Seit erster Trophäe: ${esc(elapsed)}</div>` : ''}
                 </div>
                 <div class="t-right">
                   <div class="rarity-tag ${ri.cls} num">${ri.label}</div>
