@@ -53,3 +53,25 @@ func TestSuccessfulLeaderboardParseDoesNotLogDiagnostic(t *testing.T) {
 		t.Fatal("successful parse logged a diagnostic")
 	}
 }
+
+func TestLeaderboardParsesFourDigitLevels(t *testing.T) {
+	tests := []struct {
+		mode string
+		text string
+	}{
+		{"de", "1 Country 1 World example 1,234 1 Bronze 2 Silver 3 Gold 4 Platinum 10 Trophies 100 Points"},
+		{"world", "1 World example 1234 1 Bronze 2 Silver 3 Gold 4 Platinum 10 Trophies 100 Points"},
+	}
+	for _, test := range tests {
+		t.Run(test.mode, func(t *testing.T) {
+			page := &scrapedPage{URL: "https://psnprofiles.com/leaderboard/all?page=1", Text: test.text}
+			parsed, err := parseLeaderboardPage(page, test.mode)
+			if err != nil || len(parsed.Rows) != 1 {
+				t.Fatalf("leaderboard did not parse: %v", err)
+			}
+			if parsed.Rows[0].Level != 1234 {
+				t.Fatalf("level = %d, want 1234", parsed.Rows[0].Level)
+			}
+		})
+	}
+}
