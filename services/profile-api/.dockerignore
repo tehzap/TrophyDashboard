@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!Dockerfile.fly
+!go.mod
+!go.sum
+!main.go
+!browser_session.go
+!page_api.go
+!fly-entrypoint.sh
+!fly-run-api.sh
+!fly-supervisord.conf
+!fly-nginx.conf

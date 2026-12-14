@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import sqlite3
 import struct
@@ -367,6 +368,20 @@ def load_playtime_cache(cache_path: Path = PLAYTIME_CACHE_JSON):
         return None, {}
 
 
+def remove_private_steam_profile_links(community_data: dict) -> None:
+    snapshots = community_data.get("psnp", {}).get("trophies", {})
+    for snapshot in snapshots.values():
+        for field in ("firstAchievers", "latestAchievers"):
+            for achiever in snapshot.get(field, []):
+                url = achiever.get("profileUrl") or ""
+                if achiever.get("isSelf") and re.match(
+                    r"^https?://(?:www\.)?steamhunters\.com/profiles/\d{17}(?:[/?#]|$)",
+                    url,
+                    re.IGNORECASE,
+                ):
+                    achiever["profileUrl"] = None
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--portable", action="store_true", help="Copy icons/covers into ./assets for GitHub Pages")
@@ -666,13 +681,15 @@ def main():
     community_json = OUT_DIR / "community_data.json"
     community_js = target_dir / "community_data.js"
     if not community_json.is_file():
-        community_data = {"psnp": {"trophies": {}, "gameUrls": {}}, "ranks": {"latest": {}, "history": []}}
+        community_data = {"psnp": {"trophies": {}, "gameUrls": {}, "gameInfo": {}}, "ranks": {"latest": {}, "history": []}}
         with open(community_json, "w", encoding="utf-8", newline="\n") as f:
             json.dump(community_data, f, ensure_ascii=False, indent=2)
             f.write("\n")
     else:
         with open(community_json, "r", encoding="utf-8") as f:
             community_data = json.load(f)
+    if args.portable:
+        remove_private_steam_profile_links(community_data)
     with open(community_js, "w", encoding="utf-8", newline="\n") as f:
         f.write("window.TROPHY_COMMUNITY = ")
         json.dump(community_data, f, ensure_ascii=False, separators=(",", ":"))

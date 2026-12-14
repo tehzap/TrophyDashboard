@@ -33,6 +33,7 @@ class CompletionHistoryTests(unittest.TestCase):
             raw = (folder / "data.js").read_text(encoding="utf-8")
             data = json.loads(raw.split("=", 1)[1].strip().removesuffix(";"))
             cls.game_id = data["games"][0]["id"]
+            cls.trophy_api = data["games"][0]["trophies"][0]["apiName"]
             cls.game_url = "https://psnprofiles.com/trophies/123-test-game"
             community = {
                 "psnp": {
@@ -40,6 +41,7 @@ class CompletionHistoryTests(unittest.TestCase):
                     "gameUrls": {cls.game_id: cls.game_url},
                     "gameInfo": {cls.game_id: {
                         "sourceUrl": cls.game_url,
+                        "guideUrl": "https://psnprofiles.com/guide/123-test-trophy-guide",
                         "hundredPercentCompleted": 900,
                         "hundredPercentPercent": 9,
                     }},
@@ -201,6 +203,111 @@ class CompletionHistoryTests(unittest.TestCase):
                 self.assertLessEqual(dimensions["height"], 195)
                 self.assertFalse(dimensions["clipped"])
         self.browser.switch_to.default_content()
+
+    def test_fly_sync_preserves_and_records_history(self):
+        from selenium.webdriver.common.by import By
+        from selenium.webdriver.support.ui import WebDriverWait
+
+        self.browser.get(self.base)
+        self.set_clock("2026-03-01T10:00:00Z")
+        self.send_page("10,000 GAME OWNERS 2,000 (20.00%) 100% COMPLETED")
+        initial = self.wait_for_count(2000)["completionHistory"]
+        self.browser.refresh()
+        self.browser.execute_script("""
+            localStorage.setItem('trophy_profile_api_config_v1',
+              JSON.stringify({base: 'https://profile-api.invalid', token: 'test-only'}));
+            const originalFetch = window.fetch;
+            window.fetch = (input, options) => {
+              const url = String(input);
+              if (!url.startsWith('https://profile-api.invalid/')) return originalFetch(input, options);
+              const data = url.includes('/api/game?') ? window.__testGameInfo : {};
+              return Promise.resolve(new Response(JSON.stringify(data), {
+                status: 200, headers: {'Content-Type': 'application/json'}
+              }));
+            };
+        """)
+        self.browser.find_element(By.CSS_SELECTOR, '[data-tab="updates"]').click()
+        bookmarklet = self.browser.find_element(By.CSS_SELECTOR, "a.bookmarklet-pill")
+        self.assertTrue(bookmarklet.get_attribute("href").startswith("javascript:"))
+
+        def sync(timestamp, count, percent):
+            self.set_clock(timestamp)
+            self.browser.execute_script("""
+                window.__testGameInfo = {
+                  sourceUrl: arguments[0], guideUrl: null,
+                  hundredPercentCompleted: arguments[1], hundredPercentPercent: arguments[2]
+                };
+                document.getElementById('profileApiSetup').open = true;
+            """, self.game_url, count, percent)
+            WebDriverWait(self.browser, 10).until(
+                lambda browser: (
+                    browser.find_element(By.ID, "profileApiSyncBtn")
+                    if browser.find_element(By.ID, "profileApiSyncBtn").is_enabled() else False
+                )
+            ).click()
+            return self.wait_for_count(count)
+
+        info = sync("2026-03-01T12:00:00Z", 2100, 21)
+        self.assertEqual(info["guideUrl"], "https://psnprofiles.com/guide/123-test-trophy-guide")
+        self.assertEqual(len(info["completionHistory"]), len(initial))
+        self.assertEqual(info["completionHistory"][-1]["count"], 2100)
+
+        info = sync("2026-03-02T10:00:00Z", 2200, None)
+        self.assertEqual(info["completionHistory"][-1]["count"], 2100)
+        info = sync("2026-03-02T12:00:00Z", 2300, 23)
+        self.assertEqual(len(info["completionHistory"]), len(initial) + 1)
+        self.assertEqual(info["completionHistory"][-1]["count"], 2300)
+
+    def test_fly_sync_updates_saved_trophy(self):
+        from selenium.webdriver.common.by import By
+        from selenium.webdriver.support.ui import WebDriverWait
+
+        with urllib.request.urlopen(self.base + "/api/community", timeout=2) as response:
+            community = json.load(response)
+        key = f"{self.game_id}::{self.trophy_api}"
+        trophy_url = "https://psnprofiles.com/trophy/123-test-game/1-test-trophy"
+        community["psnp"]["trophies"][key] = {
+            "source": "psnprofiles", "sourceUrl": trophy_url,
+            "firstAchievers": [], "latestAchievers": [],
+        }
+        request = urllib.request.Request(
+            self.base + "/api/community", data=json.dumps(community).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=5) as response:
+            self.assertEqual(response.status, 200)
+        self.browser.get(self.base)
+        self.browser.execute_script("""
+            localStorage.setItem('trophy_profile_api_config_v1',
+              JSON.stringify({base: 'https://profile-api.invalid', token: 'test-only'}));
+            const originalFetch = window.fetch;
+            const trophyUrl = arguments[0], gameUrl = arguments[1];
+            window.fetch = (input, options) => {
+              const url = String(input);
+              if (!url.startsWith('https://profile-api.invalid/')) return originalFetch(input, options);
+              const data = url.includes('/api/inbox?')
+                ? {url: trophyUrl, title: 'Test Trophy', text: '123 Achievers', html: ''}
+                : url.includes('/api/game?') ? {sourceUrl: gameUrl, gameOwners: 10000} : {};
+              return Promise.resolve(new Response(JSON.stringify(data), {
+                status: 200, headers: {'Content-Type': 'application/json'}
+              }));
+            };
+        """, trophy_url, self.game_url)
+        self.browser.find_element(By.CSS_SELECTOR, '[data-tab="updates"]').click()
+        self.browser.execute_script("document.getElementById('profileApiSetup').open = true")
+        self.browser.find_element(By.ID, "profileApiSyncBtn").click()
+        WebDriverWait(self.browser, 10).until(
+            lambda browser: "2/2 Seiten übernommen" in browser.find_element(By.ID, "profileApiStatus").text
+        )
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            with urllib.request.urlopen(self.base + "/api/community", timeout=2) as response:
+                psnp = json.load(response)["psnp"]
+            if (psnp["trophies"][key].get("achievers") == 123 and
+                    psnp["gameInfo"][self.game_id].get("gameOwners") == 10000):
+                return
+            time.sleep(0.1)
+        self.fail("Updated trophy data was not persisted")
 
 
 if __name__ == "__main__":

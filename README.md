@@ -18,7 +18,9 @@ Ein lokales, plattformübergreifendes Trophy- & Achievement-Dashboard im PSNProf
   - **1-Klick-Bookmarklet** (*„Ans Dashboard senden“*): sendet geöffnete PSNProfiles-/SteamHunters-Seiten per Knopfdruck direkt an den lokalen Server (`/api/inbox`).
   - PSNProfiles-Trophäenseiten aktualisieren zusätzlich die spielweiten Werte **Game Owners**, **Platinum Achievers**, **Average Completion** und **100% Completed**. Der Trophy-Guide wird einmalig über die PSNProfiles-Spielseite importiert. Die Banderole zeigt den Zeitpunkt der letzten Spielinfo-Aktualisierung.
   - Ein Klick auf **100% Completed** zeigt den Verlauf der Abschlusszahl und ihres Anteils. Vollständige PSNProfiles-Imports speichern ab jetzt maximal einen Messpunkt pro Spiel und UTC-Tag; ältere Daten werden nicht rückwirkend erfunden.
-  - **Updates-Tab:** Zeigt fällige Re-Scans älterer Trophäen- und Leaderboard-Stände sowie den manuellen **Playnite-Spielzeiten-Sync**.
+  - **Fly Chromium-Sync:** Ruft gespeicherte Trophäen- und Spielseiten über den verifizierten Chromium-Service ab und übernimmt Achievers, Seltenheit, Spielstatistiken sowie den Guide-Link.
+  - Der Fortschritt zählt Trophäenseiten und Spielseiten zusammen. Beim Aktualisieren bleiben vorhandene Verläufe und nicht neu gelieferte Spielinfos erhalten.
+  - **Updates-Tab:** Konfiguriert den Fly-API-Token lokal im Browser, aktualisiert Community-Daten auf Klick und zeigt fällige Stände sowie den manuellen **Playnite-Spielzeiten-Sync**.
 - **Automatischer Web-Read-Only-Modus:** Über `https://` oder den `--portable`-Export blendet das Dashboard Bearbeitungsfunktionen, Updates-Tab, Export/Import und lokale Hinweise automatisch aus.
 - **Lokale Backups:** Vor jeder Änderung an `community_data.json` wird ein Snapshot unter `backups/` (max. 30 Versionen) angelegt.
 
@@ -51,8 +53,9 @@ Ein lokales, plattformübergreifendes Trophy- & Achievement-Dashboard im PSNProf
 - **Lokal starten:** Doppelklick auf `open_dashboard.bat`  
   Führt `export_dashboard.py` aus, aktualisiert dabei auch Playnite-Cover (einschließlich Bilddateien ohne passende Dateiendung), startet `dashboard_server.py` auf `http://127.0.0.1:8765` und öffnet das Dashboard im Browser. Der Server beendet sich automatisch über den Tab-Watchdog, sobald alle Dashboard-Tabs geschlossen werden.
 - **Spielzeiten aktualisieren:** **Playnite schließen**, im Dashboard den Reiter **Updates** öffnen und **„Spielzeiten synchronisieren“** klicken (`POST /api/sync-playtime` liest `library/games.db` über `LiteDB.dll` in `playtime_cache.json`).
+- **Community-Daten aktualisieren:** Im Updates-Tab die Fly-API-URL und den API-Token eintragen, Zugang speichern und **„Gespeicherte Seiten abrufen“** oder **„Länder- und Weltrang abrufen“** klicken. Die API-Zugangsdaten bleiben im lokalen Browser.
 - **Auf GitHub Pages veröffentlichen:** Doppelklick auf `publish_pages.bat`  
-  Baut eine portable Version (`--portable`, inkl. kopierter Covers/Icons unter `assets/`) in `.gh-pages-cache/`, prüft per **Privacy-Gate**, dass keine lokalen Pfade oder `steamId64` enthalten sind, und pusht inkrementell auf den Branch `gh-pages`.
+  Baut eine portable Version (`--portable`, inkl. kopierter Covers/Icons unter `assets/`) in `.gh-pages-cache/`, prüft per **Privacy-Gate**, dass keine lokalen Pfade oder `steamId64` enthalten sind, und pusht inkrementell auf den Branch `gh-pages`. Eigene SteamHunters-Profillinks mit numerischer Steam-ID werden nur aus der portablen Ausgabe entfernt; die lokalen Community-Daten bleiben unverändert.
 
 ---
 
@@ -70,3 +73,9 @@ Ein lokales, plattformübergreifendes Trophy- & Achievement-Dashboard im PSNProf
 | `community_data.json` / `.js` | Gespeicherte PSNProfiles-/SteamHunters-Rankings und Leaderboard-Verlauf |
 | `playtime_cache.json` | Zwischengespeicherte Playnite-Spielzeiten (Sekunden pro Spiel-UUID) |
 | `avatar.png` | Profilbild für die Hero-Ansicht |
+
+## Gehostete Profil-API
+
+- [Konzept](docs/profile-api-concept.md) für einen eigenständigen Webdienst mit PSNProfiles, SteamHunters und sichtbarem Chromium.
+- [Fly.io-Ein-Container-Deployment](services/profile-api/README.md#flyio-single-container-deployment) für API, sichtbares Chromium und passwortgeschützten Browserzugang.
+- [Trophäen-, Spiel- und Rangdaten auf Anfrage](services/profile-api/README.md#dashboard-anbindung) mit manueller Verifizierung und lokalem oder entferntem Chromium.

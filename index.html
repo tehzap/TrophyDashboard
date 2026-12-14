@@ -284,14 +284,14 @@
   .pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
   .controls-right { display: flex; gap: 8px; flex-wrap: wrap; }
-  input[type="text"], input[type="number"], select {
+  input[type="text"], input[type="number"], input[type="url"], input[type="password"], select {
     background: rgba(11, 18, 34, 0.9);
     border: 1px solid var(--border);
     color: var(--text);
     padding: 8px 12px; border-radius: 10px; font-size: 13px;
     outline: none;
   }
-  input[type="text"]:focus, input[type="number"]:focus, select:focus {
+  input[type="text"]:focus, input[type="number"]:focus, input[type="url"]:focus, input[type="password"]:focus, select:focus {
     border-color: var(--accent-2);
   }
 
@@ -1009,7 +1009,6 @@
     font-size: 12px; font-weight: 700; text-decoration: none; cursor: grab;
   }
   .bookmarklet-pill:hover { filter: brightness(1.12); text-decoration: none; }
-
   .toast-stack {
     position: fixed; right: 20px; bottom: 20px; z-index: 320;
     display: flex; flex-direction: column; gap: 10px; max-width: 390px;
@@ -1182,6 +1181,29 @@
 
   const PSNP_STORAGE_KEY = 'trophy_psnp_snapshots_v1';
   const RANKS_STORAGE_KEY = 'trophy_psnp_ranks_v1';
+  const PROFILE_API_CONFIG_KEY = 'trophy_profile_api_config_v1';
+  const DEFAULT_PROFILE_API_BASE = 'https://trophydashboard-marinator86-profile-api.fly.dev';
+
+  function loadProfileApiConfig() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROFILE_API_CONFIG_KEY) || '{}');
+      return {
+        base: String(saved.base || DEFAULT_PROFILE_API_BASE).replace(/\/+$/, ''),
+        token: String(saved.token || '')
+      };
+    } catch {
+      return { base: DEFAULT_PROFILE_API_BASE, token: '' };
+    }
+  }
+
+  function saveProfileApiConfig(base, token) {
+    const config = {
+      base: String(base || DEFAULT_PROFILE_API_BASE).trim().replace(/\/+$/, ''),
+      token: String(token || '').trim()
+    };
+    localStorage.setItem(PROFILE_API_CONFIG_KEY, JSON.stringify(config));
+    return config;
+  }
 
   function normalizeRanks(raw) {
     const src = (raw && typeof raw === 'object') ? raw : {};
@@ -1197,13 +1219,13 @@
       gameInfo: (psnp && psnp.gameInfo) ? psnp.gameInfo : {}
     };
     Object.values(clean.trophies).forEach(s => {
-      if (Array.isArray(s.firstAchievers) && s.firstAchievers.length > 10) {
+      if (Array.isArray(s.firstAchievers) && s.firstAchievers.length > 50) {
         if (!s.firstTotal) s.firstTotal = s.firstAchievers.length;
-        s.firstAchievers = s.firstAchievers.slice(0, 10);
+        s.firstAchievers = s.firstAchievers.slice(0, 50);
       }
-      if (Array.isArray(s.latestAchievers) && s.latestAchievers.length > 10) {
+      if (Array.isArray(s.latestAchievers) && s.latestAchievers.length > 50) {
         if (!s.latestTotal) s.latestTotal = s.latestAchievers.length;
-        s.latestAchievers = s.latestAchievers.slice(0, 10);
+        s.latestAchievers = s.latestAchievers.slice(0, 50);
       }
     });
     return clean;
@@ -4265,8 +4287,8 @@
       firstTotal: firstAchievers.length,
       latestTotal: latestAchievers.length,
       savedRank,
-      firstAchievers: firstAchievers.slice(0, 10),
-      latestAchievers: latestAchievers.slice(0, 10)
+      firstAchievers: firstAchievers.slice(0, 50),
+      latestAchievers: latestAchievers.slice(0, 50)
     };
   }
 
@@ -4366,8 +4388,8 @@
       firstTotal: firstAchievers.length,
       latestTotal: latestAchievers.length,
       savedRank,
-      firstAchievers: firstAchievers.slice(0, 10),
-      latestAchievers: latestAchievers.slice(0, 10)
+      firstAchievers: firstAchievers.slice(0, 50),
+      latestAchievers: latestAchievers.slice(0, 50)
     };
   }
   function computePsnpPlacement(snap, trophy) {
@@ -4834,7 +4856,7 @@
     return `<div class="modal-timeline">${rows}</div>`;
   }
 
-  // 1-Click Browser Sync ("Ans Dashboard senden") + Inbox Auto-Matching
+  // Shared import parser for Fly API responses and the local inbox queue
   let pendingInboxItem = null;
   let inboxPollingBusy = false;
 
@@ -5076,10 +5098,6 @@
     return null;
   }
 
-  function isPsnpGamePage(url) {
-    return /^https:\/\/(?:www\.)?psnprofiles\.com\/trophies\/\d+-[^/?#]+\/?(?:[?#].*)?$/i.test(String(url || ''));
-  }
-
   function matchInboxPsnpGame(item) {
     const url = String(item.url || '');
     const match = url.match(/^https:\/\/(?:www\.)?psnprofiles\.com\/trophies\/\d+-([^/?#]+)\/?(?:[?#].*)?$/i);
@@ -5121,7 +5139,8 @@
     return store.gameInfo[game.id];
   }
 
-  function processInboxItem(item) {
+  function processInboxItem(item, options = {}) {
+    const quiet = Boolean(options.quiet);
     if (!item || typeof item !== 'object') return false;
     const urlStr = String(item.url || '');
     const rawText = String(item.text || '');
@@ -5158,25 +5177,29 @@
         applyParsedLeaderboard(parsed);
         const rankNum = parsed.mode === 'de' ? parsed.countryRank : parsed.worldRank;
         const label = parsed.mode === 'de' ? `${COUNTRY_NAME}-Rang` : 'Welt-Rang';
-        showToast({
-          type: 'ok',
-          title: `${label} aktualisiert`,
-          message: `Neuer Stand: #${fmtNum(rankNum)} (Seite ${fmtNum(parsed.page)}).`,
-          actionLabel: 'Leaderboard öffnen',
-          onAction: () => activateTab('leaderboard')
-        });
+        if (!quiet) {
+          showToast({
+            type: 'ok',
+            title: `${label} aktualisiert`,
+            message: `Neuer Stand: #${fmtNum(rankNum)} (Seite ${fmtNum(parsed.page)}).`,
+            actionLabel: 'Leaderboard öffnen',
+            onAction: () => activateTab('leaderboard')
+          });
+        }
         return true;
       } catch (err) {
-        showToast({
-          type: 'err',
-          title: 'Leaderboard nicht erkannt',
-          message: err && err.message ? err.message : String(err)
-        });
+        if (!quiet) {
+          showToast({
+            type: 'err',
+            title: 'Leaderboard nicht erkannt',
+            message: err && err.message ? err.message : String(err)
+          });
+        }
         return false;
       }
     }
 
-    if (isPsnpGamePage(urlStr)) {
+    if (normalizePsnpGamePageUrl(urlStr)) {
       const game = matchInboxPsnpGame(item);
       if (!game) {
         showToast({
@@ -5220,20 +5243,24 @@
         pendingInboxItem = null;
         const pl = computePsnpPlacement(saved, matched.trophy);
         const sMeta = sourceMeta(saved);
-        showToast({
-          type: 'ok',
-          title: `${matched.trophy.name} gespeichert`,
-          message: `${matched.game.name} · ${sMeta.label}${pl.rank ? ` · Platz #${fmtNum(pl.rank)}` : ''}`,
-          actionLabel: 'Anzeigen',
-          onAction: () => openGame(matched.game.id, { openApi: matched.trophy.apiName })
-        });
+        if (!quiet) {
+          showToast({
+            type: 'ok',
+            title: `${matched.trophy.name} gespeichert`,
+            message: `${matched.game.name} · ${sMeta.label}${pl.rank ? ` · Platz #${fmtNum(pl.rank)}` : ''}`,
+            actionLabel: 'Anzeigen',
+            onAction: () => openGame(matched.game.id, { openApi: matched.trophy.apiName })
+          });
+        }
         return true;
       } catch (err) {
-        showToast({
-          type: 'err',
-          title: `Fehler bei ${matched.trophy.name}`,
-          message: err && err.message ? err.message : String(err)
-        });
+        if (!quiet) {
+          showToast({
+            type: 'err',
+            title: `Fehler bei ${matched.trophy.name}`,
+            message: err && err.message ? err.message : String(err)
+          });
+        }
         return false;
       }
     }
@@ -5242,12 +5269,14 @@
     if (currentModalGame && editingPsnpKey && currentDrawModalBody) {
       currentDrawModalBody();
     }
-    showToast({
-      type: 'warn',
-      title: 'Trophäe nicht automatisch zugeordnet',
-      message: 'Öffne im Dashboard die gewünschte Trophäe → „Ranking“ und klicke dort auf „Empfangene Daten übernehmen“.',
-      duration: 9000
-    });
+    if (!quiet) {
+      showToast({
+        type: 'warn',
+        title: 'Trophäe nicht automatisch zugeordnet',
+        message: 'Öffne im Dashboard die gewünschte Trophäe → „Ranking“ und klicke dort auf „Empfangene Daten übernehmen“.',
+        duration: 9000
+      });
+    }
     return false;
   }
 
@@ -5263,6 +5292,252 @@
       })
       .catch(() => {})
       .finally(() => { inboxPollingBusy = false; });
+  }
+
+  let profileApiSyncBusy = false;
+  let profileApiPanelOpen = false;
+  let profileApiStatusMessage = '';
+  let profileApiStatusError = false;
+  let profileApiFailureDetails = [];
+  let profileApiScheduleBase = '';
+  let profileApiScheduleCheckedAt = 0;
+  let profileApiScheduleRequest = null;
+  let profileApiScheduleMessage = 'Fly stoppt die Machine nach Inaktivität und startet sie bei einem Request.';
+  function setProfileApiStatus(message, isError = false) {
+    profileApiStatusMessage = String(message || '');
+    profileApiStatusError = Boolean(isError);
+    const el = document.getElementById('profileApiStatus');
+    if (el) {
+      el.textContent = profileApiStatusMessage;
+      el.style.color = profileApiStatusError ? '#fca5a5' : 'var(--text-dim)';
+    }
+  }
+
+  function refreshProfileApiSchedule(force = false) {
+    const config = loadProfileApiConfig();
+    const base = config.base;
+    if (base !== profileApiScheduleBase) {
+      profileApiScheduleBase = base;
+      profileApiScheduleCheckedAt = 0;
+      profileApiScheduleMessage = 'Fly stoppt die Machine nach Inaktivität und startet sie bei einem Request.';
+    }
+    const updateLabel = () => {
+      const el = document.getElementById('profileApiSchedule');
+      if (el) el.textContent = profileApiScheduleMessage;
+    };
+    updateLabel();
+    if (!force && Date.now() - profileApiScheduleCheckedAt < 5 * 60 * 1000) return;
+    if (profileApiScheduleRequest) return;
+    const requestBase = base;
+    profileApiScheduleRequest = (async () => {
+      try {
+        const response = await fetch(base + '/healthz', { cache: 'no-store' });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error('Health check unavailable');
+        const policy = data && data.machinePolicy;
+        if (policy && policy.autoStop && policy.autoStart) {
+          profileApiScheduleMessage = 'Fly Auto-Stop: bei Inaktivität (meist ca. 5–10 Min.; Fly prüft alle paar Minuten, exakt einstellbar ist die Zeit nicht). Start bei neuer Anfrage.';
+        } else {
+          profileApiScheduleMessage = 'API erreichbar; Machine-Auto-Stop-Policy wird nicht gemeldet.';
+        }
+      } catch {
+        profileApiScheduleMessage = 'Fly Auto-Stop: bei Inaktivität; Start bei neuer Anfrage. Health-Check derzeit nicht erreichbar.';
+      } finally {
+        if (profileApiScheduleBase === requestBase) profileApiScheduleCheckedAt = Date.now();
+        profileApiScheduleRequest = null;
+        if (profileApiScheduleBase === requestBase) updateLabel();
+      }
+    })();
+  }
+
+  async function profileApiGet(path) {
+    const config = loadProfileApiConfig();
+    if (!config.token) throw new Error('Bitte zuerst den API-Token eintragen und speichern.');
+    let response;
+    try {
+      response = await fetch(config.base + path, {
+        headers: { Authorization: 'Bearer ' + config.token },
+        cache: 'no-store'
+      });
+    } catch {
+      throw new Error('Fly API nicht erreichbar. URL und Verbindung prüfen.');
+    }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const code = data && data.error && data.error.code ? data.error.code : '';
+      const message = data && data.error && data.error.message ? data.error.message : ('HTTP ' + response.status);
+      if (code === 'CHALLENGE_REQUIRED') {
+        const challengeError = new Error('Browser-Verifizierung nötig. Im Chromium-Fenster anmelden/verifizieren und danach erneut abrufen.');
+        challengeError.code = code;
+        throw challengeError;
+      }
+      const requestError = new Error(message);
+      requestError.code = code;
+      throw requestError;
+    }
+    return data;
+  }
+
+  function profileApiSourceURLs() {
+    const store = loadPsnpStore();
+    const seen = new Set();
+    return Object.entries(store.trophies || {}).reduce((items, [key, snap]) => {
+      const url = snap && snap.sourceUrl ? String(snap.sourceUrl).trim() : '';
+      if (!url || seen.has(url)) return items;
+      seen.add(url);
+      const split = key.indexOf('::');
+      const gameId = split > 0 ? key.slice(0, split) : '';
+      const apiName = split > 0 ? key.slice(split + 2) : '';
+      items.push({ url, gameId, apiName });
+      return items;
+    }, []);
+  }
+
+  async function refreshOneTrophyFromAPI(gameId, apiName) {
+    if (profileApiSyncBusy) return;
+    const config = loadProfileApiConfig();
+    if (!config.token) {
+      activateTab('updates');
+      showToast({ type: 'warn', title: 'Fly API einrichten', message: 'Trage im Reiter „Updates“ den API-Token ein und speichere ihn.' });
+      return;
+    }
+    const snap = loadPsnpStore().trophies[trophyStoreKey(gameId, apiName)];
+    if (!snap || !snap.sourceUrl) {
+      openGame(gameId, { openApi: apiName, edit: true });
+      return;
+    }
+    profileApiSyncBusy = true;
+    setProfileApiStatus('Trophäe wird über Chromium abgerufen …');
+    try {
+      const item = await profileApiGet('/api/inbox?' + new URLSearchParams({ url: snap.sourceUrl }));
+      if (!processInboxItem(item, { quiet: true })) throw new Error('Trophäendaten konnten keinem Dashboard-Eintrag zugeordnet werden.');
+      showToast({ type: 'ok', title: 'Trophäendaten aktualisiert', message: 'Die neuen Community-Daten wurden lokal gespeichert.' });
+      setProfileApiStatus('Trophäendaten gespeichert.');
+    } catch (err) {
+      const message = err && err.message ? err.message : String(err);
+      setProfileApiStatus(message, true);
+      showToast({ type: 'warn', title: 'Abruf fehlgeschlagen', message });
+    } finally {
+      profileApiSyncBusy = false;
+      renderUpdatesTab();
+    }
+  }
+
+  async function syncSavedCommunityPages() {
+    if (profileApiSyncBusy) return;
+    if (!loadProfileApiConfig().token) {
+      setProfileApiStatus('Bitte zuerst den API-Token eintragen und speichern.', true);
+      return;
+    }
+    profileApiSyncBusy = true;
+    profileApiFailureDetails = [];
+    const trophyPages = profileApiSourceURLs();
+    const initialStore = loadPsnpStore();
+    let total = trophyPages.length + Object.keys(initialStore.gameUrls || {}).length;
+    if (!total) {
+      profileApiSyncBusy = false;
+      setProfileApiStatus('Noch keine PSNProfiles- oder SteamHunters-Seiten gespeichert. Öffne eine Trophäe im Dashboard und speichere zuerst ihre Quellseite.');
+      return;
+    }
+    let completed = 0;
+    let failed = 0;
+    let challengeRequired = false;
+    try {
+      for (const page of trophyPages) {
+        setProfileApiStatus(`Trophäenseiten ${completed + 1}/${total} …`);
+        try {
+          const item = await profileApiGet('/api/inbox?' + new URLSearchParams({ url: page.url }));
+          if (!processInboxItem(item, { quiet: true })) {
+            failed++;
+            profileApiFailureDetails.push({ url: page.url, reason: 'Seite geladen, aber Trophäendaten nicht erkannt oder keinem Eintrag zugeordnet.' });
+          }
+        } catch (err) {
+          failed++;
+          profileApiFailureDetails.push({ url: page.url, reason: err && err.message ? err.message : String(err) });
+          if (failed === 1) setProfileApiStatus(err && err.message ? err.message : String(err), true);
+          if (err && err.code === 'CHALLENGE_REQUIRED') {
+            challengeRequired = true;
+            completed++;
+            break;
+          }
+        }
+        completed++;
+      }
+      const latestStore = loadPsnpStore();
+      const gamePages = Object.entries(latestStore.gameUrls || {}).filter(([, url]) => /^https:\/\/psnprofiles\.com\/trophies\//i.test(String(url || '')));
+      total = trophyPages.length + gamePages.length;
+      for (const [gameId, url] of (challengeRequired ? [] : gamePages)) {
+        setProfileApiStatus(`Spielinfos ${completed + 1}/${total} …`);
+        try {
+          const info = await profileApiGet('/api/game?' + new URLSearchParams({ url }));
+          if (!info || typeof info !== 'object' || Array.isArray(info) ||
+              !mergePsnpGameInfo(latestStore, { id: gameId }, info)) {
+            throw new Error('Auf der PSNProfiles-Seite wurden weder die Spielstatistiken noch ein Guide-Link erkannt.');
+          }
+        } catch (err) {
+          failed++;
+          profileApiFailureDetails.push({ url, reason: err && err.message ? err.message : String(err) });
+          if (failed === 1) setProfileApiStatus(err && err.message ? err.message : String(err), true);
+          if (err && err.code === 'CHALLENGE_REQUIRED') {
+            challengeRequired = true;
+            completed++;
+            break;
+          }
+        }
+        completed++;
+      }
+      savePsnpStore(latestStore);
+      if (currentModalGame && currentModalGame.id && latestStore.gameInfo[currentModalGame.id]) openGame(currentModalGame.id);
+      const summary = challengeRequired
+        ? `Browser-Verifizierung nötig. ${completed - failed}/${total} Seiten übernommen; danach erneut abrufen.`
+        : `${completed - failed}/${total} Seiten übernommen${failed ? ` · ${failed} fehlgeschlagen` : ''}.`;
+      setProfileApiStatus(summary, failed > 0 || challengeRequired);
+      showToast({
+        type: failed || challengeRequired ? 'warn' : 'ok',
+        title: challengeRequired ? 'Browser-Verifizierung nötig' : (failed ? 'Sync teilweise abgeschlossen' : 'Community-Daten aktualisiert'),
+        message: challengeRequired
+          ? 'Öffne Chromium über den Link im Sync-Bereich, erledige die Verifizierung und starte den Abruf erneut.'
+          : `${completed - failed} von ${total} Seiten übernommen${failed ? `; ${failed} fehlgeschlagen` : ''}.`
+      });
+    } finally {
+      profileApiSyncBusy = false;
+      renderUpdatesTab();
+    }
+  }
+
+  async function syncLeaderboardFromAPI() {
+    if (profileApiSyncBusy) return;
+    if (!loadProfileApiConfig().token) {
+      setProfileApiStatus('Bitte zuerst den API-Token eintragen und speichern.', true);
+      return;
+    }
+    profileApiSyncBusy = true;
+    const query = {
+      country: COUNTRY_CODE_LC,
+      points: p.points,
+      platinum: p.grades.platinum,
+      gold: p.grades.gold,
+      silver: p.grades.silver,
+      bronze: p.grades.bronze
+    };
+    try {
+      for (const mode of ['de', 'world']) {
+        setProfileApiStatus(`${mode === 'de' ? 'Länder-' : 'Welt-'}Leaderboard wird gesucht …`);
+        const params = new URLSearchParams({ ...query, mode });
+        const result = await profileApiGet('/api/leaderboard?' + params);
+        applyParsedLeaderboard({ ...result, ok: true });
+      }
+      setProfileApiStatus('Länder- und Welt-Rang gespeichert.');
+      showToast({ type: 'ok', title: 'Leaderboard aktualisiert', message: 'Länder- und Weltrang wurden lokal gespeichert.' });
+    } catch (err) {
+      const message = err && err.message ? err.message : String(err);
+      setProfileApiStatus(message, true);
+      showToast({ type: 'warn', title: 'Leaderboard-Sync fehlgeschlagen', message });
+    } finally {
+      profileApiSyncBusy = false;
+      renderUpdatesTab();
+      renderLeaderboard();
+    }
   }
 
   let updatesState = { minDays: 0, source: 'all' };
@@ -5286,9 +5561,12 @@
     const panel = document.getElementById('tab-updates');
     const tabBtn = document.getElementById('tabBtnUpdates');
     if (!panel) return;
+    const oldApiPanel = panel.querySelector('#profileApiSetup');
+    if (oldApiPanel) profileApiPanelOpen = oldApiPanel.open;
 
     const psnpStore = loadPsnpStore();
     const ranksStore = loadRanksStore();
+    const profileApiConfig = loadProfileApiConfig();
     const gameById = new Map(DATA.games.map(g => [g.id, g]));
 
     const trophyItems = [];
@@ -5461,6 +5739,32 @@
       : 'Noch keine Trophäen mit PSNProfiles- oder SteamHunters-Daten hinterlegt. Sobald du bei einer Trophäe Community-Daten speicherst, erinnert dich dieser Reiter an fällige Updates.'}</div></div>`;
 
     panel.innerHTML = `
+      <details class="sync-setup-box" id="profileApiSetup" ${profileApiPanelOpen || !profileApiConfig.token ? 'open' : ''}>
+        <summary>
+          <span>⚡ Fly Chromium-Sync</span>
+          <span style="font-size:12px;color:var(--text-dim);font-weight:400">Trophäen, Spielinfos und Ränge direkt abrufen</span>
+        </summary>
+        <div class="sync-setup-body" style="gap:10px">
+          <span>Der API-Token bleibt in diesem Browser. „Chromium öffnen“ nutzt ihn für eine temporäre Sitzung; Seiten werden erst auf Klick nacheinander mit dem Service aktualisiert.</span>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px">
+            <label style="display:grid;gap:4px;font-size:12px;color:var(--text-dim)">Fly API URL
+              <input id="profileApiBaseInput" type="url" value="${esc(profileApiConfig.base)}" autocomplete="url" placeholder="https://…">
+            </label>
+            <label style="display:grid;gap:4px;font-size:12px;color:var(--text-dim)">API-Token
+              <input id="profileApiTokenInput" type="password" value="${esc(profileApiConfig.token)}" autocomplete="off" placeholder="Token aus .env.fly">
+            </label>
+          </div>
+          <span id="profileApiSchedule" style="font-size:12px;color:var(--text-dim)">${esc(profileApiScheduleMessage)}</span>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="btn-sm" id="profileApiSaveBtn">Zugang speichern</button>
+            <button type="button" class="btn-sm-primary" id="profileApiSyncBtn" ${profileApiSyncBusy ? 'disabled' : ''}>Gespeicherte Seiten abrufen</button>
+            <button type="button" class="btn-sm" id="profileApiRankBtn" ${profileApiSyncBusy ? 'disabled' : ''}>Länder- und Weltrang abrufen</button>
+            <button type="button" class="btn-sm" id="profileApiOpenBrowserBtn" ${profileApiConfig.token ? '' : 'disabled'}>Chromium öffnen ↗</button>
+          </div>
+          <span id="profileApiStatus" style="font-size:12px;color:${profileApiStatusError ? '#fca5a5' : 'var(--text-dim)'}">${esc(profileApiStatusMessage || 'Cache: 1 Minute · Abstand zwischen Seitenaufrufen: 2,5 Sekunden.')}</span>
+          ${profileApiFailureDetails.length ? `<details style="font-size:12px;color:var(--text-dim)"><summary>Fehlerdetails (${profileApiFailureDetails.length})</summary><ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:6px">${profileApiFailureDetails.map(item => `<li><span style="color:var(--text)">${esc(item.reason)}</span><br><span class="num" style="overflow-wrap:anywhere">${esc(item.url)}</span></li>`).join('')}</ul></details>` : ''}
+        </div>
+      </details>
       <details class="sync-setup-box">
         <summary>
           <span>⚡ Bookmarklet („Ans Dashboard senden“)</span>
@@ -5494,6 +5798,58 @@
       </div>
       ${rowsHtml}
     `;
+
+    const profileApiSetup = document.getElementById('profileApiSetup');
+    if (profileApiSetup) profileApiSetup.addEventListener('toggle', () => { profileApiPanelOpen = profileApiSetup.open; });
+    refreshProfileApiSchedule();
+    const profileApiSaveBtn = document.getElementById('profileApiSaveBtn');
+    if (profileApiSaveBtn) {
+      profileApiSaveBtn.addEventListener('click', () => {
+        const base = document.getElementById('profileApiBaseInput').value.trim();
+        const token = document.getElementById('profileApiTokenInput').value.trim();
+        try {
+          const parsed = new URL(base);
+          if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.search || parsed.hash) {
+            throw new Error('URL muss eine einfache HTTP- oder HTTPS-Basisadresse sein.');
+          }
+          if (!token) throw new Error('Bitte den API-Token eintragen.');
+          saveProfileApiConfig(parsed.origin + parsed.pathname.replace(/\/+$/, ''), token);
+          setProfileApiStatus('Fly API-Zugang wurde in diesem Browser gespeichert.');
+          renderUpdatesTab();
+        } catch (err) {
+          setProfileApiStatus(err && err.message ? err.message : 'Bitte Fly API URL und Token prüfen.', true);
+        }
+      });
+    }
+    const profileApiOpenBrowserBtn = document.getElementById('profileApiOpenBrowserBtn');
+    if (profileApiOpenBrowserBtn) {
+      profileApiOpenBrowserBtn.addEventListener('click', () => {
+        const config = loadProfileApiConfig();
+        if (!config.token) {
+          setProfileApiStatus('Bitte zuerst den Fly API-Zugang speichern.', true);
+          return;
+        }
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = config.base + '/browser/session';
+        form.target = '_blank';
+        form.setAttribute('rel', 'noopener noreferrer');
+        form.style.display = 'none';
+        const tokenField = document.createElement('input');
+        tokenField.type = 'hidden';
+        tokenField.name = 'token';
+        tokenField.value = config.token;
+        form.appendChild(tokenField);
+        document.body.appendChild(form);
+        form.submit();
+        form.remove();
+        setProfileApiStatus('Temporäre Chromium-Sitzung wird geöffnet (30 Minuten).');
+      });
+    }
+    const profileApiSyncBtn = document.getElementById('profileApiSyncBtn');
+    if (profileApiSyncBtn) profileApiSyncBtn.addEventListener('click', syncSavedCommunityPages);
+    const profileApiRankBtn = document.getElementById('profileApiRankBtn');
+    if (profileApiRankBtn) profileApiRankBtn.addEventListener('click', syncLeaderboardFromAPI);
 
     const syncPtBtn = document.getElementById('syncPlaytimeBtn');
     if (syncPtBtn) {
@@ -5579,9 +5935,14 @@
       });
     }
     panel.querySelectorAll('[data-upd-gid]').forEach(btn => btn.addEventListener('click', () => {
-      openGame(btn.dataset.updGid, { openApi: btn.dataset.updApi, edit: true });
+      if (loadProfileApiConfig().token) refreshOneTrophyFromAPI(btn.dataset.updGid, btn.dataset.updApi);
+      else openGame(btn.dataset.updGid, { openApi: btn.dataset.updApi, edit: true });
     }));
     panel.querySelectorAll('[data-upd-lb]').forEach(btn => btn.addEventListener('click', () => {
+      if (loadProfileApiConfig().token) {
+        syncLeaderboardFromAPI();
+        return;
+      }
       lbShowPaste = true;
       renderLeaderboard();
       activateTab('leaderboard');
@@ -5740,7 +6101,7 @@
             </div>
             ${renderPsnpGameStats(gameInfo)}
             ${gameInfoAge ? `<span class="upd-age ${gameInfoAge.cls} num psnp-game-info-updated" title="Zuletzt aktualisiert: ${esc(gameInfoAge.dateText)}">${esc(gameInfoAge.label)}</span>` : ''}
-            ${(!IS_READONLY_WEB && !gameInfo.importedUtc) ? '<div class="psnp-game-info-hint">PSNProfiles-Spielseite öffnen und „Ans Dashboard senden“ klicken, um Guide und Statistiken zu übernehmen.</div>' : ''}
+            ${(!IS_READONLY_WEB && !gameInfo.importedUtc) ? '<div class="psnp-game-info-hint">Spielinfos und Trophy-Guide werden beim nächsten Abruf im Updates-Tab übernommen, sobald eine PSNProfiles-Trophäenquelle gespeichert ist.</div>' : ''}
             <div class="modal-links">
               <a class="ext-link" href="${esc(guideUrl)}" target="_blank" rel="noopener">${savedGuideUrl ? 'PSNProfiles Guide ↗' : 'PSNProfiles Guide suchen ↗'}</a>
               <a class="ext-link" href="${esc(psnpGameUrl)}" target="_blank" rel="noopener">PSNProfiles Spielseite ↗</a>

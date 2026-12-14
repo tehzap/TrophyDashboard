@@ -1,0 +1,29 @@
+services:
+  browser-assisted:
+    image: jlesage/chromium@sha256:71e2e8468eb00519a1f90cbb82a12651c2541c6f5e85030faf9c8dd2ec2cc831
+    environment:
+      CHROMIUM_REMOTE_DEBUGGING: '1'
+      DISPLAY_WIDTH: '1280'
+      DISPLAY_HEIGHT: '800'
+      KEEP_APP_RUNNING: '1'
+      VNC_LISTENING_PORT: '-1'
+      WEB_AUDIO: '0'
+      WEB_FILE_MANAGER: '0'
+      WEB_HOST_CLIPBOARD_SYNC: '0'
+      WEB_TERMINAL: '0'
+    ports:
+      - 127.0.0.1:15800:5800
+    volumes:
+      - assisted-browser-data:/config
+    shm_size: 256m
+    restart: unless-stopped
+  api:
+    depends_on:
+      - browser-assisted
+    environment:
+      ASSISTED_CDP_HOST: browser-assisted
+      ASSISTED_CDP_PORT: '9222'
+      ASSISTED_BROWSER_URL: ${ASSISTED_BROWSER_URL:-http://127.0.0.1:15800/}
+
+volumes:
+  assisted-browser-data:

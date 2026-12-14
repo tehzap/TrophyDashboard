@@ -1,0 +1,24 @@
+name: trophy-profile-api
+
+services:
+  api:
+    build: .
+    environment:
+      HOST: 0.0.0.0
+      ASSISTED_CDP_HOST: ${ASSISTED_CDP_HOST:-}
+      ASSISTED_CDP_PORT: ${ASSISTED_CDP_PORT:-9222}
+      ASSISTED_BROWSER_URL: ${ASSISTED_BROWSER_URL:-}
+      ASSISTED_PSN_ONLINE_ID: ${ASSISTED_PSN_ONLINE_ID:-}
+      ASSISTED_STEAM_ID64: ${ASSISTED_STEAM_ID64:-}
+      PROFILE_CACHE_SECONDS: ${PROFILE_CACHE_SECONDS:-${ASSISTED_SYNC_SECONDS:-60}}
+      PROFILE_DB_PATH: /var/lib/profile-api/profiles.sqlite
+      PROFILE_API_TOKEN: ${PROFILE_API_TOKEN:-}
+      ENABLE_PSNPROFILES: ${ENABLE_PSNPROFILES:-true}
+      ENABLE_STEAMHUNTERS: ${ENABLE_STEAMHUNTERS:-true}
+    ports:
+      - 127.0.0.1:${PROFILE_API_HOST_PORT:-8787}:8787
+    volumes:
+      - profile-data:/var/lib/profile-api
+    restart: unless-stopped
+volumes:
+  profile-data:

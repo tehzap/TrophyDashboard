@@ -11,6 +11,27 @@ import export_dashboard
 
 
 class GameMediaTests(unittest.TestCase):
+    def test_portable_data_removes_only_private_self_profile_links(self):
+        private_url = "https://steamhunters.com/profiles/12345678901234567"
+        other_url = "https://steamhunters.com/profiles/23456789012345678"
+        vanity_url = "https://steamhunters.com/id/example"
+        data = {"psnp": {"trophies": {"one": {
+            "firstAchievers": [{"isSelf": True, "profileUrl": private_url}],
+            "latestAchievers": [
+                {"isSelf": True, "profileUrl": private_url + "/"},
+                {"isSelf": False, "profileUrl": other_url},
+                {"isSelf": True, "profileUrl": vanity_url},
+            ],
+        }}}}
+
+        export_dashboard.remove_private_steam_profile_links(data)
+
+        snapshot = data["psnp"]["trophies"]["one"]
+        self.assertIsNone(snapshot["firstAchievers"][0]["profileUrl"])
+        self.assertIsNone(snapshot["latestAchievers"][0]["profileUrl"])
+        self.assertEqual(snapshot["latestAchievers"][1]["profileUrl"], other_url)
+        self.assertEqual(snapshot["latestAchievers"][2]["profileUrl"], vanity_url)
+
     def test_prefers_square_cover_and_keeps_landscape_hero(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / "game"
