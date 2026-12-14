@@ -212,9 +212,9 @@
   }
   .plat-card:hover { transform: translateY(-3px); border-color: var(--plat); }
   .plat-cover-wrap {
-    position: relative; aspect-ratio: 3 / 4; background: #0e1628; overflow: hidden;
+    position: relative; aspect-ratio: 1; background: #0e1628; overflow: hidden;
   }
-  .plat-cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .plat-cover-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .plat-badge-corner {
     position: absolute; top: 8px; right: 8px;
     background: rgba(7, 11, 20, 0.85);
@@ -316,12 +316,12 @@
     transform: translateY(-1px);
   }
   .game-cover {
-    width: 60px; height: 82px; border-radius: 8px;
-    object-fit: cover; background: rgba(255,255,255,0.06);
+    width: 60px; height: 60px; border-radius: 8px;
+    object-fit: contain; background: rgba(255,255,255,0.06);
     border: 1px solid var(--border); flex-shrink: 0;
   }
   .game-cover-placeholder {
-    width: 60px; height: 82px; border-radius: 8px;
+    width: 60px; height: 60px; border-radius: 8px;
     background: linear-gradient(135deg, #16223d, #0f172a);
     border: 1px solid var(--border); flex-shrink: 0;
     display: grid; place-items: center; font-weight: 700; color: var(--text-faint); font-size: 18px;
@@ -392,7 +392,7 @@
     display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap;
   }
   .modal-cover {
-    width: 92px; height: 126px; border-radius: 10px; object-fit: cover;
+    width: 92px; height: 92px; border-radius: 10px; object-fit: contain; background: #0e1628;
     border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 12px 26px rgba(0,0,0,0.6);
     flex-shrink: 0;
   }
@@ -407,14 +407,24 @@
     border: 1px solid var(--border); border-radius: 8px;
     background: rgba(255,255,255,0.035);
   }
+  button.psnp-game-stat { color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  button.psnp-game-stat:hover, button.psnp-game-stat:focus-visible { border-color: var(--accent-2); }
   .psnp-game-stat-value { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
   .psnp-game-stat-label { display: block; margin-top: 4px; color: var(--text-dim); font-size: 11px; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
   .psnp-game-info-hint { margin-top: 10px; color: var(--text-dim); font-size: 11px; line-height: 1.4; }
+  .completion-history { margin: 18px 24px 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-card); }
+  .completion-history[hidden] { display: none; }
+  .completion-history h3 { margin: 0 0 6px; font-size: 15px; }
+  .completion-history p { color: var(--text-dim); font-size: 12px; line-height: 1.45; }
+  .completion-history svg { display: block; width: 100%; max-width: 400px; height: auto; }
+  .completion-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; font-weight: 600; }
   @media (max-width: 760px) {
     .psnp-game-stats { flex-wrap: wrap; }
     .psnp-game-stat { flex-basis: calc(50% - 7px); }
     .psnp-game-stat-value, .psnp-game-stat-label { white-space: normal; }
+    .completion-history { margin: 12px 12px 0; padding: 12px; }
   }
+  @media (max-width: 620px) { .completion-history { margin: 12px 4px 0; padding: 8px; } }
   .psnp-game-info-updated { margin-top: 9px; }
   .ext-link {
     font-size: 12px; font-weight: 600;
@@ -848,11 +858,11 @@
   }
   .active-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
   .active-cover {
-    width: 44px; height: 58px; border-radius: 7px; object-fit: cover;
+    width: 44px; height: 44px; border-radius: 7px; object-fit: contain;
     background: rgba(255,255,255,0.06); flex-shrink: 0; border: 1px solid var(--border);
   }
   .active-cover-ph {
-    width: 44px; height: 58px; border-radius: 7px; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 7px; flex-shrink: 0;
     background: rgba(255,255,255,0.06); border: 1px solid var(--border);
     display: grid; place-items: center; font-weight: 700; color: var(--text-faint);
   }
@@ -872,7 +882,7 @@
   }
   .near-row:hover { background: rgba(255,255,255,0.05); }
   .near-cover {
-    width: 34px; height: 46px; border-radius: 6px; object-fit: cover;
+    width: 34px; height: 34px; border-radius: 6px; object-fit: contain;
     background: rgba(255,255,255,0.06); flex-shrink: 0; border: 1px solid var(--border);
   }
   .near-main { flex: 1; min-width: 0; }
@@ -1346,12 +1356,61 @@
       ['100% Completed', countWithPercent(info.hundredPercentCompleted, info.hundredPercentPercent)]
     ].filter(([, value]) => value);
     if (!items.length) return '';
-    return `<div class="psnp-game-stats">${items.map(([label, value]) => `
-      <div class="psnp-game-stat">
+    return `<div class="psnp-game-stats">${items.map(([label, value]) => {
+      const history = label === '100% Completed';
+      const tag = history ? 'button type="button" aria-expanded="false" aria-controls="completionHistory" id="completionHistoryToggle"' : 'div';
+      return `
+      <${tag} class="psnp-game-stat">
         <span class="psnp-game-stat-value num">${esc(value)}</span>
-        <span class="psnp-game-stat-label">${esc(label)}</span>
-      </div>`).join('')}
+        <span class="psnp-game-stat-label">${esc(label)}${history ? ' ↗' : ''}</span>
+      </${history ? 'button' : 'div'}>`;
+    }).join('')}
     </div>`;
+  }
+
+  function renderCompletionHistory(info) {
+    const points = (Array.isArray(info.completionHistory) ? info.completionHistory : [])
+      .filter(p => p && Number.isFinite(Date.parse(p.ts)) && Number.isInteger(p.count) && p.count >= 0 &&
+        Number.isFinite(p.percent) && p.percent >= 0 && p.percent <= 100)
+      .slice().sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts));
+    if (!points.length) {
+      return '<p>Noch keine Messpunkte. Der Verlauf beginnt mit dem nächsten Import vollständiger 100%-Statistiken von PSNProfiles.</p>';
+    }
+
+    const W = 320, H = 155, left = 55, right = 268, top = 10, bottom = 115;
+    const counts = points.map(p => p.count);
+    const percents = points.map(p => p.percent);
+    const countMin = Math.max(0, Math.floor(Math.min(...counts) - Math.max(2, (Math.max(...counts) - Math.min(...counts)) * 0.1)));
+    const countMax = Math.max(countMin + 4, Math.ceil(Math.max(...counts) + Math.max(2, (Math.max(...counts) - Math.min(...counts)) * 0.1)));
+    const percentPad = Math.max(0.1, (Math.max(...percents) - Math.min(...percents)) * 0.1);
+    const percentMin = Math.max(0, Math.min(...percents) - percentPad);
+    const percentMax = Math.min(100, Math.max(...percents) + percentPad);
+    const percentSpan = percentMax - percentMin || 1;
+    const first = Date.parse(points[0].ts), last = Date.parse(points[points.length - 1].ts);
+    const x = p => first === last ? (left + right) / 2 : left + (Date.parse(p.ts) - first) / (last - first) * (right - left);
+    const countY = p => bottom - (p.count - countMin) / (countMax - countMin) * (bottom - top);
+    const percentY = p => bottom - (p.percent - percentMin) / percentSpan * (bottom - top);
+    const path = y => points.map((p, i) => `${i ? 'L' : 'M'} ${x(p).toFixed(2)} ${y(p).toFixed(2)}`).join(' ');
+    const grid = Array.from({ length: 5 }, (_, i) => {
+      const fraction = i / 4, y = bottom - fraction * (bottom - top);
+      const countLabel = fmtNum(Math.round(countMin + fraction * (countMax - countMin)));
+      return `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="rgba(255,255,255,0.09)"/>
+        <text x="${left - 6}" y="${y + 3}" text-anchor="end" fill="#9aa9c7" font-size="${countLabel.length > 8 ? 8 : 10}">${esc(countLabel)}</text>
+        <text x="${right + 6}" y="${y + 3}" fill="#9aa9c7" font-size="10">${esc(fmtPsnpPercent(percentMin + fraction * percentSpan))}</text>`;
+    }).join('');
+    const dots = points.map(p => {
+      const title = esc(`${fmtDate(p.ts)} · ${fmtNum(p.count)} Abschlüsse · ${fmtPsnpPercent(p.percent)}`);
+      return `<circle cx="${x(p).toFixed(2)}" cy="${countY(p).toFixed(2)}" r="3.5" fill="#38bdf8"><title>${title}</title></circle>
+        <circle cx="${x(p).toFixed(2)}" cy="${percentY(p).toFixed(2)}" r="2" fill="#34d399"><title>${title}</title></circle>`;
+    }).join('');
+    const shortDate = ts => new Date(ts).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
+    return `<div class="completion-legend"><span style="color:#38bdf8">● Abschlüsse · linke Achse</span><span style="color:#34d399">● Anteil · rechte Achse</span></div>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="100-Prozent-Abschlüsse und Anteil im Zeitverlauf, ${points.length} Messpunkte">
+        ${grid}<path d="${path(countY)}" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="${path(percentY)}" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3"/>${dots}
+        <text x="${left}" y="137" fill="#9aa9c7" font-size="10">${esc(shortDate(points[0].ts))}</text>
+        ${points.length > 1 ? `<text x="${right}" y="137" text-anchor="end" fill="#9aa9c7" font-size="10">${esc(shortDate(points[points.length - 1].ts))}</text>` : ''}
+      </svg>
+      <p>${points.length === 1 ? 'Erster Messpunkt gespeichert. Für einen Verlauf wird ein weiterer Import an einem anderen Tag benötigt.' : 'Achsen unabhängig skaliert · Messpunkte zeigen den Stand zum jeweiligen Import.'}</p>`;
   }
 
   function fmtDate(iso) {
@@ -1665,7 +1724,7 @@
         <div class="near-row" data-gid="${esc(g.id)}">
           ${g.cover
             ? `<img class="near-cover" src="${esc(imgSrc(g.cover))}" alt="" loading="lazy">`
-            : `<div class="active-cover-ph" style="width:34px;height:46px;font-size:12px">${esc(g.name[0] || '?')}</div>`}
+            : `<div class="active-cover-ph" style="width:34px;height:34px;font-size:12px">${esc(g.name[0] || '?')}</div>`}
           <div class="near-main">
             <div class="near-title">${esc(g.name)}</div>
             <div style="display:flex;align-items:center;gap:8px">
@@ -4851,6 +4910,17 @@
     statKeys.forEach(key => {
       if (parsed[key] !== null && parsed[key] !== undefined) next[key] = parsed[key];
     });
+    if (Number.isInteger(parsed.hundredPercentCompleted) && parsed.hundredPercentCompleted >= 0 &&
+        Number.isFinite(parsed.hundredPercentPercent) && parsed.hundredPercentPercent >= 0 && parsed.hundredPercentPercent <= 100) {
+      const history = Array.isArray(previous.completionHistory) ? previous.completionHistory.slice() : [];
+      const ts = next.importedUtc;
+      const day = ts.slice(0, 10);
+      const point = { ts, count: parsed.hundredPercentCompleted, percent: parsed.hundredPercentPercent };
+      const dayIndex = history.findIndex(item => item && typeof item.ts === 'string' && item.ts.slice(0, 10) === day);
+      if (dayIndex >= 0) history[dayIndex] = point;
+      else history.push(point);
+      next.completionHistory = history;
+    }
     store.gameInfo[game.id] = next;
     if (gameTrophiesUrl) store.gameUrls[game.id] = gameTrophiesUrl;
     return true;
@@ -5680,6 +5750,10 @@
           ${renderGameTimeline(g)}
         </div>
       </div>
+      <section id="completionHistory" class="completion-history" hidden>
+        <h3>100%-Abschlüsse im Verlauf</h3>
+        ${renderCompletionHistory(gameInfo)}
+      </section>
       <div class="modal-body">
         <div class="toolbar" style="margin-bottom:10px">
           <div class="filter-pills">
@@ -5705,6 +5779,12 @@
     `;
 
     drawModalBody();
+    const historyToggle = document.getElementById('completionHistoryToggle');
+    if (historyToggle) historyToggle.addEventListener('click', () => {
+      const panel = document.getElementById('completionHistory');
+      panel.hidden = !panel.hidden;
+      historyToggle.setAttribute('aria-expanded', String(!panel.hidden));
+    });
     modalEl.querySelectorAll('[data-mf]').forEach(btn => btn.addEventListener('click', () => {
       modalFilter = btn.dataset.mf;
       modalEl.querySelectorAll('[data-mf]').forEach(b => b.classList.toggle('active', b === btn));
