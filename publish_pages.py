@@ -4,7 +4,6 @@ and publish it cleanly to the `gh-pages` branch without bloating `main`.
 """
 
 import argparse
-import os
 import re
 import shutil
 import subprocess
@@ -67,7 +66,6 @@ def ensure_cache_repo(origin_url: str, author_name: str, author_email: str) -> N
         run_git(CACHE_DIR, "checkout", "-B", "gh-pages", "FETCH_HEAD")
     else:
         head_ok = run_git(CACHE_DIR, "rev-parse", "--verify", "HEAD", check=False).returncode == 0
-        branch_name = get_repo_git_config(CACHE_DIR, "init.defaultBranch")
         cur_branch = run_git(CACHE_DIR, "branch", "--show-current", check=False).stdout.strip()
         if not head_ok and cur_branch != "gh-pages":
             run_git(CACHE_DIR, "checkout", "--orphan", "gh-pages")
@@ -130,13 +128,11 @@ def main():
     ensure_cache_repo(origin_url, author_name, author_email)
 
     print("2/4 Exportiere portables Dashboard inkl. Assets nach .gh-pages-cache...")
-    exp = subprocess.run(
+    subprocess.run(
         [sys.executable, str(OUT_DIR / "export_dashboard.py"), "--portable", "--out-dir", str(CACHE_DIR)],
         cwd=str(OUT_DIR),
         check=True,
     )
-    if exp.returncode != 0:
-        raise RuntimeError("Portable-Export fehlgeschlagen.")
 
     shutil.copy2(OUT_DIR / "index.html", CACHE_DIR / "index.html")
     avatar_src = OUT_DIR / "avatar.png"

@@ -126,6 +126,16 @@ def calc_ps5_level(points: int) -> dict:
     }
 
 
+def image_extension(head: bytes):
+    if head.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if head.startswith(b"\xff\xd8"):
+        return ".jpg"
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return ".webp"
+    return None
+
+
 def get_image_size(path: Path):
     """Read (width, height) from PNG, JPEG, or WebP without external libs."""
     try:
@@ -187,7 +197,7 @@ def get_image_size(path: Path):
 
 
 def find_game_media(playnite_game_id: str):
-    """Find best portrait cover and landscape hero image in Playnite's library/files."""
+    """Find square or portrait cover and landscape hero image in Playnite's library/files."""
     if not playnite_game_id:
         return None, None
     folder = LIB_FILES_DIR / playnite_game_id
@@ -196,10 +206,8 @@ def find_game_media(playnite_game_id: str):
 
     cover_best = None  # (score, path)
     hero_best = None   # (area, path)
-    exts = {".png", ".jpg", ".jpeg", ".webp"}
-
     for item in folder.iterdir():
-        if not item.is_file() or item.suffix.lower() not in exts:
+        if not item.is_file():
             continue
         dims = get_image_size(item)
         if not dims:
@@ -209,10 +217,12 @@ def find_game_media(playnite_game_id: str):
             continue
         ratio = w / float(h)
         area = w * h
-        if h > w and w >= 120:
-            # Prefer standard vertical boxart (~0.66-0.75) and reasonable resolution
-            ratio_penalty = abs(ratio - 0.68)
-            score = (ratio_penalty, -area)
+        if min(w, h) >= 120 and 0.9 <= ratio <= 1.15:
+            score = (0, abs(ratio - 1.0), -area)
+            if cover_best is None or score < cover_best[0]:
+                cover_best = (score, item)
+        elif h > w and w >= 120:
+            score = (1, abs(ratio - 0.68), -area)
             if cover_best is None or score < cover_best[0]:
                 cover_best = (score, item)
         elif w > h and w >= 600:
@@ -280,7 +290,12 @@ def resolve_asset_uri(src_path: Path, portable: bool, bucket: str, assets_dir: P
     if key in copied_cache:
         return copied_cache[key]
     digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
-    ext = src_path.suffix.lower() or ".png"
+    with src_path.open("rb") as f:
+        detected_ext = image_extension(f.read(12))
+    original_ext = src_path.suffix.lower()
+    ext = original_ext if original_ext == ".jpeg" and detected_ext == ".jpg" else (
+        detected_ext or original_ext or ".png"
+    )
     rel = f"assets/{bucket}/{digest}{ext}"
     dst = assets_dir / bucket / f"{digest}{ext}"
     dst.parent.mkdir(parents=True, exist_ok=True)

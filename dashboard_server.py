@@ -23,20 +23,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
+from export_dashboard import image_extension, resolve_playnite_dir
+
 
 OUT_DIR = Path(__file__).resolve().parent
-
-
-def resolve_playnite_dir() -> Path:
-    env_dir = os.environ.get("PLAYNITE_DIR", "").strip()
-    if env_dir:
-        return Path(env_dir).resolve()
-    parent = OUT_DIR.parent
-    if (parent / "library").is_dir() or (parent / "ExtensionsData").is_dir():
-        return parent.resolve()
-    appdata = os.environ.get("APPDATA", "").strip()
-    base = Path(appdata) if appdata else (Path.home() / "AppData" / "Roaming")
-    return (base / "Playnite").resolve()
 
 
 def resolve_litedb_dll(playnite_dir: Path) -> Path:
@@ -571,11 +561,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
             if not target.is_file():
                 self._send_json(404, {"ok": False, "error": "Asset not found"})
                 return
-            ctype, _ = mimetypes.guess_type(str(target))
-            if not ctype:
-                ctype = "application/octet-stream"
             with open(target, "rb") as f:
-                self._send_bytes(200, ctype, f.read(), "public, max-age=3600")
+                body = f.read()
+            detected_ext = image_extension(body[:12])
+            ctype, _ = mimetypes.guess_type("image" + detected_ext if detected_ext else str(target))
+            self._send_bytes(200, ctype or "application/octet-stream", body, "public, max-age=3600")
             return
 
         rel = "index.html" if req_path in ("/", "") else unquote(req_path.lstrip("/"))
