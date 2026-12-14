@@ -1033,6 +1033,10 @@ func parseLeaderboardPage(page *scrapedPage, mode string) (leaderboardPage, *loo
 		}
 	}
 	if len(parsed.Rows) == 0 {
+		countryMatches := len(leaderboardCountryRow.FindAllStringSubmatch(text, -1))
+		worldMatches := len(leaderboardWorldRow.FindAllStringSubmatch(text, -1))
+		log.Printf("Leaderboard rows not recognized: mode=%q text_bytes=%d text_lines=%d country_row_matches=%d world_row_matches=%d",
+			mode, len(page.Text), len(cleanLines(text)), countryMatches, worldMatches)
 		return leaderboardPage{}, fail(502, "SOURCE_PARSE_FAILED", "The source page loaded, but no leaderboard rows were recognized.")
 	}
 	return parsed, nil
