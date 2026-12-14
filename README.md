@@ -74,6 +74,10 @@ Ein lokales, plattformübergreifendes Trophy- & Achievement-Dashboard im PSNProf
 | `playtime_cache.json` | Zwischengespeicherte Playnite-Spielzeiten (Sekunden pro Spiel-UUID) |
 | `avatar.png` | Profilbild für die Hero-Ansicht |
 
+## Lokale Tests
+
+Lokal vorhandene Tests liegen im ignorierten Ordner `tests/`. Python-Tests starten mit `py -m unittest discover -s tests`; die Browser-Tests benötigen Selenium und Geckodriver, der archivierte Automatik-Test zusätzlich den lokalen Ordner `local-ranking-automation/`. Der Go-Test startet mit `py tests\run_go_tests.py` und benötigt Go; der Starter bindet ihn über ein Go-Overlay ein, ohne Dateien im Service-Ordner abzulegen.
+
 ## Gehostete Profil-API
 
 - [Konzept](docs/profile-api-concept.md) für einen eigenständigen Webdienst mit PSNProfiles, SteamHunters und sichtbarem Chromium.
