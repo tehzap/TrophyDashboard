@@ -267,7 +267,7 @@ func (i *importer) readPage(targetURL string) (*scrapedPage, *lookupError) {
 		_, _ = i.db.Exec(`DELETE FROM pages WHERE expires <= ?`, now.UnixMilli())
 	}
 	page, lookupErr := i.navigatePage(targetURL)
-	if lookupErr != nil && lookupErr.Status >= 500 && lookupErr.Code != "SOURCE_TIMEOUT" {
+	if lookupErr != nil && lookupErr.Status >= 500 {
 		page, lookupErr = i.navigatePage(targetURL)
 	}
 	if lookupErr != nil {
@@ -374,6 +374,9 @@ func (i *importer) navigatePage(targetURL string) (*scrapedPage, *lookupError) {
 	deadline := time.Now().Add(35 * time.Second)
 	stableText := ""
 	stableSince := time.Time{}
+	var lastObservedPage scrapedPage
+	lastReadyState := ""
+	lastEvalError := ""
 	for time.Now().Before(deadline) {
 		var evaluation struct {
 			Result struct {
@@ -386,8 +389,15 @@ func (i *importer) navigatePage(targetURL string) (*scrapedPage, *lookupError) {
 		}
 		expression := `(() => { const body=document.body; const links=[...document.querySelectorAll("a[href]")].slice(0,2500).map(a=>({text:(a.innerText||a.textContent||"").replace(/\s+/g," ").trim(),url:a.href})).filter(a=>/psnprofiles\.com\/|steamhunters\.com\//i.test(a.url)); return {url:location.href,title:document.title||"",readyState:document.readyState,text:body?(body.innerText||""):"",html:body?(body.innerHTML||""):"",links}; })()`
 		err := c.command("Runtime.evaluate", map[string]any{"expression": expression, "returnByValue": true, "awaitPromise": true}, &evaluation)
-		if err == nil && len(evaluation.Exception) == 0 {
+		if err != nil {
+			lastEvalError = err.Error()
+		} else if len(evaluation.Exception) != 0 {
+			lastEvalError = "Runtime.evaluate returned exception details"
+		} else {
 			page := evaluation.Result.Value.scrapedPage
+			lastObservedPage = page
+			lastReadyState = evaluation.Result.Value.ReadyState
+			lastEvalError = ""
 			if page.URL != "" {
 				u, parseErr := url.Parse(page.URL)
 				want, _ := url.Parse(targetURL)
@@ -424,6 +434,8 @@ func (i *importer) navigatePage(targetURL string) (*scrapedPage, *lookupError) {
 		}
 		time.Sleep(300 * time.Millisecond)
 	}
+	log.Printf("Source page timed out: requested_url=%q current_url=%q title=%q ready_state=%q text_bytes=%d content_ready=%t verification_marker=%t evaluate_error=%q",
+		targetURL, lastObservedPage.URL, lastObservedPage.Title, lastReadyState, len(lastObservedPage.Text), pageContentReady(lastObservedPage, targetURL), isVerificationPage(lastObservedPage.Title, lastObservedPage.Text), lastEvalError)
 	i.discardPendingPage(endpoint, versionPath, targetURL, targetID)
 	return nil, fail(504, "SOURCE_TIMEOUT", "The source page did not finish loading. Retry the request.")
 }
