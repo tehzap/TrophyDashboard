@@ -12,7 +12,7 @@ Standalone Go service that reads PSNProfiles and SteamHunters pages through a pe
 | `GET /api/inbox?url=<source-page>` | Raw page payload (`url`, `title`, `text`, `html`) for the dashboard import parser. |
 | `GET /api/trophy?url=<trophy-page>` | Parsed PSNProfiles or SteamHunters achievers, rarity, and game stats (up to 50 first/latest achievers). |
 | `GET /api/game?url=<psnp-game-page>` | PSNProfiles guide URL and game completion statistics. |
-| `GET /api/leaderboard?mode=de&country=de&points=...&platinum=...&gold=...&silver=...&bronze=...` | Country or world rank lookup with nearby leaderboard neighbors. |
+| `GET /api/leaderboard?mode=de&country=de&points=...&platinum=...&gold=...&silver=...&bronze=...&hintPage=...` | Country or world rank lookup with nearby leaderboard neighbors (`hintPage` optional for galloping search). |
 | `POST /browser/session` | Exchanges the API token in the request body for a 30-minute `HttpOnly` session cookie for `/browser/` (noVNC). |
 
 All data routes require `Authorization: Bearer <PROFILE_API_TOKEN>`. Responses use a lazy SQLite cache (`PROFILE_CACHE_SECONDS`, default `60`). Uncached live navigations are serialized and spaced by `PAGE_NAVIGATION_DELAY_MS` (default `2500` ms). Failed 5xx page refreshes are retried once; if a site challenge appears, the API returns `409 CHALLENGE_REQUIRED` and keeps that tab open so you can verify manually via `/browser/` and retry.

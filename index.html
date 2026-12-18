@@ -5836,13 +5836,26 @@
       bronze: p.grades.bronze
     };
     try {
+      const prevRanksStore = loadRanksStore();
+      let deWorldHintRank = 0;
       for (const mode of ['de', 'world']) {
         const modeName = mode === 'de' ? COUNTRY_NAME : 'Welt';
         profileApiProgress.leaderboard.current = `${modeName} wird gesucht…`;
         setProfileApiStatus(`Leaderboard ${profileApiProgress.leaderboard.done + 1}/2: ${modeName} wird gesucht …`);
         updateProfileApiProgressUI();
-        const params = new URLSearchParams({ ...query, mode });
+        let hintPage = Number(prevRanksStore?.latest?.[mode]?.page || 0);
+        if (mode === 'world' && deWorldHintRank > 0) {
+          hintPage = Math.max(1, Math.ceil(deWorldHintRank / 50));
+        }
+        const queryObj = { ...query, mode };
+        if (Number.isFinite(hintPage) && hintPage >= 1) {
+          queryObj.hintPage = Math.round(hintPage);
+        }
+        const params = new URLSearchParams(queryObj);
         const result = await profileApiGet('/api/leaderboard?' + params);
+        if (mode === 'de' && result && Number(result.worldRank) > 0) {
+          deWorldHintRank = Number(result.worldRank);
+        }
         applyParsedLeaderboard({ ...result, ok: true });
         profileApiProgress.leaderboard.done++;
         profileApiProgress.leaderboard.ok++;

@@ -1071,13 +1071,188 @@ func compareStanding(a, b leaderboardPlayer) int {
 	return 0
 }
 
+func findInsertionOnPage(me leaderboardPlayer, rows []leaderboardPlayer) int {
+	idx := sort.Search(len(rows), func(i int) bool { return compareStanding(me, rows[i]) >= 0 })
+	if idx == len(rows) && idx > 0 {
+		idx--
+	}
+	return idx
+}
+
+func searchLeaderboardPages(me leaderboardPlayer, hintPage int64, fetchPage func(int64) (leaderboardPage, *lookupError)) (leaderboardPage, int, *lookupError) {
+	fetched := make(map[int64]leaderboardPage)
+	var knownTotalPages int64
+	getPage := func(n int64) (leaderboardPage, *lookupError) {
+		if n < 1 {
+			n = 1
+		}
+		if p, ok := fetched[n]; ok {
+			return p, nil
+		}
+		p, err := fetchPage(n)
+		if err != nil {
+			return leaderboardPage{}, err
+		}
+		if p.Page == 0 {
+			p.Page = n
+		}
+		if p.TotalPages > knownTotalPages {
+			knownTotalPages = p.TotalPages
+		}
+		if p.Page > knownTotalPages {
+			knownTotalPages = p.Page
+		}
+		fetched[n] = p
+		fetched[p.Page] = p
+		return p, nil
+	}
+	finalize := func(p leaderboardPage, insertion int) (leaderboardPage, int, *lookupError) {
+		if p.TotalPages == 0 && knownTotalPages > 0 {
+			p.TotalPages = knownTotalPages
+		}
+		return p, insertion, nil
+	}
+
+	var low, high int64
+	hasBracket := false
+
+	if hintPage > 0 {
+		cur, err := getPage(hintPage)
+		if err != nil {
+			return leaderboardPage{}, 0, err
+		}
+		actual := cur.Page
+		topCmp := compareStanding(me, cur.Rows[0])
+		bottomCmp := compareStanding(me, cur.Rows[len(cur.Rows)-1])
+		if topCmp <= 0 && bottomCmp >= 0 {
+			return finalize(cur, findInsertionOnPage(me, cur.Rows))
+		}
+		dir := int64(1)
+		if topCmp > 0 {
+			dir = -1
+		}
+		prevPage := actual
+		for step := int64(1); step <= 32; step *= 2 {
+			probe := prevPage + dir*step
+			if probe < 1 {
+				probe = 1
+			}
+			if knownTotalPages > 0 && probe > knownTotalPages {
+				probe = knownTotalPages
+			}
+			if probe == prevPage {
+				if dir < 0 {
+					return finalize(cur, 0)
+				}
+				return finalize(cur, len(cur.Rows))
+			}
+			cand, err := getPage(probe)
+			if err != nil {
+				return leaderboardPage{}, 0, err
+			}
+			cTop := compareStanding(me, cand.Rows[0])
+			cBottom := compareStanding(me, cand.Rows[len(cand.Rows)-1])
+			if cTop <= 0 && cBottom >= 0 {
+				return finalize(cand, findInsertionOnPage(me, cand.Rows))
+			}
+			if dir < 0 && cBottom < 0 {
+				if probe+1 > prevPage-1 {
+					return finalize(cur, 0)
+				}
+				low, high = probe+1, prevPage-1
+				hasBracket = true
+				break
+			}
+			if dir > 0 && cTop > 0 {
+				if prevPage+1 > probe-1 {
+					return finalize(cand, 0)
+				}
+				low, high = prevPage+1, probe-1
+				hasBracket = true
+				break
+			}
+			if dir < 0 && probe == 1 && cTop > 0 {
+				return finalize(cand, 0)
+			}
+			if dir > 0 && knownTotalPages > 0 && probe == knownTotalPages && cBottom < 0 {
+				return finalize(cand, len(cand.Rows))
+			}
+			cur = cand
+			prevPage = probe
+		}
+		if !hasBracket {
+			if knownTotalPages == 0 {
+				if _, err := getPage(1); err != nil {
+					return leaderboardPage{}, 0, err
+				}
+			}
+			if knownTotalPages < 1 {
+				knownTotalPages = 1
+			}
+			if dir < 0 {
+				low, high = 1, prevPage-1
+			} else {
+				low, high = prevPage+1, knownTotalPages
+			}
+			hasBracket = true
+		}
+	}
+
+	if !hasBracket {
+		if _, err := getPage(1); err != nil {
+			return leaderboardPage{}, 0, err
+		}
+		if knownTotalPages < 1 {
+			knownTotalPages = 1
+		}
+		low, high = 1, knownTotalPages
+	}
+
+	for low <= high {
+		mid := low + (high-low)/2
+		current, err := getPage(mid)
+		if err != nil {
+			return leaderboardPage{}, 0, err
+		}
+		topCmp := compareStanding(me, current.Rows[0])
+		bottomCmp := compareStanding(me, current.Rows[len(current.Rows)-1])
+		if topCmp > 0 {
+			high = mid - 1
+			continue
+		}
+		if bottomCmp < 0 {
+			low = mid + 1
+			continue
+		}
+		return finalize(current, findInsertionOnPage(me, current.Rows))
+	}
+
+	if knownTotalPages < 1 {
+		knownTotalPages = 1
+	}
+	boundaryPage := low
+	if boundaryPage < 1 {
+		boundaryPage = 1
+	} else if boundaryPage > knownTotalPages {
+		boundaryPage = knownTotalPages
+	}
+	chosen, err := getPage(boundaryPage)
+	if err != nil {
+		return leaderboardPage{}, 0, err
+	}
+	if low > knownTotalPages {
+		return finalize(chosen, len(chosen.Rows))
+	}
+	return finalize(chosen, 0)
+}
+
 func (i *importer) lookupLeaderboard(r *http.Request) (map[string]any, *lookupError) {
 	values, err := url.ParseQuery(r.URL.RawQuery)
 	if err != nil {
 		return nil, fail(400, "INVALID_LEADERBOARD_QUERY", "Leaderboard query parameters are invalid.")
 	}
 	for key, value := range values {
-		if len(value) != 1 || !contains([]string{"mode", "country", "points", "platinum", "gold", "silver", "bronze"}, key) {
+		if len(value) != 1 || !contains([]string{"mode", "country", "points", "platinum", "gold", "silver", "bronze", "hintPage"}, key) {
 			return nil, fail(400, "INVALID_LEADERBOARD_QUERY", "Supply mode, country, points and trophy counts once each.")
 		}
 	}
@@ -1103,6 +1278,14 @@ func (i *importer) lookupLeaderboard(r *http.Request) (map[string]any, *lookupEr
 		}
 		*target = value
 	}
+	var hintPage int64
+	if rawHint := strings.TrimSpace(values.Get("hintPage")); rawHint != "" {
+		parsedHint, parseErr := positiveInt(rawHint, 1, 10000000)
+		if parseErr != nil {
+			return nil, fail(400, "INVALID_LEADERBOARD_QUERY", "hintPage must be a positive integer.")
+		}
+		hintPage = parsedHint
+	}
 	pageURL := func(n int64) string {
 		path := "/leaderboard/all"
 		if mode == "de" {
@@ -1110,70 +1293,15 @@ func (i *importer) lookupLeaderboard(r *http.Request) (map[string]any, *lookupEr
 		}
 		return "https://psnprofiles.com" + path + "?page=" + strconv.FormatInt(n, 10)
 	}
-	firstPage, e := i.readPage(pageURL(1))
-	if e != nil {
-		return nil, e
-	}
-	first, e := parseLeaderboardPage(firstPage, mode)
-	if e != nil {
-		return nil, e
-	}
-	if first.TotalPages < 1 {
-		first.TotalPages = 1
-	}
-	low, high := int64(1), first.TotalPages
-	var chosen leaderboardPage
-	var insertion int
-	found := false
-	for low <= high {
-		mid := low + (high-low)/2
-		current := first
-		if mid != 1 {
-			page, pageErr := i.readPage(pageURL(mid))
-			if pageErr != nil {
-				return nil, pageErr
-			}
-			current, e = parseLeaderboardPage(page, mode)
-			if e != nil {
-				return nil, e
-			}
-		}
-		topCmp := compareStanding(me, current.Rows[0])
-		bottomCmp := compareStanding(me, current.Rows[len(current.Rows)-1])
-		if topCmp > 0 {
-			high = mid - 1
-			continue
-		}
-		if bottomCmp < 0 {
-			low = mid + 1
-			continue
-		}
-		chosen = current
-		insertion = sort.Search(len(current.Rows), func(idx int) bool { return compareStanding(me, current.Rows[idx]) >= 0 })
-		if insertion == len(current.Rows) {
-			insertion--
-		}
-		found = true
-		break
-	}
-	if !found {
-		boundaryPage := low
-		if boundaryPage > first.TotalPages {
-			boundaryPage = first.TotalPages
-		}
-		page, pageErr := i.readPage(pageURL(boundaryPage))
+	chosen, insertion, e := searchLeaderboardPages(me, hintPage, func(n int64) (leaderboardPage, *lookupError) {
+		page, pageErr := i.readPage(pageURL(n))
 		if pageErr != nil {
-			return nil, pageErr
+			return leaderboardPage{}, pageErr
 		}
-		chosen, e = parseLeaderboardPage(page, mode)
-		if e != nil {
-			return nil, e
-		}
-		if low > first.TotalPages {
-			insertion = len(chosen.Rows)
-		} else {
-			insertion = 0
-		}
+		return parseLeaderboardPage(page, mode)
+	})
+	if e != nil {
+		return nil, e
 	}
 	countryRank, worldRank := (*int64)(nil), int64(0)
 	worldEstimated := mode == "de"
