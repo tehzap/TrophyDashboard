@@ -459,10 +459,25 @@
 
   .modal-body { padding: 18px 24px 28px; }
   .trophy-group-head {
-    margin: 18px 0 8px; padding-bottom: 6px;
+    width: 100%;
+    margin: 18px 0 8px; padding: 6px 8px;
+    background: transparent;
+    border: none;
     border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--accent-2);
+    border-radius: 8px 8px 0 0;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    font-size: 14px; font-weight: 600; color: var(--accent-2);
+    cursor: pointer; text-align: left; font-family: inherit;
+    transition: background 0.15s ease;
   }
+  .trophy-group-head:hover { background: rgba(255,255,255,0.04); }
+  .trophy-group-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .trophy-group-chev {
+    display: inline-block; width: 14px; text-align: center;
+    color: var(--text-dim); font-size: 12px; transition: transform 0.15s ease;
+  }
+  .trophy-group-head.is-collapsed .trophy-group-chev { transform: rotate(-90deg); }
+  .trophy-group-done { color: var(--green, #4ade80); }
   .trophy-item {
     border-bottom: 1px solid rgba(255,255,255,0.04);
   }
@@ -5153,20 +5168,29 @@
     return null;
   }
 
+  function stripEditionSuffix(str) {
+    return String(str || '')
+      .replace(/\s*(?:[-–:|]\s*)?(?:the\s+definitive\s+edition|definitive\s+edition|game\s+of\s+the\s+year\s+edition|goty\s+edition|goty|complete\s+edition|enhanced\s+edition|anniversary\s+edition|director['’]?s\s+cut|remastered)\s*$/i, '')
+      .trim();
+  }
+
   function matchInboxPsnpGame(item) {
     const url = String(item.url || '');
     const match = url.match(/^https:\/\/(?:www\.)?psnprofiles\.com\/trophies\/\d+-([^/?#]+)\/?(?:[?#].*)?$/i);
     if (!match) return null;
     const store = loadPsnpStore();
     const normUrl = normInboxUrl(url);
+    const modalOpen = backdrop.classList.contains('open') && Boolean(currentModalGame);
     const exact = DATA.games.filter(game => {
       const info = store.gameInfo[game.id] || {};
       return [store.gameUrls[game.id], info.sourceUrl]
         .some(savedUrl => savedUrl && normInboxUrl(savedUrl) === normUrl);
     });
     if (exact.length === 1) return exact[0];
+    if (modalOpen && exact.some(game => game.id === currentModalGame.id)) return currentModalGame;
 
-    const slugName = normMatchName(match[1].replace(/^\d+-/, ''));
+    const slugRaw = match[1].replace(/^\d+-/, '').replace(/-/g, ' ');
+    const slugName = normMatchName(slugRaw);
     const titleBase = String(item.title || '')
       .split(/[|•]/)[0]
       .replace(/\s*[-–]\s*Trophies?.*$/i, '')
@@ -5176,8 +5200,20 @@
       const name = normMatchName(game.name);
       return name && (name === slugName || (titleName && name === titleName));
     });
-    if (currentModalGame && candidates.some(game => game.id === currentModalGame.id)) return currentModalGame;
-    return candidates.length === 1 ? candidates[0] : null;
+    if (modalOpen && candidates.some(game => game.id === currentModalGame.id)) return currentModalGame;
+    if (candidates.length === 1) return candidates[0];
+
+    const slugBaseNorm = normMatchName(stripEditionSuffix(slugRaw));
+    const titleBaseNorm = normMatchName(stripEditionSuffix(titleBase));
+    const editionCandidates = DATA.games.filter(game => {
+      const base = normMatchName(stripEditionSuffix(game.name));
+      return base && ((slugBaseNorm && base === slugBaseNorm) || (titleBaseNorm && base === titleBaseNorm));
+    });
+    if (modalOpen && editionCandidates.some(game => game.id === currentModalGame.id)) return currentModalGame;
+    if (editionCandidates.length === 1) return editionCandidates[0];
+
+    if (exact.length === 0 && modalOpen) return currentModalGame;
+    return null;
   }
 
   function savePsnpGameInfoFromPaste(game, rawText, rawHtml, fallbackUrl) {
@@ -6335,6 +6371,9 @@
     openPsnpKey = opts.openApi || null;
     editingPsnpKey = (opts.openApi && opts.edit) ? opts.openApi : null;
     lastPastedHtml = '';
+    const collapsedCats = new Set();
+    let currentGroupNames = [];
+    const hasMultipleCats = new Set((g.trophies || []).map(t => t.category || 'Basisspiel')).size > 1;
 
     const psnpStore = loadPsnpStore();
     const gameInfo = psnpStore.gameInfo[g.id] || {};
@@ -6398,10 +6437,17 @@
         });
       }
 
+      currentGroupNames = [...groups.keys()];
       let bodyHtml = '';
       groups.forEach((items, catName) => {
         const done = items.filter(x => x.unlocked).length;
-        bodyHtml += `<div class="trophy-group-head"><span>${esc(catName)}</span><span class="num">${done} / ${items.length}</span></div>`;
+        const isCollapsed = collapsedCats.has(catName);
+        const allDone = done === items.length && items.length > 0;
+        bodyHtml += `<button type="button" class="trophy-group-head${isCollapsed ? ' is-collapsed' : ''}" data-cat="${esc(catName)}" aria-expanded="${!isCollapsed}">` +
+          `<span class="trophy-group-left"><span class="trophy-group-chev">▾</span><span>${esc(catName)}</span></span>` +
+          `<span class="num${allDone ? ' trophy-group-done' : ''}">${allDone ? '✓ ' : ''}${done} / ${items.length}</span>` +
+          `</button>`;
+        if (isCollapsed) return;
         bodyHtml += items.map(t => {
           const ri = rarityInfo(t.globalPercent);
           const tKey = trophyStoreKey(g.id, t.apiName);
@@ -6446,6 +6492,15 @@
       });
 
       document.getElementById('modalList').innerHTML = bodyHtml || '<div class="empty-state">Keine Trophäen für diesen Filter.</div>';
+      const toggleCatsBtn = document.getElementById('modalToggleCatsBtn');
+      if (toggleCatsBtn) {
+        const hasVisible = currentGroupNames.length > 1;
+        toggleCatsBtn.hidden = !hasVisible;
+        if (hasVisible) {
+          const allCollapsed = currentGroupNames.every(c => collapsedCats.has(c));
+          toggleCatsBtn.textContent = allCollapsed ? 'Alle aufklappen' : 'Alle einklappen';
+        }
+      }
     }
     currentDrawModalBody = drawModalBody;
 
@@ -6493,6 +6548,7 @@
             <button class="pill-btn" data-mf="locked">Offen (${g.total - g.unlocked})</button>
           </div>
           <div class="controls-right">
+            <button type="button" class="pill-btn" id="modalToggleCatsBtn"${hasMultipleCats ? '' : ' hidden'}>Alle einklappen</button>
             <input type="text" id="modalSearch" placeholder="Trophäe suchen…">
             <select id="modalSort">
               <option value="default">Standard (Spiel-Reihenfolge)</option>
@@ -6523,6 +6579,21 @@
     }));
     document.getElementById('modalSearch').addEventListener('input', e => { modalSearch = e.target.value; drawModalBody(); });
     document.getElementById('modalSort').addEventListener('change', e => { modalSort = e.target.value; drawModalBody(); });
+    const toggleCatsBtn = document.getElementById('modalToggleCatsBtn');
+    if (toggleCatsBtn) toggleCatsBtn.addEventListener('click', () => {
+      const allCollapsed = currentGroupNames.length > 0 && currentGroupNames.every(c => collapsedCats.has(c));
+      if (allCollapsed) currentGroupNames.forEach(c => collapsedCats.delete(c));
+      else currentGroupNames.forEach(c => collapsedCats.add(c));
+      drawModalBody();
+    });
+    document.getElementById('modalList').addEventListener('click', e => {
+      const head = e.target.closest('.trophy-group-head[data-cat]');
+      if (!head) return;
+      const cat = head.dataset.cat;
+      if (collapsedCats.has(cat)) collapsedCats.delete(cat);
+      else collapsedCats.add(cat);
+      drawModalBody();
+    });
     document.getElementById('modalCloseBtn').addEventListener('click', () => backdrop.classList.remove('open'));
     backdrop.classList.add('open');
     backdrop.scrollTop = 0;
