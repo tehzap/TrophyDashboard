@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"log"
 	"net/http"
 	"net/url"
@@ -205,12 +206,16 @@ func (i *importer) handleCommunityAPI(w http.ResponseWriter, r *http.Request) bo
 			}
 		}
 		game := extractGameInfo(page.Text)
-		writeJSON(w, 200, map[string]any{
+		payload := map[string]any{
 			"sourceUrl": page.URL, "guideUrl": nullableString(guideURL), "importedUtc": page.FetchedAt.UTC().Format(time.RFC3339Nano),
 			"gameOwners": game.GameOwners, "platinumAchievers": game.PlatinumAchievers, "platinumPercent": game.PlatinumPercent,
 			"averageCompletion": game.AverageCompletion, "hundredPercentCompleted": game.HundredPercentCompleted,
 			"hundredPercentPercent": game.HundredPercentPercent,
-		})
+		}
+		if trophyGrades := extractPsnpGameTrophyGrades(page.HTML); len(trophyGrades) > 0 {
+			payload["trophyGrades"] = trophyGrades
+		}
+		writeJSON(w, 200, payload)
 		return true
 	case "/api/leaderboard":
 		data, e := i.lookupLeaderboard(r)
@@ -223,6 +228,48 @@ func (i *importer) handleCommunityAPI(w http.ResponseWriter, r *http.Request) bo
 	default:
 		return false
 	}
+}
+
+var (
+	psnpTrRe          = regexp.MustCompile(`(?is)<tr\b[^>]*>(.*?)</tr>`)
+	psnpTrophyLinkRe  = regexp.MustCompile(`(?is)<a\b[^>]*href=["'][^"']*/trophy/\d+-[^"']*["'][^>]*>(.*?)</a>`)
+	psnpGradeAttrRe   = regexp.MustCompile(`(?is)(?:title|alt|src|class)\s*=\s*["'][^"']*\b(platinum|gold|silver|bronze)\b[^"']*["']`)
+	psnpHTMLTagStrip  = regexp.MustCompile(`<[^>]+>`)
+	psnpSpaceCollapse = regexp.MustCompile(`\s+`)
+)
+
+func normalizeTrophyGradeKey(name string) string {
+	clean := strings.ReplaceAll(strings.ReplaceAll(name, "\u2018", "'"), "\u2019", "'")
+	clean = psnpSpaceCollapse.ReplaceAllString(strings.TrimSpace(clean), " ")
+	return strings.ToLower(clean)
+}
+
+func extractPsnpGameTrophyGrades(rawHTML string) map[string]string {
+	if strings.TrimSpace(rawHTML) == "" {
+		return nil
+	}
+	grades := make(map[string]string)
+	for _, tr := range psnpTrRe.FindAllStringSubmatch(rawHTML, -1) {
+		rowHTML := tr[1]
+		linkMatch := psnpTrophyLinkRe.FindStringSubmatch(rowHTML)
+		if len(linkMatch) < 2 {
+			continue
+		}
+		rawTitle := html.UnescapeString(psnpHTMLTagStrip.ReplaceAllString(linkMatch[1], ""))
+		key := normalizeTrophyGradeKey(rawTitle)
+		if key == "" {
+			continue
+		}
+		gradeMatch := psnpGradeAttrRe.FindStringSubmatch(rowHTML)
+		if len(gradeMatch) < 2 {
+			continue
+		}
+		grades[key] = strings.ToLower(gradeMatch[1])
+	}
+	if len(grades) == 0 {
+		return nil
+	}
+	return grades
 }
 
 func oneQueryValue(r *http.Request, name string) (string, bool) {

@@ -38,6 +38,39 @@ DB_PATH = PA_DATA_DIR / "achievement_cache.db"
 LIB_FILES_DIR = PLAYNITE_DIR / "library" / "files"
 CONFIG_JSON = OUT_DIR / "config.json"
 PLAYTIME_CACHE_JSON = OUT_DIR / "playtime_cache.json"
+COMMUNITY_JSON = OUT_DIR / "community_data.json"
+
+
+def normalize_trophy_name_key(name: str) -> str:
+    clean = (name or "").replace("\u2018", "'").replace("\u2019", "'")
+    return re.sub(r"\s+", " ", clean.strip().lower())
+
+
+def load_psnp_trophy_grades(community_path: Path = COMMUNITY_JSON) -> dict:
+    """Load optional PSNProfiles trophy grade maps per game id from community_data.json."""
+    if not community_path.is_file():
+        return {}
+    try:
+        raw = json.loads(community_path.read_text(encoding="utf-8"))
+        game_info = ((raw.get("psnp") or {}).get("gameInfo")) or {}
+        out = {}
+        for gid, info in game_info.items():
+            if not isinstance(info, dict):
+                continue
+            grades = info.get("trophyGrades")
+            if not isinstance(grades, dict):
+                continue
+            norm_map = {}
+            for tname, tgrade in grades.items():
+                key = normalize_trophy_name_key(str(tname))
+                val = str(tgrade or "").strip().lower()
+                if key and val in ("platinum", "gold", "silver", "bronze"):
+                    norm_map[key] = val
+            if norm_map:
+                out[str(gid)] = norm_map
+        return out
+    except Exception:
+        return {}
 
 
 def load_config(config_path: Path = CONFIG_JSON) -> dict:
@@ -234,12 +267,15 @@ def find_game_media(playnite_game_id: str):
     return (cover_best[1] if cover_best else None), (hero_best[1] if hero_best else None)
 
 
-def resolve_grade(explicit_type, is_capstone, global_pct, rarity):
+def resolve_grade(explicit_type, is_capstone, global_pct, rarity, psnp_grade=None):
     t = (explicit_type or "").strip().lower()
     if t in ("platinum", "gold", "silver", "bronze"):
         return t
     if is_capstone:
         return "platinum"
+    pg = (psnp_grade or "").strip().lower()
+    if pg in ("platinum", "gold", "silver", "bronze"):
+        return pg
     if global_pct is not None:
         try:
             pct = float(global_pct)
@@ -412,6 +448,13 @@ def main():
         conn = sqlite3.connect(str(tmp_db))
         conn.row_factory = sqlite3.Row
 
+        has_resolved_view = bool(
+            conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='view' AND name='ResolvedAchievements'"
+            ).fetchone()
+        )
+        psnp_trophy_grades = load_psnp_trophy_grades()
+
         custom_by_gid = {}
         for row in conn.execute("SELECT PlayniteGameId, PayloadJson FROM GameCustomData"):
             custom_by_gid[row["PlayniteGameId"]] = row["PayloadJson"]
@@ -462,41 +505,69 @@ def main():
             cover_uri = resolve_asset_uri(cover_file, args.portable, "covers", assets_dir, copied_cache)
             hero_uri = resolve_asset_uri(hero_file, args.portable, "heroes", assets_dir, copied_cache)
 
-            ach_rows = conn.execute(
-                """
-                SELECT
-                    pd.ApiName,
-                    COALESCE(NULLIF(TRIM(aml.DisplayName), ''), pd.DisplayName) AS DisplayName,
-                    COALESCE(NULLIF(TRIM(aml.Description), ''), pd.Description) AS Description,
-                    COALESCE(NULLIF(TRIM(aml.UnlockedIconPath), ''), pd.UnlockedIconPath) AS UnlockedIconPath,
-                    COALESCE(NULLIF(TRIM(aml.LockedIconPath), ''), pd.LockedIconPath) AS LockedIconPath,
-                    COALESCE(NULLIF(TRIM(aml.TrophyType), ''), pd.TrophyType) AS TrophyType,
-                    COALESCE(NULLIF(TRIM(aml.Category), ''), pd.Category) AS Category,
-                    COALESCE(NULLIF(TRIM(aml.CategoryKind), ''), pd.CategoryKind) AS CategoryKind,
-                    COALESCE(aml.GlobalPercentUnlocked, pd.GlobalPercentUnlocked) AS GlobalPercentUnlocked,
-                    COALESCE(NULLIF(TRIM(aml.Rarity), ''), pd.Rarity) AS Rarity,
-                    pd.Hidden,
-                    pd.IsCapstone,
-                    COALESCE(aml.MetadataOrder, pd.MetadataOrder, 9999) AS SortOrder,
-                    ua.Unlocked,
-                    ua.UnlockTimeUtc
-                FROM UserAchievements ua
-                JOIN PlatformDefinitions pd ON pd.Id = ua.AchievementDefinitionId
-                LEFT JOIN AchievementMetadataLayer aml ON aml.AchievementDefinitionId = pd.Id
-                WHERE ua.UserGameProgressId = ?
-                ORDER BY SortOrder ASC, pd.Id ASC
-                """,
-                (ugp_id,),
-            ).fetchall()
+            if has_resolved_view:
+                ach_rows = conn.execute(
+                    """
+                    SELECT
+                        ApiName,
+                        DisplayName,
+                        Description,
+                        UnlockedIconPath,
+                        LockedIconPath,
+                        TrophyType,
+                        Category,
+                        CategoryKind,
+                        GlobalPercentUnlocked,
+                        Rarity,
+                        Hidden,
+                        IsCapstone,
+                        COALESCE(DisplayOrder, 9999) AS SortOrder,
+                        Unlocked,
+                        UnlockTimeUtc
+                    FROM ResolvedAchievements
+                    WHERE GameId = ?
+                    ORDER BY DisplayOrder ASC, Id ASC
+                    """,
+                    (g["GameDbId"],),
+                ).fetchall()
+            else:
+                ach_rows = conn.execute(
+                    """
+                    SELECT
+                        pd.ApiName,
+                        COALESCE(NULLIF(TRIM(aml.DisplayName), ''), pd.DisplayName) AS DisplayName,
+                        COALESCE(NULLIF(TRIM(aml.Description), ''), pd.Description) AS Description,
+                        COALESCE(NULLIF(TRIM(aml.UnlockedIconPath), ''), pd.UnlockedIconPath) AS UnlockedIconPath,
+                        COALESCE(NULLIF(TRIM(aml.LockedIconPath), ''), pd.LockedIconPath) AS LockedIconPath,
+                        COALESCE(NULLIF(TRIM(aml.TrophyType), ''), pd.TrophyType) AS TrophyType,
+                        COALESCE(NULLIF(TRIM(aml.Category), ''), pd.Category) AS Category,
+                        COALESCE(NULLIF(TRIM(aml.CategoryKind), ''), pd.CategoryKind) AS CategoryKind,
+                        COALESCE(aml.GlobalPercentUnlocked, pd.GlobalPercentUnlocked) AS GlobalPercentUnlocked,
+                        COALESCE(NULLIF(TRIM(aml.Rarity), ''), pd.Rarity) AS Rarity,
+                        pd.Hidden,
+                        pd.IsCapstone,
+                        COALESCE(aml.MetadataOrder, pd.MetadataOrder, 9999) AS SortOrder,
+                        ua.Unlocked,
+                        ua.UnlockTimeUtc
+                    FROM UserAchievements ua
+                    JOIN PlatformDefinitions pd ON pd.Id = ua.AchievementDefinitionId
+                    LEFT JOIN AchievementMetadataLayer aml ON aml.AchievementDefinitionId = pd.Id
+                    WHERE ua.UserGameProgressId = ?
+                    ORDER BY SortOrder ASC, pd.Id ASC
+                    """,
+                    (ugp_id,),
+                ).fetchall()
 
             trophies = []
             g_grades = {"platinum": 0, "gold": 0, "silver": 0, "bronze": 0}
             g_all_grades = {"platinum": 0, "gold": 0, "silver": 0, "bronze": 0}
             last_unlock_utc = None
             has_explicit_plat_unlocked = False
+            game_trophy_grades = psnp_trophy_grades.get(pgid, {})
 
             for a in ach_rows:
-                grade = resolve_grade(a["TrophyType"], bool(a["IsCapstone"]), a["GlobalPercentUnlocked"], a["Rarity"])
+                psnp_grade = game_trophy_grades.get(normalize_trophy_name_key(a["DisplayName"]))
+                grade = resolve_grade(a["TrophyType"], bool(a["IsCapstone"]), a["GlobalPercentUnlocked"], a["Rarity"], psnp_grade)
                 unlocked = bool(a["Unlocked"])
                 unlock_time = a["UnlockTimeUtc"]
                 if unlocked and unlock_time:
