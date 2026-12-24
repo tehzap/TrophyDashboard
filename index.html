@@ -4049,16 +4049,53 @@
     });
     return parsed;
   }
+  function normalizeTrophyGradeKey(name) {
+    return String(name || '')
+      .toLowerCase()
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function extractPsnpGameTrophyGrades(rawHtml) {
+    if (!rawHtml || typeof DOMParser === 'undefined') return null;
+    const doc = new DOMParser().parseFromString(String(rawHtml), 'text/html');
+    const grades = {};
+    for (const tr of doc.querySelectorAll('tr')) {
+      const titleLink = tr.querySelector('a.title[href*="/trophy/"]') || tr.querySelector('a[href*="/trophy/"]');
+      if (!titleLink) continue;
+      const key = normalizeTrophyGradeKey(titleLink.textContent);
+      if (!key) continue;
+      let grade = null;
+      for (const el of tr.querySelectorAll('img, span, td')) {
+        const probe = [
+          el.getAttribute('title'),
+          el.getAttribute('alt'),
+          el.getAttribute('src'),
+          el.getAttribute('class')
+        ].filter(Boolean).join(' ');
+        const m = probe.match(/\b(platinum|gold|silver|bronze)\b/i);
+        if (m) {
+          grade = m[1].toLowerCase();
+          break;
+        }
+      }
+      if (grade) grades[key] = grade;
+    }
+    return Object.keys(grades).length ? grades : null;
+  }
   function parsePsnpGamePage(rawText, rawHtml, fallbackUrl) {
     const text = String(rawText || '').replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ');
     const links = extractLinksFromHtml(rawHtml, fallbackUrl);
     const stats = parsePsnpGameStats(text);
     const pageUrl = normalizePsnpGamePageUrl(String(fallbackUrl || '').split(/[?#]/)[0]);
     const gameTrophiesUrl = normalizePsnpGamePageUrl(links.psnpGameTrophiesUrl) || pageUrl;
+    const isGamePage = /\/trophies\/\d+/i.test(String(fallbackUrl || '')) || /\/trophies\/\d+/i.test(String(gameTrophiesUrl || ''));
+    const trophyGrades = isGamePage ? extractPsnpGameTrophyGrades(rawHtml) : null;
     return {
       sourceUrl: gameTrophiesUrl,
       gameTrophiesUrl,
       guideUrl: links.psnpGuideUrl,
+      trophyGrades,
       gameOwners: stats.gameOwners.count,
       platinumAchievers: stats.platinumAchievers.count,
       platinumPercent: stats.platinumAchievers.percent,
@@ -4988,7 +5025,8 @@
       'averageCompletion', 'hundredPercentCompleted', 'hundredPercentPercent'
     ];
     const hasStats = statKeys.some(key => parsed[key] !== null && parsed[key] !== undefined);
-    if (!hasStats && !parsed.guideUrl) return false;
+    const hasGrades = parsed.trophyGrades && typeof parsed.trophyGrades === 'object' && !Array.isArray(parsed.trophyGrades) && Object.keys(parsed.trophyGrades).length > 0;
+    if (!hasStats && !parsed.guideUrl && !hasGrades) return false;
 
     const previous = store.gameInfo[game.id] || {};
     const gameTrophiesUrl = normalizePsnpGamePageUrl(parsed.gameTrophiesUrl) ||
@@ -4999,6 +5037,15 @@
       guideUrl: normalizePsnpGuideUrl(parsed.guideUrl) || previous.guideUrl || null,
       importedUtc: new Date().toISOString()
     };
+    if (hasGrades) {
+      const mergedGrades = { ...(previous.trophyGrades && typeof previous.trophyGrades === 'object' ? previous.trophyGrades : {}) };
+      for (const [rawKey, rawGrade] of Object.entries(parsed.trophyGrades)) {
+        const key = normalizeTrophyGradeKey(rawKey);
+        const gVal = String(rawGrade || '').toLowerCase();
+        if (key && /^(platinum|gold|silver|bronze)$/.test(gVal)) mergedGrades[key] = gVal;
+      }
+      if (Object.keys(mergedGrades).length > 0) next.trophyGrades = mergedGrades;
+    }
     statKeys.forEach(key => {
       if (parsed[key] !== null && parsed[key] !== undefined) next[key] = parsed[key];
     });
