@@ -6,9 +6,11 @@ PSNProfiles/SteamHunters snapshots & leaderboard history into the Playnite folde
 """
 
 import argparse
+import io
 import json
 import mimetypes
 import os
+import re
 import shutil
 import socket
 import sqlite3
@@ -18,12 +20,13 @@ import tempfile
 import threading
 import time
 import webbrowser
+import zipfile
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-from export_dashboard import image_extension, resolve_playnite_dir
+from export_dashboard import image_extension, normalize_trophy_name_key, resolve_playnite_dir
 
 
 OUT_DIR = Path(__file__).resolve().parent
@@ -45,6 +48,7 @@ PLAYNITE_DIR = resolve_playnite_dir()
 PA_EXTENSION_ID = os.environ.get("PLAYNITE_ACHIEVEMENTS_ID", "e6aad2c9-6e06-4d8d-ac55-ac3b252b5f7b").strip()
 ACH_DB_PATH = PLAYNITE_DIR / "ExtensionsData" / PA_EXTENSION_ID / "achievement_cache.db"
 CONFIG_JSON = OUT_DIR / "config.json"
+DATA_JS = OUT_DIR / "data.js"
 COMMUNITY_JSON = OUT_DIR / "community_data.json"
 COMMUNITY_JS = OUT_DIR / "community_data.js"
 BACKUP_DIR = OUT_DIR / "backups"
@@ -239,6 +243,108 @@ def ensure_community_files() -> None:
             COMMUNITY_JS,
             "window.TROPHY_COMMUNITY = " + json.dumps(normalize_community(data), ensure_ascii=False, separators=(",", ":")) + ";\n",
         )
+
+
+VALID_TROPHY_TYPES = ("platinum", "gold", "silver", "bronze")
+
+
+def _pa_platform_label(platform: str) -> str:
+    p = (platform or "").strip().lower()
+    if p == "ps5":
+        return "Sony PlayStation 5"
+    if p == "ps4":
+        return "Sony PlayStation 4"
+    if p == "ps3":
+        return "Sony PlayStation 3"
+    if p in ("ps vita", "vita", "psvita"):
+        return "Sony PlayStation Vita"
+    if p in ("switch", "switch 2", "nintendo switch"):
+        return "Nintendo Switch"
+    return "PC (Windows)"
+
+
+def build_pa_archive(
+    game_id: str,
+    data_js_path: Path = DATA_JS,
+    community_json_path: Path = COMMUNITY_JSON,
+) -> tuple[str, bytes, int]:
+    if not data_js_path.is_file():
+        raise FileNotFoundError("data.js nicht gefunden.")
+    raw_data = data_js_path.read_text(encoding="utf-8")
+    if "=" not in raw_data:
+        raise ValueError("data.js hat ein unerwartetes Format.")
+    data = json.loads(raw_data.split("=", 1)[1].strip().rstrip(";"))
+    games = data.get("games") or []
+    game = next((g for g in games if str(g.get("id") or "") == str(game_id)), None)
+    if not game:
+        raise KeyError(f"Spiel '{game_id}' nicht in data.js gefunden.")
+
+    if not community_json_path.is_file():
+        raise ValueError("community_data.json nicht gefunden.")
+    comm = json.loads(community_json_path.read_text(encoding="utf-8"))
+    game_info = (((comm.get("psnp") or {}).get("gameInfo")) or {}).get(str(game_id)) or {}
+    raw_grades = game_info.get("trophyGrades") if isinstance(game_info, dict) else None
+    if not isinstance(raw_grades, dict) or not raw_grades:
+        raise ValueError("Für dieses Spiel sind noch keine PSNProfiles-Trophäenfarben gespeichert.")
+
+    grade_map = {}
+    for raw_name, raw_grade in raw_grades.items():
+        key = normalize_trophy_name_key(str(raw_name))
+        val = str(raw_grade or "").strip().lower()
+        if key and val in VALID_TROPHY_TYPES:
+            grade_map[key] = val
+
+    overrides = {}
+    for t in (game.get("trophies") or []):
+        api_name = str(t.get("apiName") or "").strip()
+        if not api_name:
+            continue
+        key = normalize_trophy_name_key(str(t.get("name") or ""))
+        matched = grade_map.get(key)
+        if matched:
+            overrides[api_name] = {"TrophyType": matched}
+
+    if not overrides:
+        raise ValueError("Keine eindeutig per PSNProfiles gematchten Trophäen für dieses Spiel gefunden.")
+
+    game_name = str(game.get("name") or game_id)
+    provider = str(game.get("provider") or "").strip()
+    platform_label = _pa_platform_label(str(game.get("platform") or ""))
+    raw_pgid = game.get("providerGameId")
+    provider_game_id = None
+    if isinstance(raw_pgid, int):
+        provider_game_id = raw_pgid
+    elif isinstance(raw_pgid, str) and raw_pgid.strip():
+        s = raw_pgid.strip()
+        provider_game_id = int(s) if s.isdigit() else s
+
+    game_keys = []
+    if provider:
+        first_key = {"ProviderKey": provider}
+        if provider_game_id is not None:
+            first_key["ProviderGameId"] = provider_game_id
+        first_key["Name"] = game_name
+        first_key["Platform"] = platform_label
+        game_keys.append(first_key)
+    game_keys.append({"Name": game_name, "Platform": platform_label})
+
+    payload = {
+        "Kind": "PlayniteAchievements.GameCustomData",
+        "SchemaVersion": 9,
+        "PlayniteGameId": str(game_id),
+        "GameKeys": game_keys,
+        "AchievementOverrides": overrides,
+    }
+    json_bytes = (json.dumps(payload, ensure_ascii=False, indent=4) + "\n").encode("utf-8")
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("custom-data.pa", json_bytes)
+
+    safe_name = re.sub(r"[^A-Za-z0-9._-]+", "_", game_name).strip("_") or "game"
+    safe_prov = re.sub(r"[^A-Za-z0-9]+", "_", provider).strip("_")
+    filename = f"{safe_name}_{safe_prov}_PSN_Trophies.pa" if safe_prov else f"{safe_name}_PSN_Trophies.pa"
+    return filename, buf.getvalue(), len(overrides)
 
 
 def decode_file_uri(uri: str):
@@ -538,6 +644,27 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 with open(COMMUNITY_JSON, "rb") as f:
                     data = f.read()
                 self._send_bytes(200, "application/json; charset=utf-8", data, "no-store")
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+
+        if req_path == "/api/export-pa":
+            qs = parse_qs(parsed.query)
+            game_id = (qs.get("gameId") or [""])[0].strip()
+            if not game_id:
+                self._send_json(400, {"ok": False, "error": "Missing gameId parameter"})
+                return
+            try:
+                filename, archive_bytes, _ = build_pa_archive(game_id, DATA_JS, COMMUNITY_JSON)
+                self._send_bytes(
+                    200,
+                    "application/octet-stream",
+                    archive_bytes,
+                    "no-store",
+                    {"Content-Disposition": f'attachment; filename="{filename}"'},
+                )
+            except (KeyError, ValueError) as exc:
+                self._send_json(404, {"ok": False, "error": str(exc)})
             except Exception as exc:
                 self._send_json(500, {"ok": False, "error": str(exc)})
             return
