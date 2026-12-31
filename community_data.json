@@ -6412,264 +6412,242 @@
       "world": {
         "country": null,
         "countryRank": null,
-        "worldRank": 2264638,
+        "worldRank": 2263077,
         "worldEstimated": false,
-        "page": 45293,
-        "totalPages": 120510,
-        "points": 11760,
+        "page": 45262,
+        "totalPages": 120515,
+        "points": 11775,
         "level": 164,
         "grades": {
           "platinum": 5,
           "gold": 28,
           "silver": 101,
-          "bronze": 314
+          "bronze": 315
         },
         "above": [
           {
-            "name": "Piotrr1995",
+            "name": "Vitale2469",
             "level": 164,
             "countryRank": null,
-            "worldRank": 2264633,
+            "worldRank": 2263072,
             "platinum": 5,
             "gold": 31,
-            "silver": 92,
-            "bronze": 314,
-            "points": 11760
-          },
-          {
-            "name": "Oneandonlyme99",
-            "level": 164,
-            "countryRank": null,
-            "worldRank": 2264634,
-            "platinum": 5,
-            "gold": 31,
-            "silver": 87,
-            "bronze": 324,
-            "points": 11760
-          },
-          {
-            "name": "PoXellll",
-            "level": 164,
-            "countryRank": null,
-            "worldRank": 2264635,
-            "platinum": 5,
-            "gold": 30,
-            "silver": 89,
-            "bronze": 326,
-            "points": 11760
-          },
-          {
-            "name": "GuivrsBR",
-            "level": 164,
-            "countryRank": null,
-            "worldRank": 2264636,
-            "platinum": 5,
-            "gold": 28,
-            "silver": 109,
-            "bronze": 298,
-            "points": 11760
-          },
-          {
-            "name": "helel_page",
-            "level": 164,
-            "countryRank": null,
-            "worldRank": 2264637,
-            "platinum": 5,
-            "gold": 28,
-            "silver": 104,
-            "bronze": 308,
-            "points": 11760
-          }
-        ],
-        "below": [
-          {
-            "name": "YXBA_player",
-            "level": 164,
-            "countryRank": null,
-            "worldRank": 2264638,
-            "platinum": 5,
-            "gold": 27,
-            "silver": 84,
-            "bronze": 354,
-            "points": 11760
-          },
-          {
-            "name": "Medal-20",
-            "level": 164,
-            "countryRank": null,
-            "worldRank": 2264639,
-            "platinum": 5,
-            "gold": 27,
-            "silver": 83,
-            "bronze": 356,
-            "points": 11760
-          },
-          {
-            "name": "Maton1200",
-            "level": 164,
-            "countryRank": null,
-            "worldRank": 2264640,
-            "platinum": 5,
-            "gold": 26,
-            "silver": 105,
-            "bronze": 318,
-            "points": 11760
-          },
-          {
-            "name": "xiaobubu550",
-            "level": 164,
-            "countryRank": null,
-            "worldRank": 2264641,
-            "platinum": 5,
-            "gold": 26,
-            "silver": 96,
-            "bronze": 336,
-            "points": 11760
-          },
-          {
-            "name": "idbimz",
-            "level": 164,
-            "countryRank": null,
-            "worldRank": 2264642,
-            "platinum": 5,
-            "gold": 25,
-            "silver": 83,
-            "bronze": 368,
-            "points": 11760
-          }
-        ],
-        "savedUtc": "2026-12-31T07:43:02.193Z"
-      },
-      "de": {
-        "country": "GERMANY",
-        "countryRank": 120134,
-        "worldRank": 2264656,
-        "worldEstimated": true,
-        "page": 2403,
-        "totalPages": 5825,
-        "points": 11760,
-        "level": 164,
-        "grades": {
-          "platinum": 5,
-          "gold": 28,
-          "silver": 101,
-          "bronze": 314
-        },
-        "above": [
-          {
-            "name": "GeTrIpPedEU-",
-            "level": 164,
-            "countryRank": 120129,
-            "worldRank": 2264499,
-            "platinum": 0,
-            "gold": 8,
-            "silver": 137,
-            "bronze": 463,
+            "silver": 81,
+            "bronze": 337,
             "points": 11775
           },
           {
-            "name": "kuiero-struppi",
+            "name": "Herwin_Saldanha",
             "level": 164,
-            "countryRank": 120130,
-            "worldRank": 2264572,
-            "platinum": 8,
-            "gold": 26,
-            "silver": 104,
-            "bronze": 260,
-            "points": 11760
+            "countryRank": null,
+            "worldRank": 2263073,
+            "platinum": 5,
+            "gold": 31,
+            "silver": 80,
+            "bronze": 339,
+            "points": 11775
           },
           {
-            "name": "Etrigan40k",
+            "name": "byn_heaven",
             "level": 164,
-            "countryRank": 120131,
-            "worldRank": 2264576,
-            "platinum": 8,
-            "gold": 23,
-            "silver": 82,
-            "bronze": 322,
-            "points": 11760
-          },
-          {
-            "name": "AnimusVex",
-            "level": 164,
-            "countryRank": 120132,
-            "worldRank": 2264596,
-            "platinum": 6,
-            "gold": 35,
-            "silver": 105,
-            "bronze": 244,
-            "points": 11760
-          },
-          {
-            "name": "PoXellll",
-            "level": 164,
-            "countryRank": 120133,
-            "worldRank": 2264635,
+            "countryRank": null,
+            "worldRank": 2263074,
             "platinum": 5,
             "gold": 30,
-            "silver": 89,
-            "bronze": 326,
-            "points": 11760
+            "silver": 100,
+            "bronze": 305,
+            "points": 11775
+          },
+          {
+            "name": "rrevxx",
+            "level": 164,
+            "countryRank": null,
+            "worldRank": 2263075,
+            "platinum": 5,
+            "gold": 30,
+            "silver": 85,
+            "bronze": 335,
+            "points": 11775
+          },
+          {
+            "name": "feklava",
+            "level": 164,
+            "countryRank": null,
+            "worldRank": 2263076,
+            "platinum": 5,
+            "gold": 28,
+            "silver": 124,
+            "bronze": 269,
+            "points": 11775
           }
         ],
         "below": [
           {
-            "name": "NotPrzemiV2",
+            "name": "BananePutride",
             "level": 164,
-            "countryRank": 120134,
-            "worldRank": 2264676,
-            "platinum": 4,
+            "countryRank": null,
+            "worldRank": 2263077,
+            "platinum": 5,
+            "gold": 28,
+            "silver": 81,
+            "bronze": 355,
+            "points": 11775
+          },
+          {
+            "name": "Lxneth",
+            "level": 164,
+            "countryRank": null,
+            "worldRank": 2263078,
+            "platinum": 5,
+            "gold": 27,
+            "silver": 99,
+            "bronze": 325,
+            "points": 11775
+          },
+          {
+            "name": "LaRoka007",
+            "level": 164,
+            "countryRank": null,
+            "worldRank": 2263079,
+            "platinum": 5,
+            "gold": 27,
+            "silver": 93,
+            "bronze": 337,
+            "points": 11775
+          },
+          {
+            "name": "REULOIA",
+            "level": 164,
+            "countryRank": null,
+            "worldRank": 2263080,
+            "platinum": 5,
+            "gold": 27,
+            "silver": 80,
+            "bronze": 363,
+            "points": 11775
+          },
+          {
+            "name": "gui_pateiro",
+            "level": 164,
+            "countryRank": null,
+            "worldRank": 2263081,
+            "platinum": 5,
             "gold": 26,
-            "silver": 72,
-            "bronze": 404,
-            "points": 11760
-          },
-          {
-            "name": "Tonne_lapidar653",
-            "level": 164,
-            "countryRank": 120135,
-            "worldRank": 2264754,
-            "platinum": 3,
-            "gold": 25,
-            "silver": 91,
-            "bronze": 392,
-            "points": 11760
-          },
-          {
-            "name": "Casumaxi",
-            "level": 164,
-            "countryRank": 120136,
-            "worldRank": 2264756,
-            "platinum": 3,
-            "gold": 25,
-            "silver": 86,
-            "bronze": 402,
-            "points": 11760
-          },
-          {
-            "name": "facingpwnz",
-            "level": 164,
-            "countryRank": 120137,
-            "worldRank": 2264787,
-            "platinum": 3,
-            "gold": 17,
-            "silver": 77,
-            "bronze": 468,
-            "points": 11760
-          },
-          {
-            "name": "Niviento",
-            "level": 164,
-            "countryRank": 120138,
-            "worldRank": 2264798,
-            "platinum": 2,
-            "gold": 39,
-            "silver": 64,
-            "bronze": 382,
-            "points": 11760
+            "silver": 116,
+            "bronze": 297,
+            "points": 11775
           }
         ],
-        "savedUtc": "2026-12-31T07:42:24.635Z"
+        "savedUtc": "2026-12-31T11:02:20.873Z"
+      },
+      "de": {
+        "country": "GERMANY",
+        "countryRank": 120054,
+        "worldRank": 2263063,
+        "worldEstimated": true,
+        "page": 2402,
+        "totalPages": 5825,
+        "points": 11775,
+        "level": 164,
+        "grades": {
+          "platinum": 5,
+          "gold": 28,
+          "silver": 101,
+          "bronze": 315
+        },
+        "above": [
+          {
+            "name": "QrsN",
+            "level": 165,
+            "countryRank": 120051,
+            "worldRank": 2263010,
+            "platinum": 0,
+            "gold": 6,
+            "silver": 75,
+            "bronze": 600,
+            "points": 11790
+          },
+          {
+            "name": "Beldomo",
+            "level": 164,
+            "countryRank": 120052,
+            "worldRank": 2263020,
+            "platinum": 8,
+            "gold": 37,
+            "silver": 81,
+            "bronze": 241,
+            "points": 11775
+          },
+          {
+            "name": "Nin0__R9",
+            "level": 164,
+            "countryRank": 120053,
+            "worldRank": 2263037,
+            "platinum": 6,
+            "gold": 44,
+            "silver": 75,
+            "bronze": 251,
+            "points": 11775
+          }
+        ],
+        "below": [
+          {
+            "name": "PauSel84",
+            "level": 164,
+            "countryRank": 120054,
+            "worldRank": 2263088,
+            "platinum": 5,
+            "gold": 23,
+            "silver": 101,
+            "bronze": 345,
+            "points": 11775
+          },
+          {
+            "name": "Heiliger-Petrus",
+            "level": 164,
+            "countryRank": 120055,
+            "worldRank": 2263102,
+            "platinum": 5,
+            "gold": 19,
+            "silver": 75,
+            "bronze": 421,
+            "points": 11775
+          },
+          {
+            "name": "beamerx",
+            "level": 164,
+            "countryRank": 120056,
+            "worldRank": 2263196,
+            "platinum": 3,
+            "gold": 30,
+            "silver": 75,
+            "bronze": 395,
+            "points": 11775
+          },
+          {
+            "name": "assassine__arman",
+            "level": 164,
+            "countryRank": 120057,
+            "worldRank": 2263237,
+            "platinum": 3,
+            "gold": 20,
+            "silver": 104,
+            "bronze": 397,
+            "points": 11775
+          },
+          {
+            "name": "BossBouge",
+            "level": 164,
+            "countryRank": 120058,
+            "worldRank": 2263282,
+            "platinum": 2,
+            "gold": 33,
+            "silver": 101,
+            "bronze": 345,
+            "points": 11775
+          }
+        ],
+        "savedUtc": "2026-12-31T11:01:58.582Z"
       }
     },
     "history": [
@@ -6848,6 +6826,17 @@
         "worldEstimated": false,
         "dePage": 2403,
         "worldPage": 45293
+      },
+      {
+        "id": "mybgf5py0h4c",
+        "ts": "2026-12-31T11:02:20.873Z",
+        "points": 11775,
+        "level": 164,
+        "countryRank": 120054,
+        "worldRank": 2263077,
+        "worldEstimated": false,
+        "dePage": 2402,
+        "worldPage": 45262
       }
     ]
   }

@@ -2265,6 +2265,7 @@
     monthlyZoom: null,     // null or { startIdx, endIdx }
     progZoom: null,        // null or { minTs, maxTs }
     levelZoom: null,       // null or { minTs, maxTs }
+    compZoom: null,        // null or { minTs, maxTs }
     rankChartMode: 'de'    // 'de' | 'world'
   };
   const STATS_MONTH_SHORT = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
@@ -2419,10 +2420,15 @@
     // Unlock events for time-series & histograms
     const unlockEvents = [];
     const progEvents = [];
+    const compUnlockEvents = [];
+    const compTotalByGame = new Map();
+    const compUntimedByGame = new Map();
     const hours = new Array(24).fill(0);
     const weekdays = new Array(7).fill(0); // 0=Mo .. 6=So
 
     DATA.games.forEach(g => {
+      const gTot = Number(g.total || 0);
+      if (gTot > 0) compTotalByGame.set(g.id, gTot);
       (g.trophies || []).forEach(t => {
         if (!t.unlocked) return;
         if (t.globalPercent !== null && t.globalPercent !== undefined) {
@@ -2435,16 +2441,22 @@
           else if (pct <= 50) rarBuckets[3].val++;
           else rarBuckets[4].val++;
         }
+        let hasValidTs = false;
         if (t.unlockTime) {
           const ts = new Date(t.unlockTime).getTime();
           if (!isNaN(ts)) {
+            hasValidTs = true;
             const ev = { ts, grade: t.grade || 'bronze' };
             unlockEvents.push(ev);
             progEvents.push(ev);
+            if (gTot > 0) compUnlockEvents.push({ ts, gameId: g.id, gameName: g.name });
             const d = new Date(ts);
             hours[d.getHours()]++;
             weekdays[(d.getDay() + 6) % 7]++;
           }
+        }
+        if (!hasValidTs && gTot > 0) {
+          compUntimedByGame.set(g.id, (compUntimedByGame.get(g.id) || 0) + 1);
         }
       });
       if (g.syntheticPlatinum && g.lastUnlock) {
@@ -2559,6 +2571,104 @@
       }
     }
 
+    // Historical average completion rate across started games
+    compUnlockEvents.sort((a, b) => a.ts - b.ts);
+    const unlockedByGame = new Map(compUntimedByGame);
+    const compPoints = [];
+    const computeCompSnapshot = () => {
+      let sumPct = 0;
+      let startedGames = 0;
+      let completedGames = 0;
+      unlockedByGame.forEach((cnt, gid) => {
+        if (cnt <= 0) return;
+        const tot = compTotalByGame.get(gid) || cnt;
+        const pct = Math.min(100, (cnt / tot) * 100);
+        sumPct += pct;
+        startedGames++;
+        if (cnt >= tot) completedGames++;
+      });
+      return {
+        avgPct: startedGames ? Math.round((sumPct / startedGames) * 100) / 100 : 0,
+        startedGames,
+        completedGames
+      };
+    };
+    if (compUnlockEvents.length) {
+      const compByDay = new Map();
+      compUnlockEvents.forEach(ev => {
+        const d = new Date(ev.ts);
+        const dayKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        let list = compByDay.get(dayKey);
+        if (!list) {
+          const noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0);
+          list = { ts: noon.getTime(), dateStr: noon.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }), events: [] };
+          compByDay.set(dayKey, list);
+        }
+        list.events.push(ev);
+      });
+      Array.from(compByDay.values()).forEach(day => {
+        const startedToday = [];
+        const completedToday = [];
+        day.events.forEach(ev => {
+          const prev = unlockedByGame.get(ev.gameId) || 0;
+          const tot = compTotalByGame.get(ev.gameId) || 1;
+          const next = Math.min(tot, prev + 1);
+          unlockedByGame.set(ev.gameId, next);
+          if (prev === 0 && next > 0 && !startedToday.includes(ev.gameName)) startedToday.push(ev.gameName);
+          if (prev < tot && next >= tot && !completedToday.includes(ev.gameName)) completedToday.push(ev.gameName);
+        });
+        const snap = computeCompSnapshot();
+        const prevAvg = compPoints.length ? compPoints[compPoints.length - 1].avgPct : null;
+        const delta = prevAvg !== null ? Math.round((snap.avgPct - prevAvg) * 100) / 100 : 0;
+        compPoints.push({
+          ts: day.ts,
+          dateStr: day.dateStr,
+          avgPct: snap.avgPct,
+          delta,
+          startedGames: snap.startedGames,
+          completedGames: snap.completedGames,
+          startedToday,
+          completedToday
+        });
+      });
+      const todayTs = Date.now();
+      const lastCompPt = compPoints[compPoints.length - 1];
+      if (todayTs - lastCompPt.ts > 86400000) {
+        compPoints.push({
+          ts: todayTs,
+          dateStr: new Date(todayTs).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+          avgPct: lastCompPt.avgPct,
+          delta: 0,
+          startedGames: lastCompPt.startedGames,
+          completedGames: lastCompPt.completedGames,
+          startedToday: [],
+          completedToday: []
+        });
+      }
+    }
+    let compSummary = null;
+    if (compPoints.length) {
+      const current = compPoints[compPoints.length - 1];
+      let peak = compPoints[0];
+      compPoints.forEach(pt => {
+        if (pt.avgPct >= peak.avgPct) peak = pt;
+      });
+      const deltaOverDays = days => {
+        const cutoff = current.ts - days * 86400000;
+        let ref = null;
+        for (let i = compPoints.length - 1; i >= 0; i--) {
+          if (compPoints[i].ts <= cutoff) { ref = compPoints[i]; break; }
+        }
+        return ref ? Math.round((current.avgPct - ref.avgPct) * 100) / 100 : null;
+      };
+      compSummary = {
+        current,
+        peak,
+        delta30: deltaOverDays(30),
+        delta90: deltaOverDays(90)
+      };
+    }
+
     return {
       gamesCount: gamesList.length,
       platItems,
@@ -2573,6 +2683,8 @@
       months,
       progPoints,
       levelMilestones,
+      compPoints,
+      compSummary,
       hours,
       weekdays,
       timedCount: unlockEvents.length
@@ -2897,6 +3009,93 @@
     };
   }
 
+  function renderAvgCompletionChart(points, summary) {
+    if (!points.length) return '<div class="empty-state">Keine Verlaufsdaten zur Abschlussrate vorhanden.</div>';
+    const { series, minTs, maxTs } = clipTimeSeries(points, statsState.compZoom);
+
+    const W = 1200, H = 250;
+    const padL = 54, padR = 20, padT = 22, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const yBase = padT + plotH;
+
+    const spanTs = Math.max(1, maxTs - minTs);
+    const maxPct = Math.max(10, ...series.map(pt => pt.avgPct));
+    let ax = niceAxis(Math.min(100, maxPct), 5);
+    if (ax.top > 100) ax = { top: 100, ticks: [0, 25, 50, 75, 100] };
+
+    const coords = series.map(pt => {
+      const x = padL + ((pt.ts - minTs) / spanTs) * plotW;
+      const y = yBase - (pt.avgPct / ax.top) * plotH;
+      return { x, y, pt };
+    });
+
+    const linePath = coords.length >= 2
+      ? coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(2)} ${c.y.toFixed(2)}`).join(' ')
+      : '';
+    const areaPath = coords.length >= 2
+      ? `${linePath} L ${coords[coords.length - 1].x.toFixed(2)} ${yBase} L ${coords[0].x.toFixed(2)} ${yBase} Z`
+      : '';
+
+    const gridHtml = ax.ticks.map(v => {
+      const y = yBase - (v / ax.top) * plotH;
+      return `
+        <line x1="${padL}" y1="${y.toFixed(2)}" x2="${W - padR}" y2="${y.toFixed(2)}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <text x="${padL - 8}" y="${(y + 4).toFixed(2)}" text-anchor="end" fill="#9aa9c7" font-size="11">${fmtNum(v)} %</text>
+      `;
+    }).join('');
+
+    const tickCount = 8;
+    const xTicks = [];
+    for (let i = 0; i <= tickCount; i++) {
+      const ts = minTs + (i / tickCount) * spanTs;
+      const d = new Date(ts);
+      const x = padL + (i / tickCount) * plotW;
+      const lbl = `${STATS_MONTH_SHORT[d.getMonth()]} '${String(d.getFullYear()).slice(-2)}`;
+      const anchor = i === 0 ? 'start' : (i === tickCount ? 'end' : 'middle');
+      xTicks.push(`<text x="${x.toFixed(2)}" y="${H - 10}" text-anchor="${anchor}" fill="#9aa9c7" font-size="11">${esc(lbl)}</text>`);
+    }
+
+    let peakMarkerHtml = '';
+    if (summary && summary.peak && summary.peak.ts >= minTs && summary.peak.ts <= maxTs) {
+      const pk = summary.peak;
+      const x = padL + ((pk.ts - minTs) / spanTs) * plotW;
+      const y = yBase - (pk.avgPct / ax.top) * plotH;
+      const lblY = Math.max(padT + 12, y - 9);
+      const anchor = x > (W - padR - 80) ? 'end' : (x < padL + 60 ? 'start' : 'middle');
+      peakMarkerHtml = `
+        <circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4.5" fill="#4ade80" stroke="#070b14" stroke-width="2"/>
+        <text x="${x.toFixed(2)}" y="${lblY.toFixed(2)}" text-anchor="${anchor}" fill="#86efac" font-size="11" font-weight="700">Peak ${pk.avgPct.toFixed(1).replace('.', ',')} %</text>
+      `;
+    }
+
+    return {
+      series,
+      coords,
+      minTs,
+      maxTs,
+      html: `
+        <svg id="compSvg" viewBox="0 0 ${W} ${H}" data-padl="${padL}" data-plotw="${plotW}" data-padt="${padT}" data-ploth="${plotH}">
+          <defs>
+            <linearGradient id="compAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22c55e" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="#22c55e" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          ${xTicks.join('')}
+          ${areaPath ? `<path d="${areaPath}" fill="url(#compAreaGrad)"/>` : ''}
+          ${linePath ? `<path d="${linePath}" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+          ${peakMarkerHtml}
+          <line id="compCrosshair" x1="0" y1="${padT}" x2="0" y2="${yBase}" stroke="rgba(34,197,94,0.5)" stroke-dasharray="3 3" style="display:none"/>
+          <circle id="compDot" cx="0" cy="0" r="4.5" fill="#22c55e" stroke="#070b14" stroke-width="2" style="display:none"/>
+          <rect id="compZoomRect" class="zoom-rect" x="0" y="${padT}" width="0" height="${plotH}" style="display:none"/>
+          <rect id="compOverlay" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair"/>
+        </svg>
+      `
+    };
+  }
+
   function renderBarChart({ id, bars, totalCount, labelStep = 1, width = 720, height = 220 }) {
     const padL = 42, padR = 14, padT = 14, padB = 32;
     const plotW = width - padL - padR;
@@ -3083,6 +3282,35 @@
         </span>
       </div>
     ` : '';
+    const compBuilt = renderAvgCompletionChart(s.compPoints, s.compSummary);
+    const compHtml = typeof compBuilt === 'string' ? compBuilt : compBuilt.html;
+    const compSpanDays = s.compPoints.length >= 2
+      ? (s.compPoints[s.compPoints.length - 1].ts - s.compPoints[0].ts) / 86400000
+      : 0;
+    const compFullMax = s.compPoints.length ? s.compPoints[s.compPoints.length - 1].ts : 0;
+    const compPreset = !statsState.compZoom
+      ? 'all'
+      : (Math.abs(statsState.compZoom.maxTs - compFullMax) < 86400000 * 2 && Math.abs((statsState.compZoom.maxTs - statsState.compZoom.minTs) - 730 * 86400000) < 86400000 * 4)
+        ? '24m'
+        : (Math.abs(statsState.compZoom.maxTs - compFullMax) < 86400000 * 2 && Math.abs((statsState.compZoom.maxTs - statsState.compZoom.minTs) - 365 * 86400000) < 86400000 * 4)
+          ? '12m'
+          : 'custom';
+    const fmtTrendChip = (label, val) => {
+      if (val === null || val === undefined) return '';
+      const sign = val > 0 ? '+' : '';
+      const color = val > 0 ? '#4ade80' : (val < 0 ? '#fca5a5' : 'var(--text-dim)');
+      return `<span class="upd-chip num">${esc(label)}: <strong style="color:${color}">${sign}${val.toFixed(2).replace('.', ',')} %</strong></span>`;
+    };
+    const compChipsHtml = s.compSummary ? `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center">
+        <span class="upd-chip num" style="border-color:rgba(34,197,94,0.38);background:rgba(34,197,94,0.10)">
+          <strong style="color:#86efac">Aktuell: ${s.compSummary.current.avgPct.toFixed(1).replace('.', ',')} %</strong> · ${fmtNum(s.compSummary.current.startedGames)} Spiele (${fmtNum(s.compSummary.current.completedGames)} auf 100 %)
+        </span>
+        <span class="upd-chip num"><strong style="color:#4ade80">Allzeithoch: ${s.compSummary.peak.avgPct.toFixed(1).replace('.', ',')} %</strong> · ${esc(s.compSummary.peak.dateStr)}</span>
+        ${fmtTrendChip('30 Tage', s.compSummary.delta30)}
+        ${fmtTrendChip('90 Tage', s.compSummary.delta90)}
+      </div>
+    ` : '';
     const rankBuilt = renderRankHistoryChart(statsState.rankChartMode);
     let rankDeltaHtml = '';
     if (rankBuilt.points && rankBuilt.points.length >= 2) {
@@ -3174,6 +3402,21 @@
 
       <div class="chart-panel">
         <div class="chart-panel-head">
+          <span class="chart-panel-title">Mittlere Abschlussrate</span>
+          <div class="chart-head-right">
+            ${compSpanDays > 380 ? `
+              <button type="button" class="chart-zoom-btn ${compPreset === 'all' ? 'active' : ''}" data-cz="all">Gesamt</button>
+              ${compSpanDays > 740 ? `<button type="button" class="chart-zoom-btn ${compPreset === '24m' ? 'active' : ''}" data-cz="24m">24 Monate</button>` : ''}
+              <button type="button" class="chart-zoom-btn ${compPreset === '12m' ? 'active' : ''}" data-cz="12m">12 Monate</button>
+            ` : ''}
+            ${statsState.compZoom ? '<button type="button" class="chart-zoom-btn" id="resetCompZoom">Zoom zurücksetzen</button>' : '<span>Bereich ziehen zum Zoomen</span>'}
+          </div>
+        </div>
+        <div class="chart-body">${compHtml}${compChipsHtml}</div>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-panel-head">
           <span class="chart-panel-title">Rang-Verlauf (Welt &amp; ${esc(COUNTRY_NAME)})</span>
           <div class="chart-head-right">
             ${rankDeltaHtml}
@@ -3234,6 +3477,20 @@
     }));
     const resetL = document.getElementById('resetLevelZoom');
     if (resetL) resetL.addEventListener('click', () => { statsState.levelZoom = null; hideChartTip(); renderStatsTab(); });
+    el.querySelectorAll('[data-cz]').forEach(btn => btn.addEventListener('click', () => {
+      const m = btn.dataset.cz;
+      if (m === 'all' || !s.compPoints.length) statsState.compZoom = null;
+      else {
+        const minAll = s.compPoints[0].ts;
+        const maxAll = s.compPoints[s.compPoints.length - 1].ts;
+        const daysBack = m === '24m' ? 730 : 365;
+        statsState.compZoom = { minTs: Math.max(minAll, maxAll - daysBack * 86400000), maxTs: maxAll };
+      }
+      hideChartTip();
+      renderStatsTab();
+    }));
+    const resetC = document.getElementById('resetCompZoom');
+    if (resetC) resetC.addEventListener('click', () => { statsState.compZoom = null; hideChartTip(); renderStatsTab(); });
     el.querySelectorAll('[data-rcm]').forEach(btn => btn.addEventListener('click', () => {
       statsState.rankChartMode = btn.dataset.rcm;
       hideChartTip();
@@ -3414,6 +3671,32 @@
         `Level <strong>${pt.level}</strong> (${String(pt.levelPct || 0).replace('.', ',')} %)<br>` +
         `${fmtNum(pt.points || 0)} Pkt. · ${fmtNum(pt.total)} Trophäen`,
       onZoom: (lo, hi) => { statsState.levelZoom = { minTs: lo, maxTs: hi }; hideChartTip(); renderStatsTab(); }
+    });
+
+    bindTimeChart({
+      svgId: 'compSvg',
+      overlayId: 'compOverlay',
+      crosshairId: 'compCrosshair',
+      dotId: 'compDot',
+      zoomRectId: 'compZoomRect',
+      built: compBuilt,
+      getDotY: c => c.y,
+      formatTip: pt => {
+        const dSign = pt.delta > 0 ? '+' : '';
+        const dColor = pt.delta > 0 ? '#4ade80' : '#fca5a5';
+        const dHtml = pt.delta ? ` <span style="color:${dColor}">(${dSign}${pt.delta.toFixed(2).replace('.', ',')} %)</span>` : '';
+        const startedLine = (pt.startedToday && pt.startedToday.length)
+          ? `<br>Neu gestartet: ${esc(pt.startedToday.slice(0, 2).join(', '))}${pt.startedToday.length > 2 ? ' …' : ''}`
+          : '';
+        const doneLine = (pt.completedToday && pt.completedToday.length)
+          ? `<br>100 % erreicht: ${esc(pt.completedToday.slice(0, 2).join(', '))}${pt.completedToday.length > 2 ? ' …' : ''}`
+          : '';
+        return `<strong>${esc(pt.dateStr)}</strong><br>` +
+          `Ø Abschlussrate: <strong>${pt.avgPct.toFixed(2).replace('.', ',')} %</strong>${dHtml}<br>` +
+          `${fmtNum(pt.startedGames)} gestartet · ${fmtNum(pt.completedGames)} auf 100 %` +
+          startedLine + doneLine;
+      },
+      onZoom: (lo, hi) => { statsState.compZoom = { minTs: lo, maxTs: hi }; hideChartTip(); renderStatsTab(); }
     });
   }
 
